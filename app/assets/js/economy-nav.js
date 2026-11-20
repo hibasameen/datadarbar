@@ -428,6 +428,14 @@
     };
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
-  else mount();
+  function init() {
+    try {
+      mount();
+    } finally {
+      document.documentElement.classList.add('eco-ready');
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();
