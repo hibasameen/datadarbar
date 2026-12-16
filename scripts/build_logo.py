@@ -98,7 +98,16 @@ def main():
     print(f'{a.out}: {target}, {len(shown)} districts, {len(svg):,} bytes')
     if a.out == str(ROOT / 'app/assets/img/logo-mark.svg'):
         img = ROOT / 'app/assets/img'
-        png(svg, 32, 0, img / 'favicon-32.png')
+        # The favicon gets a dark border outside the gold frame, so it holds
+        # its edge on light and dark tab bars alike.
+        B = 6
+        fav = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-B} {-B} {S + 2 * B:g} '
+               f'{S + 2 * B:g}"><rect x="{-B}" y="{-B}" width="{S + 2 * B:g}" '
+               f'height="{S + 2 * B:g}" rx="5" fill="{INK}"/>'
+               + svg.split('>', 1)[1])
+        (img / 'favicon.svg').write_text(fav)
+        print(f'app/assets/img/favicon.svg: {B}-unit border')
+        png(fav, 32, 0, img / 'favicon-32.png')
         png(svg, 180, 14, img / 'apple-touch-icon.png')
 
 
