@@ -180,7 +180,7 @@ def inventory(workspace, repo, out):
                                "External Adaad dependencies are inventoried where explicitly referenced; no pipelines are executed.",
                                "Credentials, cache directories and database/WAL contents are excluded."])
     write_json(out / "inventory_report.json", report)
-    lines = ["# Data Darbar source inventory", "", "Generated from the registry and local file availability. Census inputs are checksum-locked; other sources retain explicit blockers.", "",
+    lines = ["# Pakistan Data Atlas source inventory", "", "Generated from the registry and local file availability. Census inputs are checksum-locked; other sources retain explicit blockers.", "",
              f"Coverage: {len(source_rows)} dataset families, {len(table_rows)} public warehouse tables, {len(assets)} published data assets, {len(file_rows)} dependency files.", "",
              "| Dataset | Period | Build status | Outstanding work |", "|---|---|---|---|"]
     for r in source_rows:

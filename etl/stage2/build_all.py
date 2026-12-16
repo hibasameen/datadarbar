@@ -23,7 +23,7 @@ def run(step, args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--workspace', required=True, help='the Data Darbar workspace root')
+    ap.add_argument('--workspace', required=True, help='the Pakistan Data Atlas workspace root')
     ap.add_argument('--sources', default='raw_data/pbs/stage2_sources/2026-09-26-optionB')
     ap.add_argument('--release', required=True, help='name of the release directory')
     ap.add_argument('--skip-tests', action='store_true')

@@ -1,4 +1,4 @@
-/* Data Darbar — research pages (district profiles, data catalogue, About, Methodology).
+/* Pakistan Data Atlas — research pages (district profiles, data catalogue, About, Methodology).
    The chrome rules are copied from index.html / dictionary.html so these pages
    look like the rest of the site; the content rules follow the dictionary page. */
 :root{--green-900:#0c3a1e;--green-800:#145228;--green-600:#1e6b3e;--gold-500:#d4a017;--gold-400:#e8b92e;--gold-300:#f0cc5a;--gold-100:#fef6dc;--slate-700:#3d424d;--slate-600:#505662;--slate-500:#6b7280;--slate-300:#c5cad3;--slate-200:#e2e5ea;--slate-100:#f1f2f5;--slate-50:#f8f9fb;--ink:#17301f;--bg:#faf7ef;--shadow:0 2px 8px rgba(12,58,30,.045);--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace}

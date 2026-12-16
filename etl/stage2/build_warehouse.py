@@ -128,7 +128,7 @@ def main():
                   'indicator (183,188 checks, no tolerance).'),
            source='Pakistan Bureau of Statistics, Population & Housing Census 2023, tables 1, 5, 9, 11, 12, 13(a), 14, 16, 18 and 23; Excel release cross-checked against the PDF release.'),
       dict(name='census2023_units', file='census2023_units.parquet',
-           description='The 591 published sub-district units, each with a stable Data Darbar identifier and whatever external keys could be evidenced.',
+           description='The 591 published sub-district units, each with a stable Pakistan Data Atlas identifier and whatever external keys could be evidenced.',
            notes=('dds_id is the panel key and is ours. adm3_pcode is the OCHA COD-AB p-code where one '
                   'could be evidenced (493 of 591); dd_id is the geoBoundaries ADM3 polygon used by the '
                   'map (537 of 591). Neither external source covers every unit, which is why dds_id '

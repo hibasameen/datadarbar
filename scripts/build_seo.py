@@ -22,7 +22,7 @@ import apply_shell as _shell
 ORIGIN = "https://darbar.adaad.org"
 ESC = html.escape
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
-SITE_NAME = "Data Darbar"
+SITE_NAME = "Pakistan Data Atlas"
 TAGLINE = "Pakistan in Numbers"
 # The share card's address carries a fingerprint of the file. Link previews
 # (X, WhatsApp, Slack, LinkedIn) cache the image by its URL, so a new card at
@@ -121,17 +121,17 @@ DATASET_NAMES = {
 from issue4.tables import TABLES as _ISSUE4
 DATASET_NAMES.update({t["name"]: t["title"] for t in _ISSUE4})
 BASE_PAGES = {
-    "index.html": ("Data Darbar — Pakistan Census, Trade & Economic Data", "Data Darbar by Adaad brings Pakistan's official census, trade, budget and economic statistics together, with maps, downloadable datasets and source notes."),
-    "state.html": ("Pakistan Federal Tax Collection & Public Money \u2014 Data Darbar", "Pakistan's federal tax collection by head since 1991-92, and what the courts, police and energy regulators publish: load shedding, rooftop solar, gas, oil and gas royalties, the 2022 floods and reservoirs."),
-    "places.html": ("Pakistan District & Tehsil Indicators Map \u2014 Data Darbar", "Search {places_n} indicators for Pakistan's 156 districts and 649 tehsils: census, survey, poverty, agriculture, facilities, climate and satellite data on one map."),
+    "index.html": ("Pakistan Data Atlas — Pakistan Census, Trade & Economic Data", "Pakistan Data Atlas by Adaad brings Pakistan's official census, trade, budget and economic statistics together, with maps, downloadable datasets and source notes."),
+    "state.html": ("Pakistan Federal Tax Collection & Public Money \u2014 Pakistan Data Atlas", "Pakistan's federal tax collection by head since 1991-92, and what the courts, police and energy regulators publish: load shedding, rooftop solar, gas, oil and gas royalties, the 2022 floods and reservoirs."),
+    "places.html": ("Pakistan District & Tehsil Indicators Map \u2014 Pakistan Data Atlas", "Search {places_n} indicators for Pakistan's 156 districts and 649 tehsils: census, survey, poverty, agriculture, facilities, climate and satellite data on one map."),
     # trade.html and money.html were their own pages and are redirects now:
     # Economy is one page, and _retired() keeps them out of the sitemap. The
     # title below has to cover all fifteen topics, because it is the only
     # page any of them has.
-    "finance.html": ("Pakistan GDP, Trade, Inflation & Budget Data — Data Darbar", "Pakistan's economy in one place: GDP and sector shares since 1951, large-scale manufacturing, the federal budget, exports and imports by product and partner, the rupee, inflation, interest rates, remittances, the external balance, money and public finances since 1950, mining, crop prices and greenhouse gas emissions, and Pakistan beside its peers."),
-    "query.html": ("Download & Query Pakistan Open Data — Data Darbar", "Query Pakistan census, trade, budget and State Bank data in your browser, or download the documented tables for your own analysis."),
-    "about.html": ("About Data Darbar — Pakistan in Numbers", "What Data Darbar is, what it covers across Places, Economy and State, how it is built and who built it."),
-    "methods.html": ("Methods and Sources — Data Darbar", "What Data Darbar is, where every figure comes from, how districts are matched across boundary changes, and what each source will and will not support."),
+    "finance.html": ("Pakistan GDP, Trade, Inflation & Budget Data — Pakistan Data Atlas", "Pakistan's economy in one place: GDP and sector shares since 1951, large-scale manufacturing, the federal budget, exports and imports by product and partner, the rupee, inflation, interest rates, remittances, the external balance, money and public finances since 1950, mining, crop prices and greenhouse gas emissions, and Pakistan beside its peers."),
+    "query.html": ("Download & Query Pakistan Open Data — Pakistan Data Atlas", "Query Pakistan census, trade, budget and State Bank data in your browser, or download the documented tables for your own analysis."),
+    "about.html": ("About Pakistan Data Atlas — Pakistan in Numbers", "What Pakistan Data Atlas is, what it covers across Places, Economy and State, how it is built and who built it."),
+    "methods.html": ("Methods and Sources — Pakistan Data Atlas", "What Pakistan Data Atlas is, where every figure comes from, how districts are matched across boundary changes, and what each source will and will not support."),
 }
 
 
@@ -176,7 +176,7 @@ def metadata(title, description, path, extra=None, tags=""):
     url = ORIGIN + path
     graph = [{"@type": "WebPage", "@id": url + "#page", "url": url, "name": title, "description": description, "inLanguage": "en", "isPartOf": {"@id": ORIGIN + "/#website"}}]
     if path == "/":
-        graph.append({"@type": "WebSite", "@id": ORIGIN + "/#website", "url": url, "name": SITE_NAME, "alternateName": [TAGLINE, "ڈیٹا دربار"], "description": description, "inLanguage": "en", "isPartOf": {"@id": ADAAD + "#website"}, "creator": PERSON, "publisher": PUBLISHER})
+        graph.append({"@type": "WebSite", "@id": ORIGIN + "/#website", "url": url, "name": SITE_NAME, "alternateName": ["Data Darbar", TAGLINE, "ڈیٹا دربار"], "description": description, "inLanguage": "en", "isPartOf": {"@id": ADAAD + "#website"}, "creator": PERSON, "publisher": PUBLISHER})
     if extra:
         graph.extend(extra if isinstance(extra, list) else [extra])
     return f'''<!-- SEO:START -->
@@ -275,7 +275,7 @@ def build():
     # anchors named tables, so they still land on the table's own page.
     (APP / "dictionary.html").write_text(
         '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/>\n'
-        '<title>Data Darbar \u2014 Dictionary</title>\n'
+        '<title>Pakistan Data Atlas \u2014 Dictionary</title>\n'
         '<meta name="robots" content="noindex"/>\n'
         f'<link rel="canonical" href="{ORIGIN}/datasets/"/>\n'
         '<meta http-equiv="refresh" content="0; url=datasets/#fields"/>\n'
@@ -293,7 +293,7 @@ def build():
     ):
         (APP / path.strip("/")).write_text(
             '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/>\n'
-            f'<title>Data Darbar \u2014 {title}</title>\n'
+            f'<title>Pakistan Data Atlas \u2014 {title}</title>\n'
             '<meta name="robots" content="noindex"/>\n'
             f'<link rel="canonical" href="{ORIGIN}/methods.html"/>\n'
             f'<meta http-equiv="refresh" content="0; url=methods.html{frag}"/>\n'
@@ -343,7 +343,7 @@ def robots_txt():
     and AI-training and bulk crawlers out of the whole site. robots.txt binds
     only crawlers that honour it - enforcement against the rest needs a proxy
     in front of GitHub Pages (see docs/bot-protection.md)."""
-    lines = ["# Data Darbar - crawling policy", "#",
+    lines = ["# Pakistan Data Atlas - crawling policy", "#",
              "# Search engines may index the pages. The data files the pages load",
              "# (/data/) are not for crawling, and AI-training and bulk crawlers are",
              "# not welcome anywhere on the site.", ""]

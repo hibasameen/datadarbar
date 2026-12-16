@@ -7,7 +7,7 @@ The selected table has **2,205 rows** (7 years × 7 geographies × 45 rows), inc
 not estimates of all crimes committed, victims, convictions, or population rates.
 
 The pipeline writes local CSV, JSON and Parquet files. It does not alter the public
-Data Darbar site or the existing shared DuckDB database.
+Pakistan Data Atlas site or the existing shared DuckDB database.
 
 ## Run
 
@@ -49,7 +49,7 @@ labels, table widths, annual dates, category totals, and range totals.
 
 ## Output and source folders
 
-Paths are relative to the surrounding Data Darbar workspace, not a user's home.
+Paths are relative to the surrounding Pakistan Data Atlas workspace, not a user's home.
 
 | Path | Contents |
 |---|---|

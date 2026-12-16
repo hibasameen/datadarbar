@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Assemble the district-level, coverage and validation tables that ship beside
-schools_pk in Data Darbar's etl/schools/ folder. Inputs are the rerun-2026-09
+schools_pk in Pakistan Data Atlas's etl/schools/ folder. Inputs are the rerun-2026-09
 outputs of the analysis (filled layer, designation network, LCC projection,
 Table 13(b) outcome) plus the validation run on the released layer.
 

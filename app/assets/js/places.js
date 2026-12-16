@@ -1,5 +1,5 @@
 /*
-   places.js — one picker over every indicator Data Darbar can draw.
+   places.js — one picker over every indicator Pakistan Data Atlas can draw.
    -----------------------------------------------------------------
    The index ships with the page: 5,801 indicators, 0.65 MB, interned so that
    searching all of them needs no query engine. Values arrive by a route chosen
@@ -1202,12 +1202,12 @@
     var sub = $('legendSub');
     sub.textContent = bits.filter(Boolean).join(' \u00b7 ');
     /* Whose figure is on the map. PBS asks that derived figures not pass as
-       official ones, and the same is owed to every source: a figure Data
-       Darbar computed - from survey microdata, satellite grids, published
+       official ones, and the same is owed to every source: a figure Pakistan Data
+       Atlas computed - from survey microdata, satellite grids, published
        counts, or here on the page as a change, a rate or a combined area - is
        labelled as ours, with the reason on hover. */
     var why = [];
-    if (IX.derived && col('derived', i) === 1) why.push('constructed by Data Darbar from the source (computed, estimated from survey microdata or aggregated from grids), not published by it');
+    if (IX.derived && col('derived', i) === 1) why.push('constructed by Pakistan Data Atlas from the source (computed, estimated from survey microdata or aggregated from grids), not published by it');
     if (/^\u0394/.test(state.year || '')) why.push('the change is computed here from the two censuses');
     if (state.norm) why.push('the rate is computed here against the population');
     if (state.weighted) why.push('combined areas are averaged here on each unit\u2019s census population');
@@ -2590,7 +2590,7 @@
     [/^Meta Relative Wealth/, 'Chi et al. 2022'],
     [/^WorldPop/, 'University of Southampton'],
     [/^Malaria Atlas/, 'Weiss et al. 2020'],
-    [/Alkire/, 'Data Darbar estimate from Pakistan Bureau of Statistics microdata'],
+    [/Alkire/, 'Pakistan Data Atlas estimate from Pakistan Bureau of Statistics microdata'],
     [/^(Population Census|Census 2023|Economic Census|Mouza Census|PSLM|HIES|LFS)/,
      'Pakistan Bureau of Statistics'],
   ];
@@ -2748,7 +2748,7 @@
                  'shapes_sharing_this_figure', 'dataset', 'indicator_key',
                  'quality', 'provenance']];
     // Whose figure each row is, as the legend says it: the publisher's, or
-    // one Data Darbar constructed (in the source data, or here as a change
+    // one Pakistan Data Atlas constructed (in the source data, or here as a change
     // or a rate).
     var derivedHere = (IX.derived && col('derived', state.row) === 1)
       || /^\u0394/.test(state.year || '') || !!state.norm;
@@ -2770,7 +2770,7 @@
                  unitName, shares,
                  credited(col('dataset', state.row) || src),
                  col('indicator', state.row), quality,
-                 derivedHere ? 'derived by Data Darbar' : 'as published']);
+                 derivedHere ? 'derived by Pakistan Data Atlas' : 'as published']);
     });
     var csv = rows.map(function (r) {
       return r.map(function (c) {

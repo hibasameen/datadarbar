@@ -18,7 +18,7 @@ def package(root, release, output):
     files = {f['path']: root / f['path'] for f in manifest['inputs']['files']}
     files.update({'datadarbar/etl/geography/' + name: HERE / name for name in manifest['code']})
     files.update({'reference_release/' + p.name: p for p in release.iterdir()})
-    readme = '''# Data Darbar geography reproduction package
+    readme = '''# Pakistan Data Atlas geography reproduction package
 
 This package rebuilds a tabular 2017/2023 comparison panel from the immutable
 census source release and locked official geography evidence. It does not

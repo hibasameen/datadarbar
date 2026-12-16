@@ -1,4 +1,4 @@
-/* Data Darbar — GoatCounter analytics (cookieless, no consent banner needed).
+/* Pakistan Data Atlas — GoatCounter analytics (cookieless, no consent banner needed).
    Self-contained: loads on every page next to shell.js (etl/apply_shell.py
    puts it there; build_seo.py and build_catalogue.py on generated pages).
    Auto-counts a pageview on load; adds a few lightweight engagement events.

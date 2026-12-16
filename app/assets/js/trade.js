@@ -1,4 +1,4 @@
-/* Data Darbar — Trade Atlas (Product 2). D3 v7 + window.ECON. */
+/* Pakistan Data Atlas — Trade Atlas (Product 2). D3 v7 + window.ECON. */
 const SC={XI:'var(--green-700)',II:'var(--gold-500)',V:'var(--green-800)',VI:'var(--teal-700)',XVI:'var(--gold-500)',XV:'var(--green-400)',IV:'var(--negative)',I:'var(--teal-500)',VII:'var(--teal-700)',XVII:'var(--green-900)',III:'var(--gold-600)',XVIII:'var(--teal-700)',VIII:'var(--gold-800)',X:'var(--muted)',XIII:'var(--green-300)',XII:'var(--negative-100)',IX:'var(--gold-800)',XIV:'var(--gold-400)',XX:'var(--muted)',XIX:'var(--body)',XXI:'var(--muted)'};
 const SN={I:'Animals & products',II:'Vegetables',III:'Fats & oils',IV:'Food, bev, tobacco',V:'Minerals & fuels',VI:'Chemicals',VII:'Plastics & rubber',VIII:'Hides & leather',IX:'Wood',X:'Paper & pulp',XI:'Textiles',XII:'Footwear & headgear',XIII:'Stone, cement, glass',XIV:'Gems & precious metal',XV:'Base metals',XVI:'Machinery & electrical',XVII:'Transport equip.',XVIII:'Instruments',XIX:'Arms',XX:'Misc. manufactures',XXI:'Art & special'};
 const scolor=s=>SC[s]||'var(--muted)';

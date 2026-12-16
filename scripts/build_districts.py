@@ -606,7 +606,7 @@ def notes_html(d, I):
     if d["outside_census"]:
         items.append("PBS has not published Census 2023 district tables for Gilgit-Baltistan or Azad Jammu and Kashmir, so the census rows are absent and the surveys that reach here are shown instead.")
     items.append("Rank 1 is the highest value among the districts that have a figure, whichever way is better. The province and Pakistan columns are the median district, not a population-weighted total.")
-    items.append("Survey estimates (PSLM, MICS, DHS, LFS, HIES) are indicative at district level: the surveys were designed for provinces, and Data Darbar post-stratifies and suppresses small samples." + (" Rows marked † rest on a small sample." if low else ""))
+    items.append("Survey estimates (PSLM, MICS, DHS, LFS, HIES) are indicative at district level: the surveys were designed for provinces, and Pakistan Data Atlas post-stratifies and suppresses small samples." + (" Rows marked † rest on a small sample." if low else ""))
     if any(r.get("fp") for r in d["values"].values()):
         items.append("Rows marked ‡ are one figure the source published for the district before it was divided, shown for each of its successors; it counts once in the ranks and medians.")
     items.append("Climate figures are district means of ERA5-Land and CHIRPS grids; the normal is 1981–2010. Travel times are from the Malaria Atlas accessibility surfaces weighted by where people live.")
@@ -632,7 +632,7 @@ def sources_html(d, I, S):
         items.append("<li><b>Reported offences</b> — Azad Jammu and Kashmir Statistical Year Book, police tables.</li>")
     return ('<section class="dp-sec" id="sources"><div class="dp-sec-head"><h2>Sources</h2><p>Every figure is read from the tables in the <a href="/datasets/">catalogue</a>; the <a href="/datasets/place-indicators/">place_indicators</a> table holds most of them on the 2023 frame.</p></div>'
             f'<ul class="dp-sources">{"".join(items)}</ul>'
-            f'<p class="dp-cite">Cite as: Hiba Sameen / Data Darbar, “{E(d["name"])} district profile”, {ORIGIN}/districts/{d["slug"]}/. Derived data CC BY 4.0; cite the original sources named above. <a href="/methods.html">Methods</a>.</p></section>')
+            f'<p class="dp-cite">Cite as: Hiba Sameen / Pakistan Data Atlas, “{E(d["name"])} district profile”, {ORIGIN}/districts/{d["slug"]}/. Derived data CC BY 4.0; cite the original sources named above. <a href="/methods.html">Methods</a>.</p></section>')
 
 
 ORIGIN = "https://darbar.adaad.org"

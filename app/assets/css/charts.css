@@ -1,4 +1,4 @@
-/* Data Darbar — chart furniture for the three Economy pages.
+/* Pakistan Data Atlas — chart furniture for the three Economy pages.
    ----------------------------------------------------------
    finance.html, money.html and trade.html each carried ~12 KB of inline
    <style>, and 70 of their rules were byte-identical across all three. Worse,

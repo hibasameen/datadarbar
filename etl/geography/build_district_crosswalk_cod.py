@@ -7,11 +7,11 @@ crosswalk) are keyed on the 160-district frame built from OCHA's COD-AB v01 in
 raw_data/geospatial/boundaries/cod-ab-pak-2026-09-26/derived/: the 136 census
 districts dissolved from COD tehsils, plus Azad Jammu & Kashmir and
 Gilgit-Baltistan carried through from COD's own districts. Its district_key is
-an upper-case name - not Data Darbar's district_key, the lower-case slug on a
+an upper-case name - not Pakistan Data Atlas's district_key, the lower-case slug on a
 2015 frame - and nothing on the map joins to it. This table is the join: one
 row per frame district, naming the PBS district_code it belongs to. The frame's
 key is published as cod_district_key, so the catalogue never offers it as
-Data Darbar's own.
+Pakistan Data Atlas's own.
 
 Three ways in, tried in this order, and matched_by says which one held:
 

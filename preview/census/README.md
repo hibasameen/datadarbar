@@ -2,7 +2,7 @@
 
 This is a separate, offline preview. Its source is outside `app/`, which is the only directory deployed by the existing website workflow. The builder refuses to write inside `app/` or the frozen warehouse releases. No public website update is part of this work.
 
-Open `local_preview/census/index.html` in the Data Darbar workspace. It works directly from disk: its data, map renderer, styles, logo, downloads and archived source PDFs are local. A server and internet connection are not required. The explicit PBS publication links open the original websites only when selected.
+Open `local_preview/census/index.html` in the Pakistan Data Atlas workspace. It works directly from disk: its data, map renderer, styles, logo, downloads and archived source PDFs are local. A server and internet connection are not required. The explicit PBS publication links open the original websites only when selected.
 
 ## Included
 
@@ -23,7 +23,7 @@ Seven invalid input shapes are repaired for display with Shapely `make_valid`; n
 
 ## Build and check
 
-Run from the Data Darbar workspace root using the installed Python 3.11.5 / Shapely 2.0.5 environment:
+Run from the Pakistan Data Atlas workspace root using the installed Python 3.11.5 / Shapely 2.0.5 environment:
 
 ```sh
 python3 datadarbar/preview/census/build_preview.py

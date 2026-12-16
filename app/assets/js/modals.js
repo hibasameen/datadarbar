@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Data Darbar — shared About / Methodology / Contact pop-outs
+   Pakistan Data Atlas — shared About / Methodology / Contact pop-outs
    Self-contained: injects its own CSS + modal markup and wires all behaviour.
    Works on every page (index, map, trade, finance) and under file:// —
    no fetch(), no dependency on styles.css or app.js.
@@ -98,14 +98,15 @@
       with clear guidance on where comparisons are reliable, approximate or not supported.</p>
 
     <h3>The project</h3>
-    <p>Data Darbar is an open explorer of Pakistan's official statistics. It brings together the
+    <p>Pakistan Data Atlas is an open explorer of Pakistan's official statistics. It brings together the
       population census, household and labour-force surveys, 8-digit external-trade data, the national
       accounts, the federal budget and the central bank's monetary and external-sector series — sources published by the
       <a href="https://www.pbs.gov.pk/" target="_blank" rel="noopener">Pakistan Bureau of Statistics (PBS)</a>,
       the <a href="https://www.finance.gov.pk/" target="_blank" rel="noopener">Finance Division</a> and the
       <a href="https://easydata.sbp.org.pk/" target="_blank" rel="noopener">State Bank of Pakistan</a> —
-      into a single set of interactive views. The name is a nod to the shrine in Lahore, reimagined here
-      as a place of gathering for Pakistan's data.</p>
+      into a single set of interactive views. It began as Data Darbar, a nod to the
+      shrine in Lahore as a place of gathering; the new name says plainly what it is: an atlas of
+      Pakistan's official figures, place by place.</p>
     <p>Every figure is traceable to its published source, and the cleaned data behind the site is held in
       a queryable DuckDB + Parquet warehouse rather than locked inside PDFs.</p>
 
@@ -130,7 +131,7 @@
     <h3>Built by</h3>
     <p><strong>Hiba Sameen</strong> is an economist and data scientist based in London. She holds a PhD in
       Economics and has worked across academia, government and think tanks on economic policy, with an
-      interest in data science and engineering focused on making public data more accessible. Data Darbar
+      interest in data science and engineering focused on making public data more accessible. Pakistan Data Atlas
       grew out of the frustration of comparing Pakistani statistics that are scattered across PDF tables
       and separate reports.</p>
     <p class="dd-about-links">
@@ -200,7 +201,7 @@
   `;
 
   var METH = `
-    <p>Data Darbar is built from a reproducible pipeline: raw PBS and Finance Division publications
+    <p>Pakistan Data Atlas is built from a reproducible pipeline: raw PBS and Finance Division publications
       (PDF tables parsed programmatically, CSV releases and survey microdata) and State Bank series fetched
       from its API are cleaned and normalised
       into a <strong>DuckDB + Parquet</strong> warehouse, then exported as the compact data files the site
@@ -595,7 +596,7 @@
     var host = document.createElement('div');
     host.id = 'ddModalHost';
     host.innerHTML =
-      modal('ddAboutModal', 'About Data Darbar', ABOUT) +
+      modal('ddAboutModal', 'About Pakistan Data Atlas', ABOUT) +
       modal('ddMethodologyModal', 'Methodology', METH) +
       modal('ddContactModal', 'Contact', CONTACT) +
       modal('ddMouzaModal', 'What is a mouza?', MOUZA);
@@ -657,7 +658,7 @@
           body: JSON.stringify({
             name: document.getElementById('ddcName').value.trim(),
             email: document.getElementById('ddcEmail').value.trim(),
-            _subject: document.getElementById('ddcSubject').value.trim() || 'Data Darbar Contact',
+            _subject: document.getElementById('ddcSubject').value.trim() || 'Pakistan Data Atlas Contact',
             message: document.getElementById('ddcMessage').value.trim(),
             _template: 'table'
           })

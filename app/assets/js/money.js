@@ -1,4 +1,4 @@
-/* Data Darbar — Monetary & External
+/* Pakistan Data Atlas — Monetary & External
    Charts SBP monetary and external series. Payload: data/money_data.js (window.DD_MONEY).
 
    Conventions follow finance.js: full redraw on every change (no D3 update pattern),

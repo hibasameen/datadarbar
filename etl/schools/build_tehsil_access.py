@@ -4,7 +4,7 @@ Tehsil-level school access from the released layer (schools_pk), by the same
 method as the piece: population-weighted straight-line distance (Lambert
 conformal conic, 1 km WorldPop grid) from every populated cell to the nearest
 government school of each sex in the cell's own region network, aggregated
-to Data Darbar's 553 ADM3 polygons. District aggregates on the same cells are
+to Pakistan Data Atlas's 553 ADM3 polygons. District aggregates on the same cells are
 written too, so the tehsil run can be checked against the piece's district
 numbers (school_distance_stats).
 

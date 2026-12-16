@@ -28,7 +28,7 @@ BOUNDS = APP / "data" / "boundaries"
 CONVENTIONS = [
     ("Published or derived",
      "Every table says whose figures it holds. <b>As published</b>: the source\u2019s own. "
-     "<b>Derived</b>: Data Darbar constructed them \u2014 computed, estimated from survey "
+     "<b>Derived</b>: Pakistan Data Atlas constructed them \u2014 computed, estimated from survey "
      "microdata, aggregated from satellite grids or points, or modelled \u2014 and they are not "
      "official statistics. <b>Includes derived</b>: the source\u2019s figures plus columns we "
      "built, each tagged <span class=\"dtag dtag-derived\">derived</span> in its field list."),
@@ -293,7 +293,7 @@ def licence_section(tables, name_of):
             + '</div>')
     return (
         '<section class="csec" id="licences"><div class="csec-head"><h2>Licences and reuse</h2>'
-        '<p>Data Darbar\u2019s own work \u2014 the cleaning, joins, crosswalks and derived '
+        '<p>Pakistan Data Atlas\u2019s own work \u2014 the cleaning, joins, crosswalks and derived '
         'columns \u2014 is <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" '
         'rel="noopener">CC BY 4.0</a>. The figures underneath keep their publisher\u2019s terms, '
         'and a table is never offered on freer terms than its source allows. Most of the '
@@ -379,14 +379,14 @@ duckdb.sql("""SELECT district, pending_end, pending_per_100k
 <div class="cmach-links">{btn("/data/warehouse/catalog.json", "catalog.json", icon="down")}
 <button type="button" class="cbtn ghost" id="cdict">{ICON["down"]}<span>Whole dictionary, Markdown</span></button>
 {btn("/query.html", "Open the SQL console", "primary", icon="sql")}</div></div></section>'''
-    extra = {"@type": "DataCatalog", "name": "Data Darbar Pakistan open data catalogue",
+    extra = {"@type": "DataCatalog", "name": "Pakistan Data Atlas Pakistan open data catalogue",
              "url": seo.ORIGIN + "/datasets/",
              "dataset": [{"@type": "Dataset", "name": name_of[t["name"]],
                           "url": seo.ORIGIN + "/datasets/" + slug(t["name"]) + "/",
                           "description": t["description"]} for t in tables]}
     page_shell("/datasets/", "Pakistan open data catalogue",
                "Every Pakistan census, survey, trade, budget, State Bank, court and energy "
-               "table Data Darbar publishes, with field definitions, periods, join keys, "
+               "table Pakistan Data Atlas publishes, with field definitions, periods, join keys, "
                "sample rows and Parquet downloads.", body, extra, seo)
 
 
@@ -427,7 +427,7 @@ def dataset_page(t, cat, name_of, safety, samples, seo):
            + "".join(f'<tr><td><code class="cfield">{E(c["name"])}</code>'
                      + (' <span class="dtag">key</span>' if c["name"] in keyset else '')
                      + (' <span class="dtag">period</span>' if sp and c["name"] == sp["column"] else '')
-                     + (' <span class="dtag dtag-derived" title="Constructed by Data Darbar, not '
+                     + (' <span class="dtag dtag-derived" title="Constructed by Pakistan Data Atlas, not '
                         'published by the source">derived</span>' if c.get("derived") else '')
                      + f'</td><td class="dty">{E(c["type"].lower())}</td>'
                      f'<td>{E(c["description"]) or "<span class=cnil>—</span>"}</td></tr>'
@@ -497,8 +497,8 @@ def dataset_page(t, cat, name_of, safety, samples, seo):
     pv = t.get("provenance") or {"type": "published", "label": "As published", "note": "",
                                  "derived_columns": []}
     pvtext = {"published": "The publisher\u2019s figures, as published.",
-              "mixed": "The publisher\u2019s figures, with columns Data Darbar constructed.",
-              "derived": "Data Darbar\u2019s figures, constructed from the sources named above. "
+              "mixed": "The publisher\u2019s figures, with columns Pakistan Data Atlas constructed.",
+              "derived": "Pakistan Data Atlas\u2019s figures, constructed from the sources named above. "
                          "They are not official statistics."}[pv["type"]]
     provbox = ('<div class="dside-box dprov"><h2>Provenance</h2>'
                f'<p><span class="cprov cprov-{pv["type"]}">{E(pv["label"])}</span></p>'
@@ -508,10 +508,10 @@ def dataset_page(t, cat, name_of, safety, samples, seo):
                    + ", ".join(f'<code>{E(c)}</code>' for c in pv["derived_columns"]) + '</p>')
                   if pv["derived_columns"] else '')
                + '</div>')
-    cite = provbox + licbox + (f'<div class="dside-box"><h2>Cite</h2><p class="dcite">Hiba Sameen / Data Darbar. '
+    cite = provbox + licbox + (f'<div class="dside-box"><h2>Cite</h2><p class="dcite">Hiba Sameen / Pakistan Data Atlas. '
             f'{E(title)}. {seo.ORIGIN}{path}. Release {E(str(cat["generated"]))}. '
-            + ('Derived by Data Darbar; not official statistics. ' if pv["type"] == "derived"
-               else 'Includes columns derived by Data Darbar. ' if pv["type"] == "mixed" else '')
+            + ('Derived by Pakistan Data Atlas; not official statistics. ' if pv["type"] == "derived"
+               else 'Includes columns derived by Pakistan Data Atlas. ' if pv["type"] == "mixed" else '')
             + f'{lic_txt}.</p></div>')
 
     body = (head + fx + notes
@@ -529,7 +529,7 @@ def dataset_page(t, cat, name_of, safety, samples, seo):
               "distribution": [{"@type": "DataDownload",
                                 "encodingFormat": "application/vnd.apache.parquet",
                                 "contentUrl": url}],
-              "includedInDataCatalog": {"@type": "DataCatalog", "name": "Data Darbar",
+              "includedInDataCatalog": {"@type": "DataCatalog", "name": "Pakistan Data Atlas",
                                         "url": seo.ORIGIN + "/datasets/"}}
     if sp:
         schema["temporalCoverage"] = f'{sp["from"]}/{sp["to"]}'

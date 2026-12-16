@@ -79,7 +79,7 @@ districts), a new release tag goes on every row and the old files stay in git.
 | `school_validation_tehsil.csv` | 403 | the count floors by tehsil (Sindh, Punjab, Balochistan, GB) |
 | `school_validation_summary.csv` | 18 | rank agreement between the layer's district distances and the villages' reports |
 | `census_enrolment_5_16_by_sex.csv` | 130 | Census 2023 Table 13(b) on the 2017 district frame |
-| `school_access_tehsil.csv` | 498 | the district distance measure recomputed on Data Darbar's 553 ADM3 polygons; feeds the map's Education → Distance to School layer |
+| `school_access_tehsil.csv` | 498 | the district distance measure recomputed on Pakistan Data Atlas's 553 ADM3 polygons; feeds the map's Education → Distance to School layer |
 
 ## How the school table was built
 
@@ -108,7 +108,7 @@ distances). `coord_resid_m` is the residual of that solve and
 `pin_vs_solved_m` the disagreement with the pin, kept so the choice can be
 audited row by row.
 
-`district_key` is the register's district mapped to Data Darbar's 147-district
+`district_key` is the register's district mapped to Pakistan Data Atlas's 147-district
 frame, with districts created after 2017 folded into their parents (Lower and
 Upper Chitral into Chitral, the three Kohistans, Duki into Loralai, Chaman into
 Killa Abdullah, Surab into Kalat, Kot Addu into Muzaffargarh, and so on).
@@ -173,7 +173,7 @@ districts or the eight AJK districts whose departments publish no list.
 
 ## Licence
 
-The compilation is released under CC BY 4.0, as is everything on Data Darbar.
+The compilation is released under CC BY 4.0, as is everything on Pakistan Data Atlas.
 The underlying records remain the departments'; cite them (the `source` and
 `source_url` columns) alongside Adaad when reusing the table.
 

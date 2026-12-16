@@ -77,10 +77,10 @@ def main():
          'Unique across all 157 PBS districts. The key place_indicators and both '
          'census panels draw districts on.'),
         ('district_key', 'district',
-         "Data Darbar's district slug, e.g. abbottabad.",
+         "Pakistan Data Atlas's district slug, e.g. abbottabad.",
          con.sql(f"""SELECT count(DISTINCT district_key) FROM
              '{(W / 'district_indicators.parquet').as_posix()}'""").fetchone()[0],
-         True, 'Data Darbar, on a 2015 boundary set',
+         True, 'Pakistan Data Atlas, on a 2015 boundary set',
          'A 2015 frame of 147 districts. Maps to district_code through '
          'etl/places/place_map.py, which handles nine spellings and seven real '
          'splits. Called dk in the tehsil payloads. Not the upper-case '
@@ -92,7 +92,7 @@ def main():
              header=true)""").fetchone()[0],
          True, 'COD-AB v01, rebuilt as a 160-district 2023 frame',
          'Tables drawn on COD polygons carry it beside an upper-case district_key '
-         "(ABBOTTABAD), which is not Data Darbar's and which the crosswalk calls "
+         "(ABBOTTABAD), which is not Pakistan Data Atlas's and which the crosswalk calls "
          'cod_district_key. Both join to district_code '
          'through district_crosswalk_cod_2023, which folds four Gilgit-Baltistan '
          'districts into their PBS parents. Keamari has no p-code; join it on the '

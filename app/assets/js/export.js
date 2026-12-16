@@ -1,4 +1,4 @@
-/* Data Darbar — export helpers for the SQL console.
+/* Pakistan Data Atlas — export helpers for the SQL console.
    Pure functions, no DOM: a store-only ZIP writer (so a CSV can travel with its
    method notes as one download, without a library) and the README builder that
    turns catalog.json entries into those notes. Exposed as window.DD_EXPORT and,
@@ -71,9 +71,9 @@
     opts = opts || {};
     var site = opts.site || 'https://hibasameen.github.io/datadarbar/';
     var L = [];
-    L.push('# ' + (opts.title || 'Data Darbar extract'));
+    L.push('# ' + (opts.title || 'Pakistan Data Atlas extract'));
     L.push('');
-    L.push('Extracted ' + new Date().toISOString().slice(0, 10) + ' from the Data Darbar warehouse (build ' +
+    L.push('Extracted ' + new Date().toISOString().slice(0, 10) + ' from the Pakistan Data Atlas warehouse (build ' +
            (cat.generated || '?') + ', catalogue v' + (cat.version || '?') + ').');
     if (opts.rows != null) L.push('Rows: ' + Number(opts.rows).toLocaleString('en-US') + '.');
     L.push('');
@@ -133,7 +133,7 @@
     L.push((cat.license || 'Derived data CC BY 4.0') + '. The underlying statistics are public ' +
            'publications of the Government of Pakistan and the State Bank of Pakistan.');
     L.push('');
-    L.push('Suggested citation: Sameen, H. (' + new Date().getFullYear() + '). *Data Darbar: ' +
+    L.push('Suggested citation: Sameen, H. (' + new Date().getFullYear() + '). *Pakistan Data Atlas: ' +
            (tables.length === 1 ? tables[0].name : 'warehouse extract') + '*. ' + site +
            ' — derived from ' + uniq(tables.map(function (t) { return t.source; }).filter(Boolean)).join('; ') + '.');
     L.push('');

@@ -1,4 +1,4 @@
-/* Data Darbar — GDP & Budget: interactive structure-of-the-economy dashboard.
+/* Pakistan Data Atlas — GDP & Budget: interactive structure-of-the-economy dashboard.
    D3 v7 + window.ECON.{structure,industry,budget,indicators,io}. Linked views:
    selYear (year cursor) and selSector (macro focus) drive the top panels.
 

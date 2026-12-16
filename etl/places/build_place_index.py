@@ -585,7 +585,7 @@ def main():
           f'{left} still duplicated')
 
     # Whose figure is it? Census-panel series are PBS's as published; a
-    # curated group is Data Darbar's where we computed, estimated or
+    # curated group is Pakistan Data Atlas's where we computed, estimated or
     # aggregated it (etl/catalog_meta.PLACES_DERIVED, audited per group).
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
     from catalog_meta import place_value_derived
@@ -596,7 +596,7 @@ def main():
                        ELSE _derived(group_key, indicator) END AS derived
         FROM place_indicator_index""")
     nd = con.sql("SELECT count(*) FILTER (WHERE derived), count(*) FROM place_indicator_index").fetchone()
-    print(f'  {nd[0]:,} of {nd[1]:,} indicators are Data Darbar\u2019s constructions, the rest as published')
+    print(f'  {nd[0]:,} of {nd[1]:,} indicators are Pakistan Data Atlas\u2019s constructions, the rest as published')
 
     ovals = ', '.join("('" + k + "', " + str(i) + ")" for i, k in enumerate(ORDER))
     con.execute(f"""COPY (SELECT i.* FROM place_indicator_index i

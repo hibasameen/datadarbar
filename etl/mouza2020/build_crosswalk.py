@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PBS Mouza Census tehsil -> Data Darbar ADM3 dd_id crosswalk.
+"""PBS Mouza Census tehsil -> Pakistan Data Atlas ADM3 dd_id crosswalk.
 
 The join is deliberately MANY-TO-ONE. PBS enumerates 595 tehsils against the
 boundary file's 553 because PBS carries sub-tehsils created after the polygons

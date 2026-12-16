@@ -24,7 +24,7 @@ import numpy as np, pandas as pd
 RELEASE = "2026-09"
 
 # ── district keys ──────────────────────────────────────────────────────────
-# Data Darbar's 147-district frame is the boundary the analysis used, with the
+# Pakistan Data Atlas's 147-district frame is the boundary the analysis used, with the
 # districts carved out after those boundaries were drawn summed back into the
 # parent. district_key is therefore the parent's Darbar key; district keeps the
 # source's own name so nothing is lost.
@@ -110,7 +110,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--src', required=True, type=Path)
     ap.add_argument('--darbar', required=True, type=Path)
-    ap.add_argument('--geojson', required=True, type=Path, help="Data Darbar's 147-district boundary file")
+    ap.add_argument('--geojson', required=True, type=Path, help="Pakistan Data Atlas's 147-district boundary file")
     ap.add_argument('--out', required=True, type=Path)
     a = ap.parse_args()
     S = a.src; F = S / 'fill-2026-09'

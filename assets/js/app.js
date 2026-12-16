@@ -843,7 +843,7 @@ function wireEvents() {
 
     const name    = document.getElementById('contactName').value.trim();
     const email   = document.getElementById('contactEmail').value.trim();
-    const subject = document.getElementById('contactSubject').value.trim() || 'Data Darbar Contact';
+    const subject = document.getElementById('contactSubject').value.trim() || 'Pakistan Data Atlas Contact';
     const message = document.getElementById('contactMessage').value.trim();
 
     // Obfuscated recipient — assembled at runtime to prevent scraping

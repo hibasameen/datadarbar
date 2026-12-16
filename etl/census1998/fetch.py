@@ -14,7 +14,7 @@ capture so the list can be checked against it.
 import argparse, datetime, hashlib, html, json, pathlib, re, time, urllib.request
 
 PAGE = 'https://www.pbs.gov.pk/censusarchive/'
-UA = {'User-Agent': 'Mozilla/5.0 (Data Darbar; data@adaad.org)'}
+UA = {'User-Agent': 'Mozilla/5.0 (Pakistan Data Atlas; data@adaad.org)'}
 # The NCR/PCR/RCR links on the same page are the 2017 census reports (their
 # own title pages say Census-2017), filed beside the 1998 material - so they are
 # deliberately not matched here.

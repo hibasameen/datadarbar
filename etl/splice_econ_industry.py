@@ -9,7 +9,7 @@ same block as a standalone file; not loaded by the page).
 
     python3 etl/splice_econ_industry.py [path/to/industry.json]
 
-Default input: <Data Darbar>/data_darbar_warehouse/econ_data/industry.json,
+Default input: <Pakistan Data Atlas>/data_darbar_warehouse/econ_data/industry.json,
 written by etl/build_industry.py.
 """
 import json
