@@ -40,7 +40,7 @@ def cards(index):
 
 def page(cs):
     shell = (APP / 'assets/css/shell.css').as_uri()
-    mark = (APP / 'assets/img/logo-mark.png').as_uri()
+    mark = (APP / 'assets/img/logo-mark.svg').as_uri()
     accent = {'places': 'var(--green-700)', 'economy': 'var(--gold-600)',
               'state': 'var(--teal-700)'}
     arts = ''.join(f'''

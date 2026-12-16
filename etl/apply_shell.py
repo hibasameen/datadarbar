@@ -73,7 +73,7 @@ def header(here, root=''):
         f'{BEGIN_H}\n'
         '<header class="site-header">\n'
         f'  <a class="header-brand" href="{root}index.html">'
-        f'<img src="{root}assets/img/logo-mark.png" class="header-logo" alt="" width="32" height="32"/>'
+        f'<img src="{root}assets/img/logo-mark.svg" class="header-logo" alt="" width="32" height="32"/>'
         '<span class="header-text"><span class="header-title">Pakistan Data Atlas</span>'
         '<span class="header-tagline">formerly Data Darbar</span></span></a>\n'
         f'  <nav class="header-nav" aria-label="Sections">{nav}</nav>\n'
