@@ -36,7 +36,10 @@ Each such row carries a `note` in `econ_census_2023_psic`.
 - Table 1 and Table 3 agree in 1,869 of the 1,870 district-section rows both print; Tables 2 and 4 differ in
   14 of 2,788.
 
-## Known difference from the map
-The `econCensus` group in Places (built by `load_economic_census` in `etl/build_dataset.py`) sums the PSIC
-rows that carry a code, so it leaves out PBS's "Others" row: Attock shows 68,169 establishments there and
-68,514 here. Not changed by this build.
+## The map
+The `econCensus` group in Places (built by `load_economic_census` in `etl/build_dataset.py`) reads Table 1 from
+the same workbooks and carries the same totals, "Others" included: Attock is 68,514 in both. Its sector shares
+are of that total, and "Others" sits in none of the named sectors, so the five shares add to slightly under 100.
+Until 2026-12-19 the map left "Others" out and showed no workforce for Kalat, Kohistan and Panjgur, where one
+cell is blank. `etl/rebuild_economic_census.py` refreshes the map's figures and stops if the national totals
+differ from `econ_census_2023_district`.

@@ -49,12 +49,12 @@ Karachi West,147,Sindh,Work,lfs_agri,Employed in agriculture (%),,4.11,,122,127,
 Karachi West,147,Sindh,Work,lfs_manu,Employed in manufacturing (%),,28.37,,3,127,10.17,10.32,,Karachi West; Keamari
 Karachi West,147,Sindh,Work,lfs_trade,Employed in trade (%),,27.2,,4,127,13.0,14.52,,Karachi West; Keamari
 Karachi West,147,Sindh,Work,lfs_youth,Youth aged 15–24 in work (%),,31.53,,92,127,40.52,36.33,,Karachi West; Keamari
-Karachi West,147,Sindh,Work,estab,Business establishments,,59286.0,,46,129,42818.5,39168.0,,
-Karachi West,147,Sindh,Work,workforce,People working in establishments,,188039.0,,40,126,137754.0,134212.0,,
-Karachi West,147,Sindh,Work,workers_per_est,Workers per establishment,,3.17,,75,126,3.35,3.395,,
-Karachi West,147,Sindh,Work,est_manu,Establishments in manufacturing (%),,11.83,,12,129,8.71,8.47,,
-Karachi West,147,Sindh,Work,est_trade,Establishments in wholesale and retail trade (%),,58.87,,3,129,46.48,45.67,,
-Karachi West,147,Sindh,Work,est_services,Establishments in services (%),,27.84,,105,129,33.62,32.83,,
+Karachi West,147,Sindh,Work,estab,Business establishments,,59742.0,,46,129,43100.5,39303.0,,
+Karachi West,147,Sindh,Work,workforce,People working in establishments,,189292.0,,40,129,138538.0,133410.0,,
+Karachi West,147,Sindh,Work,workers_per_est,Workers per establishment,,3.17,,78,129,3.34,3.41,,
+Karachi West,147,Sindh,Work,est_manu,Establishments in manufacturing (%),,11.74,,12,129,8.66,8.43,,
+Karachi West,147,Sindh,Work,est_trade,Establishments in wholesale and retail trade (%),,58.42,,3,129,46.22,45.43,,
+Karachi West,147,Sindh,Work,est_services,Establishments in services (%),,27.63,,105,129,33.445,32.63,,
 Karachi West,147,Sindh,Health and children,stunting,Children under 5 stunted (%),,45.3,,56,145,53.7,38.3,,Karachi West; Keamari
 Karachi West,147,Sindh,Health and children,underweight,Children under 5 underweight (%),,33.2,,44,145,42.7,24.4,,Karachi West; Keamari
 Karachi West,147,Sindh,Health and children,wasting,Children under 5 wasted (%),,9.5,,59,145,14.3,8.8,,Karachi West; Keamari
