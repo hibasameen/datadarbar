@@ -1,0 +1,42 @@
+# Economic Census 2023: district tables
+
+`build.py` reads PBS's Excel workbooks in `raw_data/pbs/Economic Census/` (outside the repo) and writes three
+tables to `app/data/warehouse/`:
+
+| Table | Rows | From |
+|---|---|---|
+| `econ_census_2023_district` | 135 | the printed total of each of PBS's four tables, side by side |
+| `econ_census_2023_psic` | 2,746 | Table 1 (establishments, workforce) joined to Table 3 (size) on the PSIC code |
+| `econ_census_2023_unit_type` | 2,835 | Table 2 joined to Table 4 on PBS's unit-type code |
+
+    python3 etl/econ_census_2023/build.py
+    python3 etl/catalog_merge.py econ_census_2023
+    python3 scripts/build_seo.py
+
+## The source
+Fifteen workbooks, one block per district: Tables 1 to 4 for Punjab (36 districts), Sindh (30) and
+Balochistan (34), and Tables 1, 2 and 4 for Khyber Pakhtunkhwa (35). KP's Table 3 is not among the files.
+Islamabad, Azad Jammu & Kashmir and Gilgit-Baltistan have no workbook. District names are spelled several
+ways between tables (ZOHB, GAWADAR, JHUNG, SAWAT, MIRPUR ...); `ALIAS` maps them to the PBS 2023 names and
+the build stops on a name it cannot place.
+
+## What is read rather than copied
+- Sanghar's block in Sindh Table 2 has no header row; the previous header applies.
+- Khairpur's Table 3 labels sit one row out of step with their PSIC codes for nine sections. The code is
+  followed: it reproduces Table 1 (wholesale and retail 31,477 = 31,026 + 451).
+- Lahore's Table 3 has a row with no label (2,687 and 620) and a row labelled "others" with code 99. The
+  first is read as Others and the second as section U; both then equal Table 1 (3,307 and 2).
+Each such row carries a `note` in `econ_census_2023_psic`.
+
+## Checks (2026-12-19)
+- Every block's rows add to PBS's printed total, in all 15 workbooks.
+- 7,056,787 establishments and a workforce of 24,722,607 across the four provinces.
+- The four tables agree on the district totals in 116 of 135 districts. The other 19 differ by at most 17
+  establishments and 610 workers; province totals agree across tables.
+- Table 1 and Table 3 agree in 1,869 of the 1,870 district-section rows both print; Tables 2 and 4 differ in
+  14 of 2,788.
+
+## Known difference from the map
+The `econCensus` group in Places (built by `load_economic_census` in `etl/build_dataset.py`) sums the PSIC
+rows that carry a code, so it leaves out PBS's "Others" row: Attock shows 68,169 establishments there and
+68,514 here. Not changed by this build.

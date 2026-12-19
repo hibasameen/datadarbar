@@ -4581,6 +4581,311 @@
    ]
   },
   {
+   "name": "econ_census_2023_district",
+   "file": "econ_census_2023_district.parquet",
+   "bytes": 14058,
+   "rows": 135,
+   "description": "Establishments and workforce in each district from the Economic Census 2023, with the total each of PBS’s four tables prints and whether they agree.",
+   "notes": "PBS’s Economic Census 2023 listed establishments alongside the Digital Census of 2023 and published four district tables for each province: establishments and workforce by PSIC section (Table 1) and by unit type (Table 2), and establishments by size - under 10 workers, 10 and above - by PSIC section (Table 3) and by unit type (Table 4). These are read from PBS’s Excel workbooks, one block per district, and no figure is changed. Coverage is 135 districts: Punjab 36, Sindh 30, Khyber Pakhtunkhwa 35, Balochistan 34. Islamabad, Azad Jammu & Kashmir and Gilgit-Baltistan have no workbook, and Khyber Pakhtunkhwa’s Table 3 is not among the files, so its size split exists by unit type only. An establishment whose workforce was not recorded is counted by PBS as under 10. The four tables are separate tabulations and do not always agree: 116 of 135 districts carry the same totals in every table, and the other 19 differ by at most 17 establishments and 610 workers (econ_census_2023_district says which). Workforce is persons engaged as recorded at listing, not employment from a labour force survey. One row per district. establishments and workforce are Table 1’s printed totals; the other columns are the totals of Tables 2, 3 and 4, kept side by side because they are PBS’s and differ in 19 districts. Peshawar is the largest gap in workforce (587,659 in Table 1, 588,269 in Table 2) and Mastung and Dera Bugti in establishments (17 each, in opposite directions). The four provinces together have 7,056,787 establishments and a workforce of 24,722,607.",
+   "unit": "establishments; persons",
+   "source": "Pakistan Bureau of Statistics, Economic Census 2023, district tables 1 to 4 (Excel workbooks by province), saved 2026-03-29",
+   "columns": [
+    {
+     "name": "province",
+     "type": "VARCHAR",
+     "description": "province"
+    },
+    {
+     "name": "district_code",
+     "type": "VARCHAR",
+     "description": "PBS 2023 district code"
+    },
+    {
+     "name": "district",
+     "type": "VARCHAR",
+     "description": "district, as the PBS 2023 boundary file names it"
+    },
+    {
+     "name": "establishments",
+     "type": "BIGINT",
+     "description": "establishments, Table 1’s printed total"
+    },
+    {
+     "name": "workforce",
+     "type": "BIGINT",
+     "description": "workforce, Table 1’s printed total"
+    },
+    {
+     "name": "establishments_table2",
+     "type": "BIGINT",
+     "description": "establishments, Table 2’s printed total"
+    },
+    {
+     "name": "workforce_table2",
+     "type": "BIGINT",
+     "description": "workforce, Table 2’s printed total"
+    },
+    {
+     "name": "under_10_table3",
+     "type": "BIGINT",
+     "description": "establishments with under 10 workers, Table 3’s total; NULL for Khyber Pakhtunkhwa"
+    },
+    {
+     "name": "ten_plus_table3",
+     "type": "BIGINT",
+     "description": "establishments with 10 or more workers, Table 3’s total; NULL for Khyber Pakhtunkhwa"
+    },
+    {
+     "name": "under_10_table4",
+     "type": "BIGINT",
+     "description": "establishments with under 10 workers, Table 4’s total"
+    },
+    {
+     "name": "ten_plus_table4",
+     "type": "BIGINT",
+     "description": "establishments with 10 or more workers, Table 4’s total"
+    },
+    {
+     "name": "tables_agree",
+     "type": "BOOLEAN",
+     "description": "TRUE where every table gives the same establishments and the same workforce",
+     "derived": true
+    },
+    {
+     "name": "establishments_gap",
+     "type": "BIGINT",
+     "description": "largest minus smallest establishment total across the tables",
+     "derived": true
+    },
+    {
+     "name": "workforce_gap",
+     "type": "BIGINT",
+     "description": "Table 1 and Table 2 workforce, larger minus smaller",
+     "derived": true
+    },
+    {
+     "name": "workers_per_establishment",
+     "type": "DOUBLE",
+     "description": "workforce / establishments, from Table 1",
+     "derived": true
+    },
+    {
+     "name": "share_10_plus_pct",
+     "type": "DOUBLE",
+     "description": "share of establishments with 10 or more workers, from Table 4",
+     "derived": true
+    }
+   ],
+   "kind": "places",
+   "licence": {
+    "reuse": "open",
+    "label": "Open",
+    "note": "PBS’s printed totals; the comparison across its four tables and the two ratios are Data Darbar’s.",
+    "terms": [
+     {
+      "key": "pbs-open",
+      "name": "PBS open licence",
+      "url": "https://www.pbs.gov.pk/wp-content/uploads/2020/07/policy.pdf",
+      "summary": "PBS Data Dissemination Policy (August 2026), section 9.1: copy, adapt and redistribute, commercially too, acknowledging PBS as the source, marking changes, and not presenting derived figures as official PBS statistics."
+     }
+    ]
+   },
+   "provenance": {
+    "type": "mixed",
+    "label": "Includes derived",
+    "note": "The totals are PBS’s, one set per table; whether they agree, the gaps, workers per establishment and the share with 10 or more workers are computed from them.",
+    "derived_columns": [
+     "tables_agree",
+     "establishments_gap",
+     "workforce_gap",
+     "workers_per_establishment",
+     "share_10_plus_pct"
+    ]
+   },
+   "keys": [
+    "district_code",
+    "district",
+    "province"
+   ]
+  },
+  {
+   "name": "econ_census_2023_psic",
+   "file": "econ_census_2023_psic.parquet",
+   "bytes": 30890,
+   "rows": 2746,
+   "description": "Establishments and workforce by industry in each district: the 20 PSIC sections and an unclassified remainder, with the split into establishments under and over 10 workers.",
+   "notes": "PBS’s Economic Census 2023 listed establishments alongside the Digital Census of 2023 and published four district tables for each province: establishments and workforce by PSIC section (Table 1) and by unit type (Table 2), and establishments by size - under 10 workers, 10 and above - by PSIC section (Table 3) and by unit type (Table 4). These are read from PBS’s Excel workbooks, one block per district, and no figure is changed. Coverage is 135 districts: Punjab 36, Sindh 30, Khyber Pakhtunkhwa 35, Balochistan 34. Islamabad, Azad Jammu & Kashmir and Gilgit-Baltistan have no workbook, and Khyber Pakhtunkhwa’s Table 3 is not among the files, so its size split exists by unit type only. An establishment whose workforce was not recorded is counted by PBS as under 10. The four tables are separate tabulations and do not always agree: 116 of 135 districts carry the same totals in every table, and the other 19 differ by at most 17 establishments and 610 workers (econ_census_2023_district says which). Workforce is persons engaged as recorded at listing, not employment from a labour force survey. One row per district and PSIC section, joining Table 1 (establishments, workforce) to Table 3 (the size split) on the PSIC code. PBS does not print a section with nothing to report, so an absent row means none, and a NULL means that table has no row for the section: 83 rows are in Table 1 only and 58 in Table 3 only, all of them zero or one establishment, besides Khyber Pakhtunkhwa, which has no Table 3. Where both tables have the row they agree in 1,869 of 1,870. ‘Others’ is PBS’s row with no PSIC code (43,440 establishments); psic_section is NULL there. Two things in Table 3 are read rather than copied, and note says so on each row: Khairpur’s labels are printed one row out of step with their codes for nine sections, and the code is followed because it is what matches Table 1; and one Lahore row has no label and is read as Others, which also matches Table 1.",
+   "unit": "establishments; persons",
+   "source": "Pakistan Bureau of Statistics, Economic Census 2023, district tables 1 and 3 (Excel workbooks by province), saved 2026-03-29",
+   "columns": [
+    {
+     "name": "province",
+     "type": "VARCHAR",
+     "description": "province"
+    },
+    {
+     "name": "district_code",
+     "type": "VARCHAR",
+     "description": "PBS 2023 district code"
+    },
+    {
+     "name": "district",
+     "type": "VARCHAR",
+     "description": "district, as the PBS 2023 boundary file names it"
+    },
+    {
+     "name": "psic_section",
+     "type": "VARCHAR",
+     "description": "PSIC / ISIC Rev. 4 section letter, A to U; NULL for Others",
+     "derived": true
+    },
+    {
+     "name": "psic_codes",
+     "type": "VARCHAR",
+     "description": "the two-digit PSIC divisions PBS prints for the section, e.g. 10-33"
+    },
+    {
+     "name": "activity",
+     "type": "VARCHAR",
+     "description": "PBS’s name for the section"
+    },
+    {
+     "name": "establishments",
+     "type": "BIGINT",
+     "description": "establishments (Table 1)"
+    },
+    {
+     "name": "workforce",
+     "type": "BIGINT",
+     "description": "workforce (Table 1)"
+    },
+    {
+     "name": "establishments_under_10",
+     "type": "BIGINT",
+     "description": "establishments with under 10 workers (Table 3)"
+    },
+    {
+     "name": "establishments_10_plus",
+     "type": "BIGINT",
+     "description": "establishments with 10 or more workers (Table 3)"
+    },
+    {
+     "name": "note",
+     "type": "VARCHAR",
+     "description": "set where the row was read rather than copied from Table 3"
+    }
+   ],
+   "kind": "places",
+   "licence": {
+    "reuse": "open",
+    "label": "Open",
+    "note": "PBS’s figures, read from its Excel workbooks by Data Darbar.",
+    "terms": [
+     {
+      "key": "pbs-open",
+      "name": "PBS open licence",
+      "url": "https://www.pbs.gov.pk/wp-content/uploads/2020/07/policy.pdf",
+      "summary": "PBS Data Dissemination Policy (August 2026), section 9.1: copy, adapt and redistribute, commercially too, acknowledging PBS as the source, marking changes, and not presenting derived figures as official PBS statistics."
+     }
+    ]
+   },
+   "provenance": {
+    "type": "published",
+    "label": "As published",
+    "note": "PBS’s Tables 1 and 3, joined on the PSIC code; no figure is changed. The section letter is added.",
+    "derived_columns": [
+     "psic_section"
+    ]
+   },
+   "keys": [
+    "district_code",
+    "district",
+    "province"
+   ]
+  },
+  {
+   "name": "econ_census_2023_unit_type",
+   "file": "econ_census_2023_unit_type.parquet",
+   "bytes": 27528,
+   "rows": 2835,
+   "description": "Establishments and workforce by kind of unit in each district - shops, factories, schools, mosques, hospitals, banks, cattle farms and 14 other kinds - with the split into establishments under and over 10 workers.",
+   "notes": "PBS’s Economic Census 2023 listed establishments alongside the Digital Census of 2023 and published four district tables for each province: establishments and workforce by PSIC section (Table 1) and by unit type (Table 2), and establishments by size - under 10 workers, 10 and above - by PSIC section (Table 3) and by unit type (Table 4). These are read from PBS’s Excel workbooks, one block per district, and no figure is changed. Coverage is 135 districts: Punjab 36, Sindh 30, Khyber Pakhtunkhwa 35, Balochistan 34. Islamabad, Azad Jammu & Kashmir and Gilgit-Baltistan have no workbook, and Khyber Pakhtunkhwa’s Table 3 is not among the files, so its size split exists by unit type only. An establishment whose workforce was not recorded is counted by PBS as under 10. The four tables are separate tabulations and do not always agree: 116 of 135 districts carry the same totals in every table, and the other 19 differ by at most 17 establishments and 610 workers (econ_census_2023_district says which). Workforce is persons engaged as recorded at listing, not employment from a labour force survey. One row per district and unit type, joining Table 2 (establishments, workforce) to Table 4 (the size split) on PBS’s unit-type code. Table 4 prints all 21 types for every district; Table 2 leaves out a type with nothing to report, so 47 rows have a NULL in establishments and workforce and zeros in the size split. The two tables give a different count in 14 rows. Unit-type names are Table 4’s: PBS notes that ‘post office’ covers courier and delivery services, public and private, and that police stations include chowkis and check-posts; ‘Hospital’ is printed as ‘Health Establishments’ in parts of Table 2. Codes 1, 5 and 23 are not published.",
+   "unit": "establishments; persons",
+   "source": "Pakistan Bureau of Statistics, Economic Census 2023, district tables 2 and 4 (Excel workbooks by province), saved 2026-03-29",
+   "columns": [
+    {
+     "name": "province",
+     "type": "VARCHAR",
+     "description": "province"
+    },
+    {
+     "name": "district_code",
+     "type": "VARCHAR",
+     "description": "PBS 2023 district code"
+    },
+    {
+     "name": "district",
+     "type": "VARCHAR",
+     "description": "district, as the PBS 2023 boundary file names it"
+    },
+    {
+     "name": "unit_type_code",
+     "type": "BIGINT",
+     "description": "PBS’s unit-type code (2 to 24)"
+    },
+    {
+     "name": "unit_type",
+     "type": "VARCHAR",
+     "description": "the kind of unit, as Table 4 names it"
+    },
+    {
+     "name": "establishments",
+     "type": "BIGINT",
+     "description": "establishments (Table 2)"
+    },
+    {
+     "name": "workforce",
+     "type": "BIGINT",
+     "description": "workforce (Table 2)"
+    },
+    {
+     "name": "establishments_under_10",
+     "type": "BIGINT",
+     "description": "establishments with under 10 workers (Table 4)"
+    },
+    {
+     "name": "establishments_10_plus",
+     "type": "BIGINT",
+     "description": "establishments with 10 or more workers (Table 4)"
+    }
+   ],
+   "kind": "places",
+   "licence": {
+    "reuse": "open",
+    "label": "Open",
+    "note": "PBS’s figures, read from its Excel workbooks by Data Darbar.",
+    "terms": [
+     {
+      "key": "pbs-open",
+      "name": "PBS open licence",
+      "url": "https://www.pbs.gov.pk/wp-content/uploads/2020/07/policy.pdf",
+      "summary": "PBS Data Dissemination Policy (August 2026), section 9.1: copy, adapt and redistribute, commercially too, acknowledging PBS as the source, marking changes, and not presenting derived figures as official PBS statistics."
+     }
+    ]
+   },
+   "provenance": {
+    "type": "published",
+    "label": "As published",
+    "note": "PBS’s Tables 2 and 4, joined on its unit-type code; no figure is changed.",
+    "derived_columns": []
+   },
+   "keys": [
+    "district_code",
+    "district",
+    "province"
+   ]
+  },
+  {
    "name": "emissions_district_year",
    "file": "emissions_district_year.parquet",
    "bytes": 31650,
