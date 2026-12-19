@@ -77,6 +77,8 @@ KIND = {
     'agri_census_2010_district': 'places',
     'agri_census_2010_long': 'places',
     'agri_census_2010_tables': 'places',
+    'agri_credit_district': 'places',
+    'agri_credit_long': 'places',
     'diaspora_emigrants_district': 'places',
 
     'national_accounts': 'economy',
@@ -316,6 +318,8 @@ LICENCE = {
                          'follow the survey programmes.'),
     'police_crime_annual': (['gov-unlicensed'], 'Provincial police returns.'),
     'police_crime_district': (['gov-unlicensed'], 'Provincial police returns.'),
+    'agri_credit_district': (['sbp'], 'SBP\u2019s figures read from its Excel and PDF releases; the totals and the 2023 district codes are Data Darbar\u2019s.'),
+    'agri_credit_long': (['sbp'], 'SBP\u2019s figures, read from its Excel and PDF releases by Data Darbar.'),
     'sbp_handbook_series': (['sbp'], ''),
     'sbp_observations': (['sbp'], ''),
     'sbp_series_catalog': (['sbp'], ''),
@@ -386,6 +390,14 @@ PROVENANCE = {
         'sbp_handbook_series', 'sbp_observations', 'sbp_series_catalog',
         'sindh_crime_annual', 'sindh_fir_daily', 'trade_by_group', 'trade_hs8',
         'trade_monthly_totals', 'wdi_comparators']},
+    'agri_credit_long': ('published', 'Every cell of SBP\u2019s district releases, read from its Excel files '
+                         'and from the text of its PDFs; no figure is changed.', []),
+    'agri_credit_district': ('mixed', 'The holding-class amounts are SBP\u2019s; the farm and non-farm '
+                             'totals are summed from them rather than taken from SBP\u2019s printed '
+                             'total, and the 2023 district codes are assigned by Data Darbar.',
+                             ['farm_disbursed_mn', 'nonfarm_disbursed_mn', 'farm_outstanding_mn',
+                              'nonfarm_outstanding_mn', 'farm_borrowers', 'nonfarm_borrowers',
+                              'district_code', 'district']),
     'agri_census_2010_long': ('published', 'Every printed cell of PBS\u2019s tabulations, read from the PDF '
                               'text layer; no figure is changed.', []),
     'agri_census_2010_district': ('mixed', 'Counts and areas are PBS\u2019s; the average farm size, the '
@@ -552,6 +564,8 @@ PLACES_DERIVED = {
         'employment': {'lfpr*', 'employment_ratio*', 'unemployment_rate*', 'pct_paid_employee',
                        'pct_self_employed', 'pct_unpaid_family', 'not_in_lf'},
         'econCensus': {'avg_workers_per_est', 'pct_*'},
+        'agriCredit': {'farm_subsistence_pct', 'farm_disbursed_mn', 'nonfarm_disbursed_mn',
+                       'farm_outstanding_mn', 'farm_borrowers'},
     },
     # every other group is constructed: microdata estimates (PSLM, HIES, LFS,
     # DHS, MICS), Mouza shares, MPI, satellite and access statistics

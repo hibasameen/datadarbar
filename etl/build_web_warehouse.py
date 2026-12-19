@@ -2902,6 +2902,101 @@ def register_agri_census_2010(register):
         )
 
 
+def register_agri_credit(register):
+    """State Bank of Pakistan district-wise agriculture credit, built by
+    etl/places/build_agri_credit.py from the long table etl/sbp_agri_credit/ makes.
+    Added with catalog_merge.py agri_credit."""
+    common = ("The State Bank of Pakistan publishes, every half year, what banks lent to agriculture "
+              "in each district: 31 releases from July-December 2007 to July-June 2024, read here from "
+              "its Excel files where it posted them (ten releases from December 2017) and from the text "
+              "of its PDFs otherwise. The figures are cumulative within the fiscal year, so a "
+              "July-December release and the July-June release that follows overlap and must not be "
+              "added; months says which is which. July-December 2022, 2022-23 and July-December 2023 "
+              "were not published by district. These are bank loans: microfinance is printed as one row "
+              "per province from 2016-17 and is not allocated to districts. SBP does not publish how a "
+              "bank assigns a loan to a district, and it is plainly not by where the land is: Islamabad "
+              "shows Rs 34 billion of farm credit to 250 borrowers in 2023-24, so large loans sit with "
+              "the lending office or the borrower’s registered address, in Islamabad, Karachi, "
+              "Lahore, Rawalpindi and a few other cities. Amounts are nominal Rs million. The farm sector is split by size of "
+              "holding (subsistence, economic, above economic) and the non-farm sector, which is "
+              "livestock, poultry, fisheries and similar, by small and large borrowers; SBP’s "
+              "definitions are in its Indicative Credit Limits and Eligible Items for Agriculture "
+              "Financing. ")
+    f = OUT / "agri_credit_district.parquet"
+    if f.exists():
+        register(
+            "agri_credit_district",
+            "Bank credit to agriculture by district and half-year, 2007 to 2024: farm credit by size "
+            "of holding, non-farm credit, amounts outstanding and borrowers.",
+            common + "One row per release and district as SBP names it, with the 2023 district or "
+            "districts it corresponds to. Every total is the sum of SBP’s holding classes, not its "
+            "printed Total column, which carries stale values in places; the classes add from "
+            "districts to the provincial bank total in 2,297 of 2,304 blocks, and each province agrees "
+            "with SBP’s separate province summary in 5,945 of 5,948 cells over the 29 releases that "
+            "have one. SBP’s frame predates "
+            "2023: Karachi is one unit, tribal agencies and Frontier Regions are listed separately, and "
+            "districts divided since appear whole, so district_code can hold several codes. Borrower "
+            "counts and outstanding amounts change definition across the series; borrowers_basis and "
+            "outstanding_basis say which applies.",
+            {"period_end": "last day of the period the release covers",
+             "fiscal_year": "July-June fiscal year, e.g. 2023-24",
+             "months": "6 for a July-December release, 12 for a full fiscal year",
+             "province": "province or territory; SBP lists Islamabad under Punjab",
+             "sbp_district": "the district as SBP prints it",
+             "district_code": "PBS 2023 district code; several, space-separated, where SBP’s unit is now more than one district",
+             "district": "the 2023 district name or names",
+             "farm_disbursed_mn": "farm credit disbursed in the period, sum of the three holding classes",
+             "farm_subsistence_mn": "of which to subsistence holdings",
+             "farm_economic_mn": "of which to economic holdings",
+             "farm_above_economic_mn": "of which to holdings above the economic size",
+             "nonfarm_disbursed_mn": "non-farm credit disbursed in the period, small plus large",
+             "nonfarm_small_mn": "of which to small borrowers",
+             "nonfarm_large_mn": "of which to large borrowers",
+             "farm_outstanding_mn": "farm credit outstanding at period end",
+             "nonfarm_outstanding_mn": "non-farm credit outstanding at period end",
+             "outstanding_basis": "principal, or not stated (releases to December 2008 and December 2016)",
+             "farm_borrowers": "farm borrowers as SBP counts them in that release",
+             "nonfarm_borrowers": "non-farm borrowers as SBP counts them in that release",
+             "borrowers_basis": "borrowers receiving credit in the period, or not stated (releases before December 2016)",
+             "source_file": "the SBP file the row was read from"},
+            "State Bank of Pakistan, Agriculture Credit Data - District Wise "
+            "(archive.sbp.org.pk/acd/district-Detail.asp), pulled 2026-12-19",
+            f"SELECT * FROM '{f.as_posix()}'",
+            unit="Rs million (nominal); borrowers in numbers",
+        )
+    f = OUT / "agri_credit_long.parquet"
+    if f.exists():
+        register(
+            "agri_credit_long",
+            "Every cell of the State Bank of Pakistan’s district-wise agriculture credit "
+            "releases, 2007 to 2024, as published.",
+            common + "This is the releases cell by cell: district rows, SBP’s provincial totals, "
+            "its microfinance rows and the national row (row_kind), for each holding class including "
+            "its printed Total (holding_class = 'total'), which is kept here but should not be relied "
+            "on. The measures differ by era and layout says which set a release uses: L4 (borrowers, "
+            "disbursed, recovered, outstanding), L8 (recoveries and outstanding split into principal "
+            "and mark-up) and L5 (disbursed and outstanding borrowers counted separately). A dash in "
+            "the source is read as zero and an empty cell as null. 29 rows that the PDF text garbles "
+            "are read from the same file’s raw text order; source_row is negative for those.",
+            {"period_end": "last day of the period the release covers",
+             "fiscal_year": "July-June fiscal year", "months": "6 or 12; figures are cumulative within the fiscal year",
+             "province": "province or territory, or Pakistan for the national row",
+             "row_kind": "district, sub_total (within Khyber Pakhtunkhwa), province_banks, province_mfi, province_all or national",
+             "name": "the row label as SBP prints it",
+             "sector": "farm or non_farm",
+             "holding_class": "subsistence, economic, above_economic (farm); small_farm, large_farm (non-farm); or SBP’s printed total",
+             "measure": "what the cell counts; the set depends on layout",
+             "value": "Rs million, or a number of borrowers",
+             "layout": "L4, L8 or L5: the column layout of the release",
+             "source_format": "xls or pdf", "source_file": "the SBP file",
+             "source_row": "row in the sheet, or line in the PDF text; negative when read from raw text order"},
+            "State Bank of Pakistan, Agriculture Credit Data - District Wise "
+            "(archive.sbp.org.pk/acd/district-Detail.asp), pulled 2026-12-19",
+            f"SELECT * FROM '{f.as_posix()}'",
+            unit="Rs million (nominal); borrowers in numbers",
+        )
+
+
 def finalise_catalog(tables, con):
     """Stamp shelf, licence, provenance, span, keys and sample rows onto each
     table entry (in place) and return the samples dict. Fails on a table the
