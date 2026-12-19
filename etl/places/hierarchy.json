@@ -2,8 +2,8 @@
  "generated_from": "places-metric-crosswalk.json",
  "crosswalk_sha256": "71304d2964dbef12ed4541a56fc15b294b52cb0794e6855eddfb466214126cbb",
  "source_snapshot_sha256": "6b884dce8d87178b94563bd8bd49d1a5e67591442a446bda473b3e9ebadf3ef7",
- "entries": 5310,
- "extra_entries": 109,
+ "entries": 5316,
+ "extra_entries": 115,
  "vocab": {
   "topic": [
    "Population & households",
@@ -81,7 +81,8 @@
    "Livestock",
    "Farm machinery & tubewells",
    "Crops reported by farms",
-   "Land ownership"
+   "Land ownership",
+   "Agricultural credit"
   ],
   "family": [
    "Population growth",
@@ -175,7 +176,8 @@
    "Farm structure (Agricultural Census 2024)",
    "Livestock & machinery (Agricultural Census 2024)",
    "Crops reported by farms (Agricultural Census 2024)",
-   "Land ownership (PSLM 2019-20, rural households)"
+   "Land ownership (PSLM 2019-20, rural households)",
+   "Agricultural credit (State Bank of Pakistan)"
   ],
   "metric": [
    "Growth rate (%)",
@@ -294,7 +296,8 @@
    "Year; comparison period; statistic; satellite source",
    "Index or percentile; model/source",
    "Year; district",
-   "District"
+   "District",
+   "District; fiscal year"
   ],
   "review": [
    "Retain source definition; validate dimensions during implementation",
@@ -306,7 +309,8 @@
    "Check duplicate-looking crop labels against source crop IDs; retain separately",
    "Unresolved source label; retain original selectable entry",
    "Weighted sample estimate (PBS Agricultural Census 2024); 15% design margin at district level",
-   "Data Darbar estimate from PSLM 2019-20 microdata (Section G), rural households, PSU weights; districts with fewer than 30 sampled rural households (or 30 owners, for holding size) are not drawn"
+   "Data Darbar estimate from PSLM 2019-20 microdata (Section G), rural households, PSU weights; districts with fewer than 30 sampled rural households (or 30 owners, for holding size) are not drawn",
+   "State Bank of Pakistan district returns, full fiscal years (July-June), nominal rupees. Bank lending only: microfinance is reported by province and is not in the district figures. SBP does not say how banks assign a loan to a district; large loans appear under the cities where lenders and corporate borrowers have their offices, not where the land is. Totals are summed from the holding classes, not taken from SBP’s printed total columns. 2022-23 was not published"
   ],
   "note": [
    "",
@@ -58732,6 +58736,72 @@
    9,
    0,
    0,
+   0
+  ],
+  "district\u001fagriCredit\u001ffarm_subsistence_mn": [
+   9,
+   63,
+   92,
+   8,
+   76,
+   10,
+   1,
+   1,
+   0
+  ],
+  "district\u001fagriCredit\u001ffarm_disbursed_mn": [
+   9,
+   63,
+   92,
+   8,
+   76,
+   10,
+   1,
+   1,
+   0
+  ],
+  "district\u001fagriCredit\u001ffarm_subsistence_pct": [
+   9,
+   63,
+   92,
+   6,
+   76,
+   10,
+   0,
+   0,
+   0
+  ],
+  "district\u001fagriCredit\u001ffarm_outstanding_mn": [
+   9,
+   63,
+   92,
+   8,
+   76,
+   10,
+   1,
+   1,
+   0
+  ],
+  "district\u001fagriCredit\u001ffarm_borrowers": [
+   9,
+   63,
+   92,
+   2,
+   76,
+   10,
+   1,
+   1,
+   0
+  ],
+  "district\u001fagriCredit\u001fnonfarm_disbursed_mn": [
+   9,
+   63,
+   92,
+   8,
+   76,
+   10,
+   1,
+   1,
    0
   ]
  }

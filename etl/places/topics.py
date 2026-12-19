@@ -125,3 +125,7 @@ GROUP_TOPIC['agriCrops'] = 'agriculture'
 # Agricultural Census: the census counts operated farms, the survey asks
 # households what they own, so landlessness is only visible here.
 GROUP_TOPIC['pslmLand'] = 'agriculture'
+
+# Bank credit to agriculture by district (State Bank of Pakistan) belongs with
+# the farms it finances; it is the only financial series Places has.
+GROUP_TOPIC['agriCredit'] = 'agriculture'

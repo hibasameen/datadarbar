@@ -36,6 +36,7 @@ def main():
         i4 = pathlib.Path(tmp) / 'issue4.parquet'
         agri = pathlib.Path(tmp) / 'agri_census.parquet'
         land = pathlib.Path(tmp) / 'pslm_land.parquet'
+        credit = pathlib.Path(tmp) / 'agri_credit.parquet'
         run('build_place_indicators.py', '--src', APP / 'data' / 'warehouse',
             '--geo', APP / 'data' / 'districts_2023_geo.js', '--out', d)
         run('build_place_tehsils.py', '--src', APP / 'data' / 'warehouse',
@@ -65,6 +66,11 @@ def main():
             '--out-places', agri)
         run('build_pslm_land.py', '--src', REPO / 'etl' / 'pslm2019_district_land.csv',
             '--geo', APP / 'data' / 'districts_2023_geo.js', '--out-places', land)
+        run('build_agri_credit.py', '--src', RAW / 'sbp_agri_credit_district' / 'derived',
+            '--geo', APP / 'data' / 'districts_2023_geo.js',
+            '--out-district', APP / 'data' / 'warehouse' / 'agri_credit_district.parquet',
+            '--out-long', APP / 'data' / 'warehouse' / 'agri_credit_long.parquet',
+            '--out-places', credit)
         run('build_issue4.py', '--warehouse', APP / 'data' / 'warehouse', '--out', i4)
         run('build_geography_keys.py', '--app', APP,
             '--pbs-d', RAW / 'geospatial' / 'boundaries' / 'pbs-census2023-2026-09-27'
@@ -76,7 +82,7 @@ def main():
             '--pbs', PBS_T,
             '--out-values', APP / 'data' / 'warehouse' / 'place_indicators.parquet',
             '--out-index', APP / 'data' / 'warehouse' / 'place_indicator_index.parquet',
-            '--extra', dia, ent, i4, agri, land, '--extra-index', cropix, entix)
+            '--extra', dia, ent, i4, agri, land, credit, '--extra-index', cropix, entix)
 
 
 if __name__ == '__main__':

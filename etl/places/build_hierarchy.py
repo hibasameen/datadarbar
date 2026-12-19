@@ -235,12 +235,14 @@ def main():
     # Series that arrived after the crosswalk was drawn declare their own place
     # in it, in the crosswalk's shape, beside the code that builds them.
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-    import issue4_groups, build_agri_census, build_pslm_land
+    import issue4_groups, build_agri_census, build_pslm_land, build_agri_credit
     SUM_OK.update(issue4_groups.SUM_OK)
     SUM_OK.update(build_agri_census.SUM_OK)
     SUM_OK.update(build_pslm_land.SUM_OK)
+    SUM_OK.update(build_agri_credit.SUM_OK)
     mapping = mapping + issue4_groups.mapping(countable) + build_agri_census.mapping(countable)
     mapping = mapping + build_pslm_land.mapping(countable)
+    mapping = mapping + build_agri_credit.mapping(countable)
 
     # The modes the rail offers must be the modes the crosswalk recorded.
     wrong = [m for m in mapping
@@ -321,7 +323,8 @@ def main():
         'source_snapshot_sha256': cw['report']['source_sha256'],
         'entries': len(out),
         'extra_entries': (len(issue4_groups.mapping(countable)) + len(build_agri_census.mapping(countable))
-                          + len(build_pslm_land.mapping(countable))),
+                          + len(build_pslm_land.mapping(countable))
+                          + len(build_agri_credit.mapping(countable))),
         'vocab': vocab,
         'unresolved_review': unresolved,
         'map': out,

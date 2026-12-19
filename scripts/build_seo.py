@@ -77,6 +77,8 @@ DATASET_NAMES = {
     "agri_census_2010_district": "Pakistan farms, farm area and tenure by district (Agricultural Census 2010)",
     "agri_census_2010_long": "Pakistan Agricultural Census 2010, every published table",
     "agri_census_2010_tables": "Pakistan Agricultural Census 2010, index of tables and columns",
+    "agri_credit_district": "Pakistan agricultural credit by district, 2007 to 2024 (State Bank of Pakistan)",
+    "agri_credit_long": "Pakistan district agricultural credit, every published cell (State Bank of Pakistan)",
     "census_entities": "Pakistan buildings and facilities counted by Census 2023",
     "gdp_growth": "Pakistan GDP growth by sector since 1951",
     "gdp_indicators": "Pakistan GDP, per-capita income and exchange rate",
