@@ -1222,7 +1222,10 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
             "locality and census. The units are the 1998 frame, with each earlier census restated "
             "onto it, so a district created after 1951 has no total for 1951 (a dash, NULL here) "
             "although its towns may already be counted; summing districts at an early census "
-            "therefore falls short - use the province row. Levels: country, province, district "
+            "therefore falls short - use the province row. A dash beside a unit whose total "
+            "equals its rural (or urban) figure can only mean nobody, so that cell is 0 rather "
+            "than NULL; missing is TRUE on every cell PBS printed as a dash, filled or not. "
+            "Levels: country, province, district "
             "(districts, tribal agencies and frontier regions), sub_division and tehsil (in "
             "Balochistan tehsils sit inside sub-divisions, elsewhere they stand alone - do not add "
             "both), and urban_locality (municipal and town committees, cantonments; urban "
@@ -1236,7 +1239,8 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
             "were not in the census.",
             {"table_no": "table in the publication (1 Pakistan, 2 NWFP, 3 FATA, 4 Punjab, "
                          "5 Sindh, 6 Balochistan, 7 Islamabad)",
-             "province": "province or area as printed",
+             "province": "province or area the table covers, in one spelling throughout (table "
+                         "1\u2019s); the spelling printed on each table is in unit",
              "district": "district, agency or frontier region the unit belongs to",
              "sub_division": "sub-division the unit belongs to, where it has one",
              "tehsil": "tehsil, taluka or town the unit belongs to, where it has one",
@@ -1245,9 +1249,11 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
              "unit": "name as printed",
              "locality": "all, rural or urban",
              "census_year": "1951, 1961, 1972, 1981 or 1998",
-             "population": "persons; NULL where PBS prints a dash",
+             "population": "persons; NULL where PBS prints a dash, except 0 where the unit\u2019s "
+                           "total equals its other part",
              "mark": "footnote mark printed beside the figure",
-             "area_sq_km": "area in square kilometres, on the unit\u2019s all-locality rows"},
+             "area_sq_km": "area in square kilometres, on the unit\u2019s all-locality rows",
+             "missing": "the cell was printed as a dash rather than a number"},
             "Pakistan Bureau of Statistics, Population Census 1998: Area & Population of "
             "Administrative Units (pbs.gov.pk census archive)",
             f"SELECT * FROM '{c98.as_posix()}' ORDER BY table_no, census_year",

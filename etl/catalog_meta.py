@@ -414,8 +414,10 @@ PROVENANCE = {
     # ── the publisher's figures plus columns we constructed ──
     'budget_lines': ('mixed', 'What each printed column means is inferred from its position.',
                      ['col_label', 'is_own_year_be']),
-    'census_admin_units_1951_1998': ('mixed', 'Populations as printed; each unit’s level is '
-                                     'read from the layout.', ['unit_type']),
+    'census_admin_units_1951_1998': ('mixed', 'Populations as printed, except a dash that can '
+                                     'only mean zero, which is 0 with missing TRUE; each unit’s '
+                                     'level is read from the layout and its province is spelled '
+                                     'one way throughout.', ['unit_type', 'province']),
     'census_enrolment_5_16_by_sex': ('mixed', 'Counts are PBS’s, but successor districts are '
                                      'summed into their 2017 parents; the shares and the gap are '
                                      'computed.', [f'{s}_in_school_pct' for s in (

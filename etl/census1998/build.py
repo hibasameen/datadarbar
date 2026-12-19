@@ -172,9 +172,58 @@ def admin_units(path):
                 'closed': level == 'urban_locality'}
         if level in ('sub_division', 'tehsil'):
             sub = last
-    # Rural/Urban rows were written with the name as it stood; wrapped names
-    # were completed on the unit rows only, so carry them over.
-    return rows, notes
+    return finish(rows), notes
+
+
+# The province each table covers, spelled as table 1 prints it. PBS spells the
+# same province differently from table to table (table 1 "Punjab Province",
+# table 4 "PUNJAB PROVINCE"; "F.A.T.A." for the tribal areas; "FEDERAL CAPITAL
+# TERRITORY" for Islamabad), and a name wrapped over two lines reached the
+# Rural/Urban rows cut short ("North West Frontier"), so a GROUP BY province
+# split one province into several. The printed spelling stays in `unit`.
+PROVINCE_OF_TABLE = {
+    2: 'North West Frontier Province (NWFP)',
+    3: 'Federally Administered Tribal Areas (FATA)',
+    4: 'Punjab Province',
+    5: 'Sindh Province',
+    6: 'Balochistan Province',
+    7: 'Islamabad Capital Territory',
+}
+
+
+def finish(rows):
+    """One spelling per province, and a zero where the dash can only mean zero.
+
+    A dash is no figure, and most dashes are units that did not exist at that
+    census. But where a unit prints its total and one of Rural/Urban equal to
+    that total, the dash on the other line is a count of nobody: it becomes 0.
+    Every other dash stays NULL. `missing` records the dash either way, as it
+    does in the census panels, so the figures as printed can still be told
+    from the zeros recovered here."""
+    t1 = {r['unit'] for r in rows if r['table_no'] == 1 and r['unit_type'] == 'province'}
+    assert t1 == set(PROVINCE_OF_TABLE.values()), f'table 1 provinces changed: {sorted(t1)}'
+    units = {}
+    for r in rows:
+        r['missing'] = r['population'] is None
+        if r['unit_type'] == 'country':
+            r['province'] = None
+        elif r['table_no'] == 1:
+            r['province'] = r['unit']
+        else:
+            r['province'] = PROVINCE_OF_TABLE[r['table_no']]
+        k = (r['table_no'], r['unit_type'], r['district'], r['sub_division'], r['tehsil'],
+             r['unit'], r['census_year'])
+        units.setdefault(k, {}).setdefault(r['locality'], []).append(r)
+    for parts in units.values():
+        if any(len(parts.get(loc, [])) != 1 for loc in ('all', 'rural', 'urban')):
+            continue                          # no Rural/Urban lines, or an ambiguous unit
+        a, ru, ur = (parts[loc][0] for loc in ('all', 'rural', 'urban'))
+        if a['population'] is None:
+            continue
+        for part, other in ((ur, ru), (ru, ur)):
+            if part['population'] is None and other['population'] == a['population']:
+                part['population'] = 0.0
+    return rows
 
 
 GLANCE_ORDER = [

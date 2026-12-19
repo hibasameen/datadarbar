@@ -129,9 +129,11 @@ def main():
 
     # ── per year: printed figures, footprints, and the national check ──────
     vals = collections.defaultdict(dict)    # (year, locality) -> {district: value}
-    for u, y, loc, v in con.sql(f"""SELECT unit, census_year, locality, population FROM '{au}'
-            WHERE unit_type = 'district' AND census_year < 1998""").fetchall():
+    dash = collections.defaultdict(dict)    # (year, locality) -> {district: printed as a dash}
+    for u, y, loc, v, m in con.sql(f"""SELECT unit, census_year, locality, population, missing
+            FROM '{au}' WHERE unit_type = 'district' AND census_year < 1998""").fetchall():
         vals[(y, loc)][u] = v
+        dash[(y, loc)][u] = m
 
     def contribution(y, loc, u):
         v = vals[(y, loc)].get(u)
@@ -198,7 +200,11 @@ def main():
                              'map_note': note, 'map_weight': allv, 'locality': loc,
                              'sex': 'all', 'indicator': 'POPULATION',
                              'col_label': 'POPULATION / ALL SEXES', 'value': v,
-                             'missing': v is None, 'is_rate': False,
+                             # a zero recovered from dashes keeps missing TRUE, as in
+                             # the 2017 panel: no member printed a figure of its own
+                             'missing': v is None or (loc != 'all' and all(
+                                 dash[(y, loc)].get(g, True) for g in members)),
+                             'is_rate': False,
                              'series_ambiguous': False,
                              'published_in': 'Area & Population of Administrative Units '
                                              '1951-1998 (PBS), restated on 1998 districts'})

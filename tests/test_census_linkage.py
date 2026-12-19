@@ -98,6 +98,64 @@ def test_1998_admin_units_add_up():
     assert not off, f'districts that do not equal their sub-units in 1998: {off[:5]}'
 
 
+def test_1998_admin_units_spell_each_province_one_way():
+    """PBS spells a province differently from table to table, and a name wrapped
+    over two lines once reached the Rural/Urban rows cut short ("North West
+    Frontier"), so GROUP BY province split six provinces into sixteen."""
+    import duckdb
+    t = (ROOT / 'app' / 'data' / 'warehouse' / 'census_admin_units_1951_1998.parquet').as_posix()
+    per_table = duckdb.execute(f"""SELECT table_no, count(DISTINCT province) FROM '{t}'
+        WHERE table_no > 1 GROUP BY 1 HAVING count(DISTINCT province) <> 1""").fetchall()
+    assert not per_table, f'tables with more than one province spelling: {per_table}'
+    names = {r[0] for r in duckdb.execute(
+        f"SELECT DISTINCT province FROM '{t}' WHERE province IS NOT NULL").fetchall()}
+    table1 = {r[0] for r in duckdb.execute(f"""SELECT DISTINCT unit FROM '{t}'
+        WHERE table_no = 1 AND unit_type = 'province'""").fetchall()}
+    assert names == table1 and len(names) == 6, sorted(names)
+    assert not duckdb.execute(f"""SELECT count(*) FROM '{t}'
+        WHERE (province IS NULL) <> (unit_type = 'country')""").fetchone()[0]
+
+
+def test_1998_admin_units_zero_only_where_the_dash_can_mean_nothing_else():
+    """A dash becomes 0 only where the unit's total equals its other part; it
+    stays NULL everywhere else, and missing marks every dash either way, so no
+    printed figure is altered and the recovered zeros can be told apart."""
+    import duckdb
+    t = (ROOT / 'app' / 'data' / 'warehouse' / 'census_admin_units_1951_1998.parquet').as_posix()
+    assert not duckdb.execute(f"""SELECT count(*) FROM '{t}'
+        WHERE (population IS NULL AND NOT missing)
+           OR (missing AND population IS NOT NULL AND population <> 0)
+           OR (population = 0 AND NOT missing)""").fetchone()[0]
+    w = f"""SELECT table_no, unit_type, district, sub_division, tehsil, unit, census_year,
+                   count(*) n,
+                   any_value(population) FILTER (WHERE locality = 'all') a,
+                   any_value(population) FILTER (WHERE locality = 'rural') r,
+                   any_value(population) FILTER (WHERE locality = 'urban') u,
+                   bool_or(missing) FILTER (WHERE locality = 'rural') rm,
+                   bool_or(missing) FILTER (WHERE locality = 'urban') um
+            FROM '{t}' GROUP BY ALL"""
+    wrong = duckdb.execute(f"""SELECT count(*) FROM ({w})
+        WHERE (um AND u = 0 AND a IS DISTINCT FROM r)
+           OR (rm AND r = 0 AND a IS DISTINCT FROM u)""").fetchone()[0]
+    assert not wrong, f'{wrong} zeros that the total does not support'
+    left = duckdb.execute(f"""SELECT count(*) FROM ({w})
+        WHERE n = 3 AND a IS NOT NULL AND ((u IS NULL AND r = a) OR (r IS NULL AND u = a))""").fetchone()[0]
+    assert not left, f'{left} dashes that can only mean zero are still NULL'
+    # the provinces' urban figures still add to Pakistan's at every census
+    gap = duckdb.execute(f"""SELECT census_year FROM '{t}' WHERE table_no = 1 AND locality = 'urban'
+        GROUP BY 1 HAVING sum(population) FILTER (WHERE unit_type = 'country')
+                       <> sum(population) FILTER (WHERE unit_type = 'province')""").fetchall()
+    assert not gap, gap
+
+
+def test_1951_1981_panel_keeps_recovered_zeros_marked_missing():
+    """As in the 2017 panel: a zero recovered from a dash keeps missing TRUE."""
+    import duckdb
+    t = (ROOT / 'app' / 'data' / 'warehouse' / 'census_panel_1951_1981.parquet').as_posix()
+    assert not duckdb.execute(f"""SELECT count(*) FROM '{t}'
+        WHERE (value IS NULL AND NOT missing) OR (missing AND value <> 0)""").fetchone()[0]
+
+
 PANEL_1998 = (ROOT / 'app' / 'data' / 'warehouse' / 'census_panel_1998.parquet').as_posix()
 
 

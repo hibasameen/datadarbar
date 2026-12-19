@@ -1,7 +1,7 @@
 {
  "name": "Data Darbar",
  "version": 1,
- "generated": "2026-11-23",
+ "generated": "2026-12-19",
  "license": "Data Darbar’s derived data CC BY 4.0 unless a table states other terms (each table’s licence field) · code MIT",
  "kinds": [
   {
@@ -1166,10 +1166,10 @@
   {
    "name": "census_admin_units_1951_1998",
    "file": "census_admin_units_1951_1998.parquet",
-   "bytes": 79139,
+   "bytes": 81637,
    "rows": 11687,
    "description": "Population and area of every province, district, sub-division, tehsil and town at the 1951, 1961, 1972, 1981 and 1998 censuses, rural and urban.",
-   "notes": "PBS’s Area & Population of Administrative Units (1998). One row per unit, locality and census. The units are the 1998 frame, with each earlier census restated onto it, so a district created after 1951 has no total for 1951 (a dash, NULL here) although its towns may already be counted; summing districts at an early census therefore falls short - use the province row. Levels: country, province, district (districts, tribal agencies and frontier regions), sub_division and tehsil (in Balochistan tehsils sit inside sub-divisions, elsewhere they stand alone - do not add both), and urban_locality (municipal and town committees, cantonments; urban population only). Peshawar is printed twice over, as Towns 1-4 and as the city’s rural and urban parts: the parts are district_part and must not be added to the towns. Checked: Pakistan equals its provinces at all five censuses, and every district equals its sub-units in 1998. Two inconsistencies are PBS’s and are left as printed: Tharparkar’s rural and urban do not add to its total in 1972 and 1981. Footnote marks are kept in mark; the footnotes themselves are in the source PDF. FATA, Islamabad and all four provinces are included; AJK and Gilgit-Baltistan were not in the census.",
+   "notes": "PBS’s Area & Population of Administrative Units (1998). One row per unit, locality and census. The units are the 1998 frame, with each earlier census restated onto it, so a district created after 1951 has no total for 1951 (a dash, NULL here) although its towns may already be counted; summing districts at an early census therefore falls short - use the province row. A dash beside a unit whose total equals its rural (or urban) figure can only mean nobody, so that cell is 0 rather than NULL; missing is TRUE on every cell PBS printed as a dash, filled or not. Levels: country, province, district (districts, tribal agencies and frontier regions), sub_division and tehsil (in Balochistan tehsils sit inside sub-divisions, elsewhere they stand alone - do not add both), and urban_locality (municipal and town committees, cantonments; urban population only). Peshawar is printed twice over, as Towns 1-4 and as the city’s rural and urban parts: the parts are district_part and must not be added to the towns. Checked: Pakistan equals its provinces at all five censuses, and every district equals its sub-units in 1998. Two inconsistencies are PBS’s and are left as printed: Tharparkar’s rural and urban do not add to its total in 1972 and 1981. Footnote marks are kept in mark; the footnotes themselves are in the source PDF. FATA, Islamabad and all four provinces are included; AJK and Gilgit-Baltistan were not in the census.",
    "unit": "persons; area in square kilometres",
    "source": "Pakistan Bureau of Statistics, Population Census 1998: Area & Population of Administrative Units (pbs.gov.pk census archive)",
    "columns": [
@@ -1181,7 +1181,8 @@
     {
      "name": "province",
      "type": "VARCHAR",
-     "description": "province or area as printed"
+     "description": "province or area the table covers, in one spelling throughout (table 1’s); the spelling printed on each table is in unit",
+     "derived": true
     },
     {
      "name": "district",
@@ -1222,7 +1223,7 @@
     {
      "name": "population",
      "type": "DOUBLE",
-     "description": "persons; NULL where PBS prints a dash"
+     "description": "persons; NULL where PBS prints a dash, except 0 where the unit’s total equals its other part"
     },
     {
      "name": "mark",
@@ -1233,6 +1234,11 @@
      "name": "area_sq_km",
      "type": "DOUBLE",
      "description": "area in square kilometres, on the unit’s all-locality rows"
+    },
+    {
+     "name": "missing",
+     "type": "BOOLEAN",
+     "description": "the cell was printed as a dash rather than a number"
     }
    ],
    "kind": "census",
@@ -1252,9 +1258,10 @@
    "provenance": {
     "type": "mixed",
     "label": "Includes derived",
-    "note": "Populations as printed; each unit’s level is read from the layout.",
+    "note": "Populations as printed, except a dash that can only mean zero, which is 0 with missing TRUE; each unit’s level is read from the layout and its province is spelled one way throughout.",
     "derived_columns": [
-     "unit_type"
+     "unit_type",
+     "province"
     ]
    },
    "span": {
@@ -1566,7 +1573,7 @@
   {
    "name": "census_panel_1951_1981",
    "file": "census_panel_1951_1981.parquet",
-   "bytes": 17386,
+   "bytes": 22363,
    "rows": 1146,
    "description": "Pakistan’s population at the 1951, 1961, 1972 and 1981 censuses, on PBS’s 2023 districts.",
    "notes": "From PBS’s Area & Population of Administrative Units 1951-1998, which restates the earlier censuses on the 115 districts and agencies of 1998. Each 1998 district is linked to the 2017 districts it became only where its 1998 population equals PBS’s restated 1998 population of those districts to the person - all 115 do (etl/census1998/glance_crosswalk.py) - and through them to the 2023 shapes. A row is a footprint: one 1998 district, or several drawn as one where they share a 2023 shape (a Frontier Region and its host district) or where PBS counted one inside another at that census (the table’s footnotes: Lower Dir in Upper Dir in 1951 and 1961, Kohistan and Batagram in Mansehra, much of Balochistan in 1951). Bolan, Jafarabad and Jhal Magsi are blank in 1951 with no footnote; they are drawn with Sibi and Kalat and the note says so. Every year sums to PBS’s published national total. Where a district printed no total, its printed urban or rural part is counted and the rest is in the district that counted it. The schema is census_panel_1998’s; select one census_year.",
@@ -2302,7 +2309,7 @@
   {
    "name": "census_series_index",
    "file": "census_series_index.parquet",
-   "bytes": 154697,
+   "bytes": 154556,
    "rows": 36323,
    "description": "One row per census series that the district and tehsil map can colour, for both census years.",
    "notes": "This is a guide to the two census panels, not data in its own right: every row points at a series in census_panel_2017 or census_panel_2023, which is where the values are. mappable_units counts the units that have both a value and a boundary, so it is the number of shapes that would actually be coloured — a series with a low count is thin, not broken. is_rate marks series that must not be summed. Series are listed per census year and must not be compared across years on table_id or indicator; see either panel's notes.",
