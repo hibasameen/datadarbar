@@ -48,12 +48,12 @@ Keamari,166,Sindh,Work,lfs_agri,Employed in agriculture (%),,4.11,,122,127,40.51
 Keamari,166,Sindh,Work,lfs_manu,Employed in manufacturing (%),,28.37,,3,127,10.17,10.32,,Karachi West; Keamari
 Keamari,166,Sindh,Work,lfs_trade,Employed in trade (%),,27.2,,4,127,13.0,14.52,,Karachi West; Keamari
 Keamari,166,Sindh,Work,lfs_youth,Youth aged 15–24 in work (%),,31.53,,92,127,40.52,36.33,,Karachi West; Keamari
-Keamari,166,Sindh,Work,estab,Business establishments,,67551.0,,37,129,42818.5,39168.0,,
-Keamari,166,Sindh,Work,workforce,People working in establishments,,432116.0,,15,126,137754.0,134212.0,,
-Keamari,166,Sindh,Work,workers_per_est,Workers per establishment,,6.4,,7,126,3.35,3.395,,
-Keamari,166,Sindh,Work,est_manu,Establishments in manufacturing (%),,10.81,,23,129,8.71,8.47,,
-Keamari,166,Sindh,Work,est_trade,Establishments in wholesale and retail trade (%),,58.3,,5,129,46.48,45.67,,
-Keamari,166,Sindh,Work,est_services,Establishments in services (%),,29.21,,96,129,33.62,32.83,,
+Keamari,166,Sindh,Work,estab,Business establishments,,68164.0,,37,129,43100.5,39303.0,,
+Keamari,166,Sindh,Work,workforce,People working in establishments,,447446.0,,14,129,138538.0,133410.0,,
+Keamari,166,Sindh,Work,workers_per_est,Workers per establishment,,6.56,,7,129,3.34,3.41,,
+Keamari,166,Sindh,Work,est_manu,Establishments in manufacturing (%),,10.71,,23,129,8.66,8.43,,
+Keamari,166,Sindh,Work,est_trade,Establishments in wholesale and retail trade (%),,57.78,,5,129,46.22,45.43,,
+Keamari,166,Sindh,Work,est_services,Establishments in services (%),,28.95,,97,129,33.445,32.63,,
 Keamari,166,Sindh,Health and children,stunting,Children under 5 stunted (%),,45.3,,56,145,53.7,38.3,,Karachi West; Keamari
 Keamari,166,Sindh,Health and children,underweight,Children under 5 underweight (%),,33.2,,44,145,42.7,24.4,,Karachi West; Keamari
 Keamari,166,Sindh,Health and children,wasting,Children under 5 wasted (%),,9.5,,59,145,14.3,8.8,,Karachi West; Keamari

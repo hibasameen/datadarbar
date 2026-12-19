@@ -47,10 +47,12 @@ Upper Kohistan,168,Khyber Pakhtunkhwa,Work,lfs_agri,Employed in agriculture (%),
 Upper Kohistan,168,Khyber Pakhtunkhwa,Work,lfs_manu,Employed in manufacturing (%),,2.96,,118,127,10.985,10.32,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
 Upper Kohistan,168,Khyber Pakhtunkhwa,Work,lfs_trade,Employed in trade (%),,6.11,,121,127,15.49,14.52,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
 Upper Kohistan,168,Khyber Pakhtunkhwa,Work,lfs_youth,Youth aged 15–24 in work (%),,42.55,,35,127,32.985,36.33,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
-Upper Kohistan,168,Khyber Pakhtunkhwa,Work,estab,Business establishments,,10654.0,,101,129,25304.0,39168.0,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
-Upper Kohistan,168,Khyber Pakhtunkhwa,Work,est_manu,Establishments in manufacturing (%),,3.28,,125,129,7.52,8.47,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
-Upper Kohistan,168,Khyber Pakhtunkhwa,Work,est_trade,Establishments in wholesale and retail trade (%),,20.0,,128,129,46.77,45.67,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
-Upper Kohistan,168,Khyber Pakhtunkhwa,Work,est_services,Establishments in services (%),,33.64,,57,129,34.035,32.83,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
+Upper Kohistan,168,Khyber Pakhtunkhwa,Work,estab,Business establishments,,10666.0,,101,129,25390.5,39303.0,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
+Upper Kohistan,168,Khyber Pakhtunkhwa,Work,workforce,People working in establishments,,43516.0,,101,129,92991.5,133410.0,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
+Upper Kohistan,168,Khyber Pakhtunkhwa,Work,workers_per_est,Workers per establishment,,4.08,,44,129,4.075,3.41,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
+Upper Kohistan,168,Khyber Pakhtunkhwa,Work,est_manu,Establishments in manufacturing (%),,3.27,,125,129,7.485,8.43,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
+Upper Kohistan,168,Khyber Pakhtunkhwa,Work,est_trade,Establishments in wholesale and retail trade (%),,19.98,,128,129,46.48,45.43,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
+Upper Kohistan,168,Khyber Pakhtunkhwa,Work,est_services,Establishments in services (%),,33.6,,57,129,33.86,32.63,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
 Upper Kohistan,168,Khyber Pakhtunkhwa,Health and children,stunting,Children under 5 stunted (%),,63.0,,12,145,35.2,38.3,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
 Upper Kohistan,168,Khyber Pakhtunkhwa,Health and children,underweight,Children under 5 underweight (%),,28.1,,53,145,23.4,24.4,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
 Upper Kohistan,168,Khyber Pakhtunkhwa,Health and children,wasting,Children under 5 wasted (%),,3.9,,131,145,9.85,8.8,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
