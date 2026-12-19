@@ -170,6 +170,12 @@ POP_OK = {
 METRIC_FORM_OVERRIDE = {
     'district\u001fliteracy\u001fliterate_all': 'Source count',
     'district\u001fliteracy\u001filliterate_all': 'Source count',
+    # Typed 'Source value', so these passed for counts of people. A depth in feet
+    # is a mean: tehsils' depths cannot be added up either. Schools are
+    # facilities, which POP_OK keeps out of the population control.
+    'tehsil\u001fmouza_drinking_water\u001fwdepth': 'Average / source-defined score',
+    'tehsil\u001fschoolAccess\u001fboys_middle_schools': 'Enumerated structure count',
+    'tehsil\u001fschoolAccess\u001fgirls_middle_schools': 'Enumerated structure count',
 }
 
 
