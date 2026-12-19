@@ -52,20 +52,23 @@ import argparse, json, pathlib, re
 
 GROUP = 'agriCredit'
 SUBTOPIC = 'Agricultural credit'
+# Money adds up across districts but is not a count of people, so it has its own
+# metric form. Typed 'Source value', Places offered rupees as a % of population.
+RUPEES = 'Amount (Rs million)'
 IND = {
     'farm_subsistence_mn': ('Farm credit to subsistence holdings in the year (Rs million)', 1,
-                            'Source value (retain native definition)'),
+                            RUPEES),
     'farm_disbursed_mn': ('Farm credit disbursed in the year (Rs million)', 1,
-                          'Source value (retain native definition)'),
+                          RUPEES),
     'farm_subsistence_pct': ('Farm credit going to subsistence holdings (%)', 1,
                              'Published percentage / proportion'),
     'farm_outstanding_mn': ('Farm credit outstanding at end of June, principal (Rs million)', 1,
-                            'Source value (retain native definition)'),
+                            RUPEES),
     'farm_borrowers': ('Farm borrowers receiving credit in the year', 0, 'Source count'),
     'nonfarm_disbursed_mn': ('Non-farm agricultural credit disbursed in the year (Rs million)', 1,
-                             'Source value (retain native definition)'),
+                             RUPEES),
 }
-SUM_OK = {}
+SUM_OK = {RUPEES: True}   # absent from POP_OK, so never read per head
 HREVIEW = ('State Bank of Pakistan district returns, full fiscal years (July-June), nominal rupees. Bank lending '
            'only: microfinance is reported by province and is not in the district figures. SBP does not say how '
            'banks assign a loan to a district; large loans appear under the cities where lenders and corporate '

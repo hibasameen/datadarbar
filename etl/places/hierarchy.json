@@ -218,7 +218,8 @@
    "Farm or holding count",
    "Area (acres)",
    "Livestock (head)",
-   "Machine count"
+   "Machine count",
+   "Amount (Rs million)"
   ],
   "controls": [
    "Start year; end year; source",
@@ -58742,22 +58743,22 @@
    9,
    63,
    92,
-   8,
+   39,
    76,
    10,
    1,
-   1,
+   0,
    0
   ],
   "district\u001fagriCredit\u001ffarm_disbursed_mn": [
    9,
    63,
    92,
-   8,
+   39,
    76,
    10,
    1,
-   1,
+   0,
    0
   ],
   "district\u001fagriCredit\u001ffarm_subsistence_pct": [
@@ -58775,11 +58776,11 @@
    9,
    63,
    92,
-   8,
+   39,
    76,
    10,
    1,
-   1,
+   0,
    0
   ],
   "district\u001fagriCredit\u001ffarm_borrowers": [
@@ -58797,11 +58798,11 @@
    9,
    63,
    92,
-   8,
+   39,
    76,
    10,
    1,
-   1,
+   0,
    0
   ]
  }
