@@ -2997,6 +2997,118 @@ def register_agri_credit(register):
         )
 
 
+def register_econ_census_2023(register):
+    """Economic Census 2023 district tables, built by etl/econ_census_2023/build.py from
+    PBS's fifteen Excel workbooks. Added with catalog_merge.py econ_census_2023."""
+    common = ("PBS\u2019s Economic Census 2023 listed establishments alongside the Digital Census of "
+              "2023 and published four district tables for each province: establishments and workforce "
+              "by PSIC section (Table 1) and by unit type (Table 2), and establishments by size - under "
+              "10 workers, 10 and above - by PSIC section (Table 3) and by unit type (Table 4). These "
+              "are read from PBS\u2019s Excel workbooks, one block per district, and no figure is "
+              "changed. Coverage is 135 districts: Punjab 36, Sindh 30, Khyber Pakhtunkhwa 35, "
+              "Balochistan 34. Islamabad, Azad Jammu & Kashmir and Gilgit-Baltistan have no workbook, "
+              "and Khyber Pakhtunkhwa\u2019s Table 3 is not among the files, so its size split exists "
+              "by unit type only. An establishment whose workforce was not recorded is counted by PBS "
+              "as under 10. The four tables are separate tabulations and do not always agree: 116 of "
+              "135 districts carry the same totals in every table, and the other 19 differ by at most "
+              "17 establishments and 610 workers (econ_census_2023_district says which). Workforce is "
+              "persons engaged as recorded at listing, not employment from a labour force survey. ")
+    f = OUT / "econ_census_2023_district.parquet"
+    if f.exists():
+        register(
+            "econ_census_2023_district",
+            "Establishments and workforce in each district from the Economic Census 2023, with the "
+            "total each of PBS\u2019s four tables prints and whether they agree.",
+            common + "One row per district. establishments and workforce are Table 1\u2019s printed "
+            "totals; the other columns are the totals of Tables 2, 3 and 4, kept side by side because "
+            "they are PBS\u2019s and differ in 19 districts. Peshawar is the largest gap in workforce "
+            "(587,659 in Table 1, 588,269 in Table 2) and Mastung and Dera Bugti in establishments "
+            "(17 each, in opposite directions). The four provinces together have 7,056,787 "
+            "establishments and a workforce of 24,722,607.",
+            {"province": "province",
+             "district_code": "PBS 2023 district code",
+             "district": "district, as the PBS 2023 boundary file names it",
+             "establishments": "establishments, Table 1\u2019s printed total",
+             "workforce": "workforce, Table 1\u2019s printed total",
+             "establishments_table2": "establishments, Table 2\u2019s printed total",
+             "workforce_table2": "workforce, Table 2\u2019s printed total",
+             "under_10_table3": "establishments with under 10 workers, Table 3\u2019s total; NULL for Khyber Pakhtunkhwa",
+             "ten_plus_table3": "establishments with 10 or more workers, Table 3\u2019s total; NULL for Khyber Pakhtunkhwa",
+             "under_10_table4": "establishments with under 10 workers, Table 4\u2019s total",
+             "ten_plus_table4": "establishments with 10 or more workers, Table 4\u2019s total",
+             "tables_agree": "TRUE where every table gives the same establishments and the same workforce",
+             "establishments_gap": "largest minus smallest establishment total across the tables",
+             "workforce_gap": "Table 1 and Table 2 workforce, larger minus smaller",
+             "workers_per_establishment": "workforce / establishments, from Table 1",
+             "share_10_plus_pct": "share of establishments with 10 or more workers, from Table 4"},
+            "Pakistan Bureau of Statistics, Economic Census 2023, district tables 1 to 4 "
+            "(Excel workbooks by province), saved 2026-03-29",
+            f"SELECT * FROM '{f.as_posix()}'",
+            unit="establishments; persons",
+        )
+    f = OUT / "econ_census_2023_psic.parquet"
+    if f.exists():
+        register(
+            "econ_census_2023_psic",
+            "Establishments and workforce by industry in each district: the 20 PSIC sections and an "
+            "unclassified remainder, with the split into establishments under and over 10 workers.",
+            common + "One row per district and PSIC section, joining Table 1 (establishments, "
+            "workforce) to Table 3 (the size split) on the PSIC code. PBS does not print a section "
+            "with nothing to report, so an absent row means none, and a NULL means that table has no "
+            "row for the section: 83 rows are in Table 1 only and 58 in Table 3 only, all of them zero "
+            "or one establishment, besides Khyber Pakhtunkhwa, which has no Table 3. Where both tables "
+            "have the row they agree in 1,869 of 1,870. \u2018Others\u2019 is PBS\u2019s row with no "
+            "PSIC code (43,440 establishments); psic_section is NULL there. Two things in Table 3 are "
+            "read rather than copied, and note says so on each row: Khairpur\u2019s labels are "
+            "printed one row out of step with their codes for nine sections, and the code is followed "
+            "because it is what matches Table 1; and one Lahore row has no label and is read as "
+            "Others, which also matches Table 1.",
+            {"province": "province", "district_code": "PBS 2023 district code",
+             "district": "district, as the PBS 2023 boundary file names it",
+             "psic_section": "PSIC / ISIC Rev. 4 section letter, A to U; NULL for Others",
+             "psic_codes": "the two-digit PSIC divisions PBS prints for the section, e.g. 10-33",
+             "activity": "PBS\u2019s name for the section",
+             "establishments": "establishments (Table 1)",
+             "workforce": "workforce (Table 1)",
+             "establishments_under_10": "establishments with under 10 workers (Table 3)",
+             "establishments_10_plus": "establishments with 10 or more workers (Table 3)",
+             "note": "set where the row was read rather than copied from Table 3"},
+            "Pakistan Bureau of Statistics, Economic Census 2023, district tables 1 and 3 "
+            "(Excel workbooks by province), saved 2026-03-29",
+            f"SELECT * FROM '{f.as_posix()}'",
+            unit="establishments; persons",
+        )
+    f = OUT / "econ_census_2023_unit_type.parquet"
+    if f.exists():
+        register(
+            "econ_census_2023_unit_type",
+            "Establishments and workforce by kind of unit in each district - shops, factories, "
+            "schools, mosques, hospitals, banks, cattle farms and 14 other kinds - with the split "
+            "into establishments under and over 10 workers.",
+            common + "One row per district and unit type, joining Table 2 (establishments, "
+            "workforce) to Table 4 (the size split) on PBS\u2019s unit-type code. Table 4 prints all "
+            "21 types for every district; Table 2 leaves out a type with nothing to report, so 47 "
+            "rows have a NULL in establishments and workforce and zeros in the size split. The two "
+            "tables give a different count in 14 rows. Unit-type names are Table 4\u2019s: PBS notes "
+            "that \u2018post office\u2019 covers courier and delivery services, public and private, "
+            "and that police stations include chowkis and check-posts; \u2018Hospital\u2019 is "
+            "printed as \u2018Health Establishments\u2019 in parts of Table 2. Codes 1, 5 and 23 "
+            "are not published.",
+            {"province": "province", "district_code": "PBS 2023 district code",
+             "district": "district, as the PBS 2023 boundary file names it",
+             "unit_type_code": "PBS\u2019s unit-type code (2 to 24)",
+             "unit_type": "the kind of unit, as Table 4 names it",
+             "establishments": "establishments (Table 2)",
+             "workforce": "workforce (Table 2)",
+             "establishments_under_10": "establishments with under 10 workers (Table 4)",
+             "establishments_10_plus": "establishments with 10 or more workers (Table 4)"},
+            "Pakistan Bureau of Statistics, Economic Census 2023, district tables 2 and 4 "
+            "(Excel workbooks by province), saved 2026-03-29",
+            f"SELECT * FROM '{f.as_posix()}'",
+            unit="establishments; persons",
+        )
+
+
 def finalise_catalog(tables, con):
     """Stamp shelf, licence, provenance, span, keys and sample rows onto each
     table entry (in place) and return the samples dict. Fails on a table the

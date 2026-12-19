@@ -79,6 +79,9 @@ KIND = {
     'agri_census_2010_tables': 'places',
     'agri_credit_district': 'places',
     'agri_credit_long': 'places',
+    'econ_census_2023_district': 'places',
+    'econ_census_2023_psic': 'places',
+    'econ_census_2023_unit_type': 'places',
     'diaspora_emigrants_district': 'places',
 
     'national_accounts': 'economy',
@@ -270,6 +273,9 @@ LICENCE = {
     'agri_census_2010_district': (['pbs-open'], 'PBS\u2019s figures read from its PDFs; the shares and averages are Data Darbar\u2019s arithmetic on them.'),
     'agri_census_2010_long': (['pbs-open'], 'PBS\u2019s figures, read from the text of its PDFs by Data Darbar.'),
     'agri_census_2010_tables': (['pbs-open'], 'PBS\u2019s titles; the column headers are placed by Data Darbar and are a guess.'),
+    'econ_census_2023_district': (['pbs-open'], 'PBS\u2019s printed totals; the comparison across its four tables and the two ratios are Data Darbar\u2019s.'),
+    'econ_census_2023_psic': (['pbs-open'], 'PBS\u2019s figures, read from its Excel workbooks by Data Darbar.'),
+    'econ_census_2023_unit_type': (['pbs-open'], 'PBS\u2019s figures, read from its Excel workbooks by Data Darbar.'),
     'diaspora_destinations': (['pbs-open'], 'Bureau of Emigration figures as disseminated by PBS.'),
     'diaspora_emigrants_by_skill': (['pbs-open'], 'Bureau of Emigration figures as disseminated by PBS.'),
     'diaspora_emigrants_district': (['pbs-open'], 'Bureau of Emigration figures as disseminated by PBS.'),
@@ -398,6 +404,15 @@ PROVENANCE = {
                              ['farm_disbursed_mn', 'nonfarm_disbursed_mn', 'farm_outstanding_mn',
                               'nonfarm_outstanding_mn', 'farm_borrowers', 'nonfarm_borrowers',
                               'district_code', 'district']),
+    'econ_census_2023_psic': ('published', 'PBS\u2019s Tables 1 and 3, joined on the PSIC code; no figure is '
+                              'changed. The section letter is added.', ['psic_section']),
+    'econ_census_2023_unit_type': ('published', 'PBS\u2019s Tables 2 and 4, joined on its unit-type code; no '
+                                   'figure is changed.', []),
+    'econ_census_2023_district': ('mixed', 'The totals are PBS\u2019s, one set per table; whether they agree, '
+                                  'the gaps, workers per establishment and the share with 10 or more '
+                                  'workers are computed from them.',
+                                  ['tables_agree', 'establishments_gap', 'workforce_gap',
+                                   'workers_per_establishment', 'share_10_plus_pct']),
     'agri_census_2010_long': ('published', 'Every printed cell of PBS\u2019s tabulations, read from the PDF '
                               'text layer; no figure is changed.', []),
     'agri_census_2010_district': ('mixed', 'Counts and areas are PBS\u2019s; the average farm size, the '
