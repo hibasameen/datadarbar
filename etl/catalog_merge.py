@@ -24,7 +24,8 @@ sys.path.insert(0, str(HERE))
 import build_web_warehouse as W
 
 FAMILIES = {"agri_census": W.register_agri_census,
-            "agri_census_2010": W.register_agri_census_2010}
+            "agri_census_2010": W.register_agri_census_2010,
+            "agri_credit": W.register_agri_credit}
 
 
 def main(family):
