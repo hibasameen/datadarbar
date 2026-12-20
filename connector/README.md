@@ -35,6 +35,9 @@ uv run connector/atlas_mcp.py --http     # http://127.0.0.1:8000/mcp
 The warehouse folder comes from `--warehouse`, then `$ATLAS_WAREHOUSE`, then
 `app/data/warehouse` in this repo.
 
+The server's icon is the site favicon, read from `app/assets/img` (or `$ATLAS_ICONS`)
+and sent inline, so changing the favicon changes the connector's icon too.
+
 ### Claude Code
 
 ```bash

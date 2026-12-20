@@ -22,6 +22,7 @@ The warehouse folder is taken from --warehouse, then $ATLAS_WAREHOUSE, then
 from __future__ import annotations
 
 import argparse
+import base64
 import datetime as _dt
 import difflib
 import json
@@ -373,10 +374,35 @@ class Atlas:
 
 
 # ---------------------------------------------------------------- MCP wiring
+ICON_FILES = [("favicon.svg", "image/svg+xml", ["any"]),
+              ("apple-touch-icon.png", "image/png", ["180x180"]),
+              ("favicon-32.png", "image/png", ["32x32"])]
+
+
+def load_icons(folder: str | os.PathLike | None = None) -> list:
+    """The site's own favicon files as data: URIs, so the connector carries the same mark as the site
+    and needs no network. Folder: $ATLAS_ICONS, else ../app/assets/img. Returns [] if none are found."""
+    try:
+        from mcp.types import Icon
+    except ImportError:  # older SDKs have no icons
+        return []
+    d = Path(folder or os.environ.get("ATLAS_ICONS") or Path(__file__).resolve().parent.parent / "app" / "assets" / "img")
+    icons = []
+    for name, mime, sizes in ICON_FILES:
+        f = d / name
+        if f.is_file():
+            uri = f"data:{mime};base64," + base64.b64encode(f.read_bytes()).decode("ascii")
+            try:
+                icons.append(Icon(src=uri, mime_type=mime, sizes=sizes))
+            except Exception:  # SDKs that spell the field mimeType
+                icons.append(Icon(src=uri, mimeType=mime, sizes=sizes))
+    return icons
+
+
 def build_server(atlas: Atlas, host: str = "127.0.0.1", port: int = 8000):
     try:  # mcp >= 2
         from mcp.server.mcpserver import MCPServer as Server
-        server = Server(NAME, instructions=INSTRUCTIONS, website_url=SITE)
+        server = Server(NAME, instructions=INSTRUCTIONS, website_url=SITE, icons=load_icons() or None)
     except ImportError:  # mcp 1.x
         from mcp.server.fastmcp import FastMCP as Server
         server = Server(NAME, instructions=INSTRUCTIONS, host=host, port=port)
