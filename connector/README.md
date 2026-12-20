@@ -85,8 +85,11 @@ uv run connector/build_mcpb.py     # -> connector/dist/pakistan-data-atlas-<vers
 
 The bundle contains the server, the whole warehouse and `icon.png`, so it works without
 this repo. It uses MCPB's `uv` server type (manifest 0.4, still marked experimental in
-the MCPB spec): the app runs the server with uv, which fetches Python and the two
-dependencies on first start. Rerun the build after `etl/build_web_warehouse.py`, and bump
+the MCPB spec): the app runs the server with uv, which fetches Python (3.11+) and the
+dependencies on first start, at the exact versions and hashes in the bundled `uv.lock`.
+The lock is made at build time, so each bundle pins what was current when it was built;
+rebuilding picks up newer releases. The bundled `LICENSE` is the MIT licence for the code
+followed by every table's own terms, generated from `catalog.json`. Rerun the build after `etl/build_web_warehouse.py`, and bump
 `VERSION` in `build_mcpb.py` when the tools change. `connector/dist/` is not committed.
 
 Check a build with `npx @anthropic-ai/mcpb validate manifest.json` on the unpacked bundle.
