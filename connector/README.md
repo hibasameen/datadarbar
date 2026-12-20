@@ -61,7 +61,11 @@ Add to `claude_desktop_config.json` (Settings, Developer, Edit Config):
 
 ### Codex
 
-Add to `~/.codex/config.toml`:
+```bash
+codex mcp add pakistan-data-atlas -- uv run /ABSOLUTE/PATH/TO/connector/atlas_mcp.py
+```
+
+Or add to `~/.codex/config.toml` (shared by the Codex CLI and IDE extension):
 
 ```toml
 [mcp_servers.pakistan-data-atlas]
@@ -70,6 +74,22 @@ args = ["run", "/ABSOLUTE/PATH/TO/connector/atlas_mcp.py"]
 ```
 
 If a client cannot find `uv`, give its full path (`which uv`).
+
+## Desktop extension (.mcpb)
+
+For a double-click install in the Claude desktop app, with the Atlas icon:
+
+```bash
+uv run connector/build_mcpb.py     # -> connector/dist/pakistan-data-atlas-<version>.mcpb
+```
+
+The bundle contains the server, the whole warehouse and `icon.png`, so it works without
+this repo. It uses MCPB's `uv` server type (manifest 0.4, still marked experimental in
+the MCPB spec): the app runs the server with uv, which fetches Python and the two
+dependencies on first start. Rerun the build after `etl/build_web_warehouse.py`, and bump
+`VERSION` in `build_mcpb.py` when the tools change. `connector/dist/` is not committed.
+
+Check a build with `npx @anthropic-ai/mcpb validate manifest.json` on the unpacked bundle.
 
 ## Safety
 

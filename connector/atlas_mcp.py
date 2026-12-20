@@ -17,7 +17,7 @@ Run as a remote connector (streamable HTTP):
     PORT=8080 uv run connector/atlas_mcp.py --http --host 0.0.0.0
 
 The warehouse folder is taken from --warehouse, then $ATLAS_WAREHOUSE, then
-../app/data/warehouse relative to this file.
+../warehouse (inside the packed desktop extension), then ../app/data/warehouse.
 """
 from __future__ import annotations
 
@@ -466,7 +466,12 @@ def build_server(atlas: Atlas, host: str = "127.0.0.1", port: int = 8000):
 
 
 def default_warehouse() -> Path:
-    return Path(os.environ.get("ATLAS_WAREHOUSE") or Path(__file__).resolve().parent.parent / "app" / "data" / "warehouse")
+    """$ATLAS_WAREHOUSE, else ../warehouse (the packed desktop extension), else ../app/data/warehouse (the repo)."""
+    if os.environ.get("ATLAS_WAREHOUSE"):
+        return Path(os.environ["ATLAS_WAREHOUSE"])
+    root = Path(__file__).resolve().parent.parent
+    bundled = root / "warehouse"
+    return bundled if (bundled / "catalog.json").exists() else root / "app" / "data" / "warehouse"
 
 
 def main() -> None:
