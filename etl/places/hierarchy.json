@@ -2,8 +2,8 @@
  "generated_from": "places-metric-crosswalk.json",
  "crosswalk_sha256": "71304d2964dbef12ed4541a56fc15b294b52cb0794e6855eddfb466214126cbb",
  "source_snapshot_sha256": "6b884dce8d87178b94563bd8bd49d1a5e67591442a446bda473b3e9ebadf3ef7",
- "entries": 5305,
- "extra_entries": 104,
+ "entries": 5316,
+ "extra_entries": 115,
  "vocab": {
   "topic": [
    "Population & households",
@@ -80,7 +80,9 @@
    "Irrigation & cropping",
    "Livestock",
    "Farm machinery & tubewells",
-   "Crops reported by farms"
+   "Crops reported by farms",
+   "Land ownership",
+   "Agricultural credit"
   ],
   "family": [
    "Population growth",
@@ -173,7 +175,9 @@
    "DIEM household surveys",
    "Farm structure (Agricultural Census 2024)",
    "Livestock & machinery (Agricultural Census 2024)",
-   "Crops reported by farms (Agricultural Census 2024)"
+   "Crops reported by farms (Agricultural Census 2024)",
+   "Land ownership (PSLM 2019-20, rural households)",
+   "Agricultural credit (State Bank of Pakistan)"
   ],
   "metric": [
    "Growth rate (%)",
@@ -214,7 +218,8 @@
    "Farm or holding count",
    "Area (acres)",
    "Livestock (head)",
-   "Machine count"
+   "Machine count",
+   "Amount (Rs million)"
   ],
   "controls": [
    "Start year; end year; source",
@@ -292,7 +297,8 @@
    "Year; comparison period; statistic; satellite source",
    "Index or percentile; model/source",
    "Year; district",
-   "District"
+   "District",
+   "District; fiscal year"
   ],
   "review": [
    "Retain source definition; validate dimensions during implementation",
@@ -303,7 +309,9 @@
    "Column total rather than a measure; retain original selectable entry; the source prints it as 100 per cent where the table has data",
    "Check duplicate-looking crop labels against source crop IDs; retain separately",
    "Unresolved source label; retain original selectable entry",
-   "Weighted sample estimate (PBS Agricultural Census 2024); 15% design margin at district level"
+   "Weighted sample estimate (PBS Agricultural Census 2024); 15% design margin at district level",
+   "Pakistan Data Atlas estimate from PSLM 2019-20 microdata (Section G), rural households, PSU weights; districts with fewer than 30 sampled rural households (or 30 owners, for holding size) are not drawn",
+   "State Bank of Pakistan district returns, full fiscal years (July-June), nominal rupees. Bank lending only: microfinance is reported by province and is not in the district figures. SBP does not say how banks assign a loan to a district; large loans appear under the cities where lenders and corporate borrowers have their offices, not where the land is. Totals are summed from the holding classes, not taken from SBP’s printed total columns. 2022-23 was not published"
   ],
   "note": [
    "",
@@ -44691,8 +44699,8 @@
    8,
    47,
    0,
-   1,
-   1,
+   0,
+   0,
    0
   ],
   "tehsil\u001fmouza_drinking_water\u001fw_well": [
@@ -56814,7 +56822,7 @@
    70,
    0,
    1,
-   1,
+   0,
    0
   ],
   "tehsil\u001fschoolAccess\u001fgirls_middle_schools": [
@@ -56825,7 +56833,7 @@
    70,
    0,
    1,
-   1,
+   0,
    0
   ],
   "tehsil\u001fschoolAccess\u001fgap_primary_km": [
@@ -58672,6 +58680,127 @@
    36,
    75,
    8,
+   1,
+   0,
+   0
+  ],
+  "district\u001fpslmLand\u001flandless_pct": [
+   9,
+   62,
+   91,
+   6,
+   75,
+   9,
+   0,
+   0,
+   0
+  ],
+  "district\u001fpslmLand\u001fowners_under_2_5ac_pct": [
+   9,
+   62,
+   91,
+   6,
+   75,
+   9,
+   0,
+   0,
+   0
+  ],
+  "district\u001fpslmLand\u001fmedian_owned_ac": [
+   9,
+   62,
+   91,
+   3,
+   75,
+   9,
+   0,
+   0,
+   0
+  ],
+  "district\u001fpslmLand\u001frent_in_pct": [
+   9,
+   62,
+   91,
+   6,
+   75,
+   9,
+   0,
+   0,
+   0
+  ],
+  "district\u001fpslmLand\u001frent_out_pct": [
+   9,
+   62,
+   91,
+   6,
+   75,
+   9,
+   0,
+   0,
+   0
+  ],
+  "district\u001fagriCredit\u001ffarm_subsistence_mn": [
+   9,
+   63,
+   92,
+   39,
+   76,
+   10,
+   1,
+   0,
+   0
+  ],
+  "district\u001fagriCredit\u001ffarm_disbursed_mn": [
+   9,
+   63,
+   92,
+   39,
+   76,
+   10,
+   1,
+   0,
+   0
+  ],
+  "district\u001fagriCredit\u001ffarm_subsistence_pct": [
+   9,
+   63,
+   92,
+   6,
+   76,
+   10,
+   0,
+   0,
+   0
+  ],
+  "district\u001fagriCredit\u001ffarm_outstanding_mn": [
+   9,
+   63,
+   92,
+   39,
+   76,
+   10,
+   1,
+   0,
+   0
+  ],
+  "district\u001fagriCredit\u001ffarm_borrowers": [
+   9,
+   63,
+   92,
+   2,
+   76,
+   10,
+   1,
+   1,
+   0
+  ],
+  "district\u001fagriCredit\u001fnonfarm_disbursed_mn": [
+   9,
+   63,
+   92,
+   39,
+   76,
+   10,
    1,
    0,
    0

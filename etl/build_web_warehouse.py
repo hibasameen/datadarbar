@@ -2793,6 +2793,322 @@ def register_agri_census(register):
         )
 
 
+def register_agri_census_2010(register):
+    """The Agricultural Census 2010 tables, built by etl/agri_census_2010/build_warehouse.py
+    from the province tabulation PDFs. Added with catalog_merge.py agri_census_2010."""
+    common = ("The 6th Agricultural Census (fieldwork December 2009 to June 2010) was a sample: "
+              "PBS listed every household in the selected mouzas and urban blocks, enumerated "
+              "clusters of them and all large holdings, and raised the result to the frame. "
+              "These figures are read from the text layer of PBS\u2019s province tabulation PDFs, "
+              "not from a data file. Punjab, Sindh and Khyber Pakhtunkhwa are complete, in acres: "
+              "37 Punjab districts including Islamabad, the De-excluded Areas of D.G. Khan and "
+              "Rajanpur, and Cholistan; 23 Sindh districts, with Karachi as one; 24 Khyber "
+              "Pakhtunkhwa districts, the Malakand, Bajaur, Khyber and Mohmand agencies and six "
+              "Frontier Regions. Balochistan\u2019s districts are missing: the Balochistan link "
+              "on PBS\u2019s page serves the Sindh file, so the province appears only as a total. "
+              "The geography is the 2010 district frame under PBS\u2019s own unit names and "
+              "spellings (JACCOBABAD, SHANGLAPAR); nothing is keyed to the 2023 districts, so do "
+              "not join it to agri_census_2024_district by name without checking for the "
+              "districts created or divided since. ")
+    f = OUT / "agri_census_2010_district.parquet"
+    if f.exists():
+        register(
+            "agri_census_2010_district",
+            "Farms, farm area, tenure, size classes and cropped area by district from the "
+            "Agricultural Census 2010, for Punjab, Sindh and Khyber Pakhtunkhwa.",
+            common + "This table is Tables 1.1, 1.2 and 6.1 brought to one row per unit; every "
+            "count sums exactly from districts to province, and the provinces with Balochistan "
+            "to Pakistan\u2019s 8,264,480 farms. Shares are in per cent.",
+            {"province": "PUNJAB, SINDH or KHYBER PAKHTUNKHWA",
+             "unit": "the administrative unit as PBS prints it",
+             "unit_type": "province, district, agency, frontier_region or special_area",
+             "farms": "private farms (Table 1.1)", "farm_area_ac": "farm area, acres",
+             "cultivated_area_ac": "cultivated area, acres",
+             "avg_farm_size_ac": "farm area divided by farms",
+             "share_cultivated": "cultivated share of farm area, per cent",
+             "share_farms_under_5ac": "farms under 5 acres, per cent of farms",
+             "share_area_25ac_plus": "farm area in holdings of 25 acres and above, per cent",
+             "owner_farms": "owner farms (Table 1.2)", "owner_cum_tenant_farms": "owner-cum-tenant farms",
+             "tenant_farms": "tenant farms",
+             "share_farms_owner": "owner farms, per cent of farms",
+             "share_farms_tenant": "tenant farms, per cent of farms",
+             "cropped_area_ac": "cropped area, acres (Table 6.1)", "kharif_area_ac": "kharif cropped area, acres",
+             "rabi_area_ac": "rabi cropped area, acres", "orchard_area_ac": "orchard area, acres",
+             "cropping_intensity_pct": "cropped area as a percentage of cultivated area"},
+            "PBS Agricultural Census 2010, province tabulation PDFs (Punjab, Sindh, Khyber "
+            "Pakhtunkhwa), saved 2026-11-01",
+            f"SELECT * FROM '{f.as_posix()}'",
+            unit="farms, acres; shares and intensity in per cent",
+        )
+    f = OUT / "agri_census_2010_long.parquet"
+    if f.exists():
+        register(
+            "agri_census_2010_long",
+            "Every cell of the Agricultural Census 2010 tabulations: 90 tables for Punjab, "
+            "Sindh and Khyber Pakhtunkhwa by district, and 86 for Pakistan and the provinces.",
+            common + "One row per printed figure. The tables run from farms and tenure (Chapter "
+            "1) through fragmentation, land use, irrigation, intensities, crops, inputs, "
+            "households and labour (8), credit, machinery, livestock and housing to land "
+            "ownership (13). Table 8.1 counts all households by type and Table 13.1 counts "
+            "owners by area owned, which the 2024 census does not publish. col_index is the "
+            "column number PBS prints under each header, not a header: read it with "
+            "agri_census_2010_tables, and check the PDF page before relying on a column under "
+            "a spanning header. The source file \u2018PAKISTAN (hectares file)\u2019 is in "
+            "hectares and repeats the provincial totals, so sum within one source_file. "
+            "flag marks a dash (nil, value 0), an asterisk or plus (lt_half, no value) and X "
+            "(na). qc marks 72 rows with a blank cell, whose column numbers are positional "
+            "guesses (count_mismatch), and one row split across a page whose unit is taken "
+            "from the row above (unit_carried). Across all tables 96.5 per cent of province figures of "
+            "1,000 or more equal the sum of their districts; the rest are tables printed in "
+            "hundreds or thousands, blank cells and source typos, and a few tables not yet "
+            "traced (Sindh 8.5 and 6.20, Khyber Pakhtunkhwa 11.4, Punjab and Sindh 12.1). "
+            "table_id is text (6.10 is not 6.1).",
+            {"source_file": "PUNJAB, SINDH, KHYBER PAKHTUNKHWA or PAKISTAN (hectares file)",
+             "table_id": "<chapter>.<table>, text", "chapter": "1\u201313",
+             "table_title": "PBS\u2019s title", "notes": "the area note under the title, where printed",
+             "unit": "administrative unit as printed",
+             "unit_level": "country, province, district, agency, frontier_region or special_area",
+             "group": "sub-heading inside a table, if any",
+             "category": "row label: size class, tenure, household type; empty in one-row-per-unit tables",
+             "col_index": "PBS\u2019s printed column number; headers are in agri_census_2010_tables",
+             "value_raw": "the cell as printed", "value": "the figure; empty where less than half a unit",
+             "flag": "nil, lt_half, na or sci_rounded",
+             "qc": "count_mismatch, dup_label or unit_carried where the row needs care",
+             "pdf_page": "page of the source PDF"},
+            "PBS Agricultural Census 2010, province tabulation PDFs and the Pakistan tables in "
+            "hectares, saved 2026-11-01",
+            f"SELECT * FROM '{f.as_posix()}'",
+            unit="as each table states: farms, households, acres or hectares, head, per cent",
+        )
+    f = OUT / "agri_census_2010_tables.parquet"
+    if f.exists():
+        register(
+            "agri_census_2010_tables",
+            "The index to the Agricultural Census 2010 tables: each table\u2019s title, area "
+            "note, source PDF page and a header for every column number.",
+            "One row per table, source file and column. header_guess is the header text nearest "
+            "each column by position on the page: reliable under single-level headers, "
+            "unreliable where a header spans several columns, so confirm it against the PDF "
+            "page given before using a column. Join to agri_census_2010_long on source_file, "
+            "table_id and col_index.",
+            {"source_file": "PUNJAB, SINDH, KHYBER PAKHTUNKHWA or PAKISTAN (hectares file)",
+             "table_id": "<chapter>.<table>, text", "chapter": "1\u201313", "table_title": "PBS\u2019s title",
+             "notes": "the area note under the title, where printed", "n_cols": "columns in the table",
+             "first_pdf_page": "page of the source PDF where the table starts",
+             "source_pdf": "the PDF file", "col_index": "PBS\u2019s printed column number",
+             "header_guess": "header text assigned to the column by position; a guess"},
+            "PBS Agricultural Census 2010 tabulation PDFs, saved 2026-11-01; headers placed by Pakistan Data Atlas",
+            f"SELECT * FROM '{f.as_posix()}'",
+        )
+
+
+def register_agri_credit(register):
+    """State Bank of Pakistan district-wise agriculture credit, built by
+    etl/places/build_agri_credit.py from the long table etl/sbp_agri_credit/ makes.
+    Added with catalog_merge.py agri_credit."""
+    common = ("The State Bank of Pakistan publishes, every half year, what banks lent to agriculture "
+              "in each district: 31 releases from July-December 2007 to July-June 2024, read here from "
+              "its Excel files where it posted them (ten releases from December 2017) and from the text "
+              "of its PDFs otherwise. The figures are cumulative within the fiscal year, so a "
+              "July-December release and the July-June release that follows overlap and must not be "
+              "added; months says which is which. July-December 2022, 2022-23 and July-December 2023 "
+              "were not published by district. These are bank loans: microfinance is printed as one row "
+              "per province from 2016-17 and is not allocated to districts. SBP does not publish how a "
+              "bank assigns a loan to a district, and it is plainly not by where the land is: Islamabad "
+              "shows Rs 34 billion of farm credit to 250 borrowers in 2023-24, so large loans sit with "
+              "the lending office or the borrower’s registered address, in Islamabad, Karachi, "
+              "Lahore, Rawalpindi and a few other cities. Amounts are nominal Rs million. The farm sector is split by size of "
+              "holding (subsistence, economic, above economic) and the non-farm sector, which is "
+              "livestock, poultry, fisheries and similar, by small and large borrowers; SBP’s "
+              "definitions are in its Indicative Credit Limits and Eligible Items for Agriculture "
+              "Financing. ")
+    f = OUT / "agri_credit_district.parquet"
+    if f.exists():
+        register(
+            "agri_credit_district",
+            "Bank credit to agriculture by district and half-year, 2007 to 2024: farm credit by size "
+            "of holding, non-farm credit, amounts outstanding and borrowers.",
+            common + "One row per release and district as SBP names it, with the 2023 district or "
+            "districts it corresponds to. Every total is the sum of SBP’s holding classes, not its "
+            "printed Total column, which carries stale values in places; the classes add from "
+            "districts to the provincial bank total in 2,297 of 2,304 blocks, and each province agrees "
+            "with SBP’s separate province summary in 5,945 of 5,948 cells over the 29 releases that "
+            "have one. SBP’s frame predates "
+            "2023: Karachi is one unit, tribal agencies and Frontier Regions are listed separately, and "
+            "districts divided since appear whole, so district_code can hold several codes. Borrower "
+            "counts and outstanding amounts change definition across the series; borrowers_basis and "
+            "outstanding_basis say which applies.",
+            {"period_end": "last day of the period the release covers",
+             "fiscal_year": "July-June fiscal year, e.g. 2023-24",
+             "months": "6 for a July-December release, 12 for a full fiscal year",
+             "province": "province or territory; SBP lists Islamabad under Punjab",
+             "sbp_district": "the district as SBP prints it",
+             "district_code": "PBS 2023 district code; several, space-separated, where SBP’s unit is now more than one district",
+             "district": "the 2023 district name or names",
+             "farm_disbursed_mn": "farm credit disbursed in the period, sum of the three holding classes",
+             "farm_subsistence_mn": "of which to subsistence holdings",
+             "farm_economic_mn": "of which to economic holdings",
+             "farm_above_economic_mn": "of which to holdings above the economic size",
+             "nonfarm_disbursed_mn": "non-farm credit disbursed in the period, small plus large",
+             "nonfarm_small_mn": "of which to small borrowers",
+             "nonfarm_large_mn": "of which to large borrowers",
+             "farm_outstanding_mn": "farm credit outstanding at period end",
+             "nonfarm_outstanding_mn": "non-farm credit outstanding at period end",
+             "outstanding_basis": "principal, or not stated (releases to December 2008 and December 2016)",
+             "farm_borrowers": "farm borrowers as SBP counts them in that release",
+             "nonfarm_borrowers": "non-farm borrowers as SBP counts them in that release",
+             "borrowers_basis": "borrowers receiving credit in the period, or not stated (releases before December 2016)",
+             "source_file": "the SBP file the row was read from"},
+            "State Bank of Pakistan, Agriculture Credit Data - District Wise "
+            "(archive.sbp.org.pk/acd/district-Detail.asp), pulled 2026-12-19",
+            f"SELECT * FROM '{f.as_posix()}'",
+            unit="Rs million (nominal); borrowers in numbers",
+        )
+    f = OUT / "agri_credit_long.parquet"
+    if f.exists():
+        register(
+            "agri_credit_long",
+            "Every cell of the State Bank of Pakistan’s district-wise agriculture credit "
+            "releases, 2007 to 2024, as published.",
+            common + "This is the releases cell by cell: district rows, SBP’s provincial totals, "
+            "its microfinance rows and the national row (row_kind), for each holding class including "
+            "its printed Total (holding_class = 'total'), which is kept here but should not be relied "
+            "on. The measures differ by era and layout says which set a release uses: L4 (borrowers, "
+            "disbursed, recovered, outstanding), L8 (recoveries and outstanding split into principal "
+            "and mark-up) and L5 (disbursed and outstanding borrowers counted separately). A dash in "
+            "the source is read as zero and an empty cell as null. 29 rows that the PDF text garbles "
+            "are read from the same file’s raw text order; source_row is negative for those.",
+            {"period_end": "last day of the period the release covers",
+             "fiscal_year": "July-June fiscal year", "months": "6 or 12; figures are cumulative within the fiscal year",
+             "province": "province or territory, or Pakistan for the national row",
+             "row_kind": "district, sub_total (within Khyber Pakhtunkhwa), province_banks, province_mfi, province_all or national",
+             "name": "the row label as SBP prints it",
+             "sector": "farm or non_farm",
+             "holding_class": "subsistence, economic, above_economic (farm); small_farm, large_farm (non-farm); or SBP’s printed total",
+             "measure": "what the cell counts; the set depends on layout",
+             "value": "Rs million, or a number of borrowers",
+             "layout": "L4, L8 or L5: the column layout of the release",
+             "source_format": "xls or pdf", "source_file": "the SBP file",
+             "source_row": "row in the sheet, or line in the PDF text; negative when read from raw text order"},
+            "State Bank of Pakistan, Agriculture Credit Data - District Wise "
+            "(archive.sbp.org.pk/acd/district-Detail.asp), pulled 2026-12-19",
+            f"SELECT * FROM '{f.as_posix()}'",
+            unit="Rs million (nominal); borrowers in numbers",
+        )
+
+
+def register_econ_census_2023(register):
+    """Economic Census 2023 district tables, built by etl/econ_census_2023/build.py from
+    PBS's fifteen Excel workbooks. Added with catalog_merge.py econ_census_2023."""
+    common = ("PBS\u2019s Economic Census 2023 listed establishments alongside the Digital Census of "
+              "2023 and published four district tables for each province: establishments and workforce "
+              "by PSIC section (Table 1) and by unit type (Table 2), and establishments by size - under "
+              "10 workers, 10 and above - by PSIC section (Table 3) and by unit type (Table 4). These "
+              "are read from PBS\u2019s Excel workbooks, one block per district, and no figure is "
+              "changed. Coverage is 135 districts: Punjab 36, Sindh 30, Khyber Pakhtunkhwa 35, "
+              "Balochistan 34. Islamabad, Azad Jammu & Kashmir and Gilgit-Baltistan have no workbook, "
+              "and Khyber Pakhtunkhwa\u2019s Table 3 is not among the files, so its size split exists "
+              "by unit type only. An establishment whose workforce was not recorded is counted by PBS "
+              "as under 10. The four tables are separate tabulations and do not always agree: 116 of "
+              "135 districts carry the same totals in every table, and the other 19 differ by at most "
+              "17 establishments and 610 workers (econ_census_2023_district says which). Workforce is "
+              "persons engaged as recorded at listing, not employment from a labour force survey. ")
+    f = OUT / "econ_census_2023_district.parquet"
+    if f.exists():
+        register(
+            "econ_census_2023_district",
+            "Establishments and workforce in each district from the Economic Census 2023, with the "
+            "total each of PBS\u2019s four tables prints and whether they agree.",
+            common + "One row per district. establishments and workforce are Table 1\u2019s printed "
+            "totals; the other columns are the totals of Tables 2, 3 and 4, kept side by side because "
+            "they are PBS\u2019s and differ in 19 districts. Peshawar is the largest gap in workforce "
+            "(587,659 in Table 1, 588,269 in Table 2) and Mastung and Dera Bugti in establishments "
+            "(17 each, in opposite directions). The four provinces together have 7,056,787 "
+            "establishments and a workforce of 24,722,607.",
+            {"province": "province",
+             "district_code": "PBS 2023 district code",
+             "district": "district, as the PBS 2023 boundary file names it",
+             "establishments": "establishments, Table 1\u2019s printed total",
+             "workforce": "workforce, Table 1\u2019s printed total",
+             "establishments_table2": "establishments, Table 2\u2019s printed total",
+             "workforce_table2": "workforce, Table 2\u2019s printed total",
+             "under_10_table3": "establishments with under 10 workers, Table 3\u2019s total; NULL for Khyber Pakhtunkhwa",
+             "ten_plus_table3": "establishments with 10 or more workers, Table 3\u2019s total; NULL for Khyber Pakhtunkhwa",
+             "under_10_table4": "establishments with under 10 workers, Table 4\u2019s total",
+             "ten_plus_table4": "establishments with 10 or more workers, Table 4\u2019s total",
+             "tables_agree": "TRUE where every table gives the same establishments and the same workforce",
+             "establishments_gap": "largest minus smallest establishment total across the tables",
+             "workforce_gap": "Table 1 and Table 2 workforce, larger minus smaller",
+             "workers_per_establishment": "workforce / establishments, from Table 1",
+             "share_10_plus_pct": "share of establishments with 10 or more workers, from Table 4"},
+            "Pakistan Bureau of Statistics, Economic Census 2023, district tables 1 to 4 "
+            "(Excel workbooks by province), saved 2026-03-29",
+            f"SELECT * FROM '{f.as_posix()}'",
+            unit="establishments; persons",
+        )
+    f = OUT / "econ_census_2023_psic.parquet"
+    if f.exists():
+        register(
+            "econ_census_2023_psic",
+            "Establishments and workforce by industry in each district: the 20 PSIC sections and an "
+            "unclassified remainder, with the split into establishments under and over 10 workers.",
+            common + "One row per district and PSIC section, joining Table 1 (establishments, "
+            "workforce) to Table 3 (the size split) on the PSIC code. PBS does not print a section "
+            "with nothing to report, so an absent row means none, and a NULL means that table has no "
+            "row for the section: 83 rows are in Table 1 only and 58 in Table 3 only, all of them zero "
+            "or one establishment, besides Khyber Pakhtunkhwa, which has no Table 3. Where both tables "
+            "have the row they agree in 1,869 of 1,870. \u2018Others\u2019 is PBS\u2019s row with no "
+            "PSIC code (43,440 establishments); psic_section is NULL there. Two things in Table 3 are "
+            "read rather than copied, and note says so on each row: Khairpur\u2019s labels are "
+            "printed one row out of step with their codes for nine sections, and the code is followed "
+            "because it is what matches Table 1; and one Lahore row has no label and is read as "
+            "Others, which also matches Table 1.",
+            {"province": "province", "district_code": "PBS 2023 district code",
+             "district": "district, as the PBS 2023 boundary file names it",
+             "psic_section": "PSIC / ISIC Rev. 4 section letter, A to U; NULL for Others",
+             "psic_codes": "the two-digit PSIC divisions PBS prints for the section, e.g. 10-33",
+             "activity": "PBS\u2019s name for the section",
+             "establishments": "establishments (Table 1)",
+             "workforce": "workforce (Table 1)",
+             "establishments_under_10": "establishments with under 10 workers (Table 3)",
+             "establishments_10_plus": "establishments with 10 or more workers (Table 3)",
+             "note": "set where the row was read rather than copied from Table 3"},
+            "Pakistan Bureau of Statistics, Economic Census 2023, district tables 1 and 3 "
+            "(Excel workbooks by province), saved 2026-03-29",
+            f"SELECT * FROM '{f.as_posix()}'",
+            unit="establishments; persons",
+        )
+    f = OUT / "econ_census_2023_unit_type.parquet"
+    if f.exists():
+        register(
+            "econ_census_2023_unit_type",
+            "Establishments and workforce by kind of unit in each district - shops, factories, "
+            "schools, mosques, hospitals, banks, cattle farms and 14 other kinds - with the split "
+            "into establishments under and over 10 workers.",
+            common + "One row per district and unit type, joining Table 2 (establishments, "
+            "workforce) to Table 4 (the size split) on PBS\u2019s unit-type code. Table 4 prints all "
+            "21 types for every district; Table 2 leaves out a type with nothing to report, so 47 "
+            "rows have a NULL in establishments and workforce and zeros in the size split. The two "
+            "tables give a different count in 14 rows. Unit-type names are Table 4\u2019s: PBS notes "
+            "that \u2018post office\u2019 covers courier and delivery services, public and private, "
+            "and that police stations include chowkis and check-posts; \u2018Hospital\u2019 is "
+            "printed as \u2018Health Establishments\u2019 in parts of Table 2. Codes 1, 5 and 23 "
+            "are not published.",
+            {"province": "province", "district_code": "PBS 2023 district code",
+             "district": "district, as the PBS 2023 boundary file names it",
+             "unit_type_code": "PBS\u2019s unit-type code (2 to 24)",
+             "unit_type": "the kind of unit, as Table 4 names it",
+             "establishments": "establishments (Table 2)",
+             "workforce": "workforce (Table 2)",
+             "establishments_under_10": "establishments with under 10 workers (Table 4)",
+             "establishments_10_plus": "establishments with 10 or more workers (Table 4)"},
+            "Pakistan Bureau of Statistics, Economic Census 2023, district tables 2 and 4 "
+            "(Excel workbooks by province), saved 2026-03-29",
+            f"SELECT * FROM '{f.as_posix()}'",
+            unit="establishments; persons",
+        )
+
+
 def finalise_catalog(tables, con):
     """Stamp shelf, licence, provenance, span, keys and sample rows onto each
     table entry (in place) and return the samples dict. Fails on a table the

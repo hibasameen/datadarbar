@@ -74,6 +74,14 @@ KIND = {
     'crops_district_fy': 'places',
     'agri_census_2024_district': 'places',
     'agri_census_2024_long': 'places',
+    'agri_census_2010_district': 'places',
+    'agri_census_2010_long': 'places',
+    'agri_census_2010_tables': 'places',
+    'agri_credit_district': 'places',
+    'agri_credit_long': 'places',
+    'econ_census_2023_district': 'places',
+    'econ_census_2023_psic': 'places',
+    'econ_census_2023_unit_type': 'places',
     'diaspora_emigrants_district': 'places',
 
     'national_accounts': 'economy',
@@ -262,6 +270,12 @@ LICENCE = {
     'crops_district_fy': (['pbs-open'], ''),
     'agri_census_2024_district': (['pbs-open'], 'PBS\u2019s weighted estimates; the shares and per-farm rates are Pakistan Data Atlas\u2019s arithmetic on them.'),
     'agri_census_2024_long': (['pbs-open'], ''),
+    'agri_census_2010_district': (['pbs-open'], 'PBS\u2019s figures read from its PDFs; the shares and averages are Pakistan Data Atlas\u2019s arithmetic on them.'),
+    'agri_census_2010_long': (['pbs-open'], 'PBS\u2019s figures, read from the text of its PDFs by Pakistan Data Atlas.'),
+    'agri_census_2010_tables': (['pbs-open'], 'PBS\u2019s titles; the column headers are placed by Pakistan Data Atlas and are a guess.'),
+    'econ_census_2023_district': (['pbs-open'], 'PBS\u2019s printed totals; the comparison across its four tables and the two ratios are Pakistan Data Atlas\u2019s.'),
+    'econ_census_2023_psic': (['pbs-open'], 'PBS\u2019s figures, read from its Excel workbooks by Pakistan Data Atlas.'),
+    'econ_census_2023_unit_type': (['pbs-open'], 'PBS\u2019s figures, read from its Excel workbooks by Pakistan Data Atlas.'),
     'diaspora_destinations': (['pbs-open'], 'Bureau of Emigration figures as disseminated by PBS.'),
     'diaspora_emigrants_by_skill': (['pbs-open'], 'Bureau of Emigration figures as disseminated by PBS.'),
     'diaspora_emigrants_district': (['pbs-open'], 'Bureau of Emigration figures as disseminated by PBS.'),
@@ -310,6 +324,8 @@ LICENCE = {
                          'follow the survey programmes.'),
     'police_crime_annual': (['gov-unlicensed'], 'Provincial police returns.'),
     'police_crime_district': (['gov-unlicensed'], 'Provincial police returns.'),
+    'agri_credit_district': (['sbp'], 'SBP\u2019s figures read from its Excel and PDF releases; the totals and the 2023 district codes are Pakistan Data Atlas\u2019s.'),
+    'agri_credit_long': (['sbp'], 'SBP\u2019s figures, read from its Excel and PDF releases by Pakistan Data Atlas.'),
     'sbp_handbook_series': (['sbp'], ''),
     'sbp_observations': (['sbp'], ''),
     'sbp_series_catalog': (['sbp'], ''),
@@ -380,6 +396,32 @@ PROVENANCE = {
         'sbp_handbook_series', 'sbp_observations', 'sbp_series_catalog',
         'sindh_crime_annual', 'sindh_fir_daily', 'trade_by_group', 'trade_hs8',
         'trade_monthly_totals', 'wdi_comparators']},
+    'agri_credit_long': ('published', 'Every cell of SBP\u2019s district releases, read from its Excel files '
+                         'and from the text of its PDFs; no figure is changed.', []),
+    'agri_credit_district': ('mixed', 'The holding-class amounts are SBP\u2019s; the farm and non-farm '
+                             'totals are summed from them rather than taken from SBP\u2019s printed '
+                             'total, and the 2023 district codes are assigned by Pakistan Data Atlas.',
+                             ['farm_disbursed_mn', 'nonfarm_disbursed_mn', 'farm_outstanding_mn',
+                              'nonfarm_outstanding_mn', 'farm_borrowers', 'nonfarm_borrowers',
+                              'district_code', 'district']),
+    'econ_census_2023_psic': ('published', 'PBS\u2019s Tables 1 and 3, joined on the PSIC code; no figure is '
+                              'changed. The section letter is added.', ['psic_section']),
+    'econ_census_2023_unit_type': ('published', 'PBS\u2019s Tables 2 and 4, joined on its unit-type code; no '
+                                   'figure is changed.', []),
+    'econ_census_2023_district': ('mixed', 'The totals are PBS\u2019s, one set per table; whether they agree, '
+                                  'the gaps, workers per establishment and the share with 10 or more '
+                                  'workers are computed from them.',
+                                  ['tables_agree', 'establishments_gap', 'workforce_gap',
+                                   'workers_per_establishment', 'share_10_plus_pct']),
+    'agri_census_2010_long': ('published', 'Every printed cell of PBS\u2019s tabulations, read from the PDF '
+                              'text layer; no figure is changed.', []),
+    'agri_census_2010_district': ('mixed', 'Counts and areas are PBS\u2019s; the average farm size, the '
+                                  'shares and the cropping intensity are computed from them.',
+                                  ['avg_farm_size_ac', 'share_cultivated', 'share_farms_under_5ac',
+                                   'share_area_25ac_plus', 'share_farms_owner', 'share_farms_tenant',
+                                   'cropping_intensity_pct']),
+    'agri_census_2010_tables': ('mixed', 'Titles and notes are PBS\u2019s; header_guess is assigned by '
+                                'position and is not PBS\u2019s layout.', ['header_guess']),
     'agri_census_2024_long': ('published', 'Every cell of PBS\u2019s 357 published tables, as published, '
                               'including the fractional weighted estimates.', []),
     'agri_census_2024_district': ('mixed', 'Counts are PBS\u2019s weighted estimates; every share and rate '
@@ -537,6 +579,8 @@ PLACES_DERIVED = {
         'employment': {'lfpr*', 'employment_ratio*', 'unemployment_rate*', 'pct_paid_employee',
                        'pct_self_employed', 'pct_unpaid_family', 'not_in_lf'},
         'econCensus': {'avg_workers_per_est', 'pct_*'},
+        'agriCredit': {'farm_subsistence_pct', 'farm_disbursed_mn', 'nonfarm_disbursed_mn',
+                       'farm_outstanding_mn', 'farm_borrowers'},
     },
     # every other group is constructed: microdata estimates (PSLM, HIES, LFS,
     # DHS, MICS), Mouza shares, MPI, satellite and access statistics

@@ -170,6 +170,12 @@ POP_OK = {
 METRIC_FORM_OVERRIDE = {
     'district\u001fliteracy\u001fliterate_all': 'Source count',
     'district\u001fliteracy\u001filliterate_all': 'Source count',
+    # Typed 'Source value', so these passed for counts of people. A depth in feet
+    # is a mean: tehsils' depths cannot be added up either. Schools are
+    # facilities, which POP_OK keeps out of the population control.
+    'tehsil\u001fmouza_drinking_water\u001fwdepth': 'Average / source-defined score',
+    'tehsil\u001fschoolAccess\u001fboys_middle_schools': 'Enumerated structure count',
+    'tehsil\u001fschoolAccess\u001fgirls_middle_schools': 'Enumerated structure count',
 }
 
 
@@ -235,10 +241,14 @@ def main():
     # Series that arrived after the crosswalk was drawn declare their own place
     # in it, in the crosswalk's shape, beside the code that builds them.
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-    import issue4_groups, build_agri_census
+    import issue4_groups, build_agri_census, build_pslm_land, build_agri_credit
     SUM_OK.update(issue4_groups.SUM_OK)
     SUM_OK.update(build_agri_census.SUM_OK)
+    SUM_OK.update(build_pslm_land.SUM_OK)
+    SUM_OK.update(build_agri_credit.SUM_OK)
     mapping = mapping + issue4_groups.mapping(countable) + build_agri_census.mapping(countable)
+    mapping = mapping + build_pslm_land.mapping(countable)
+    mapping = mapping + build_agri_credit.mapping(countable)
 
     # The modes the rail offers must be the modes the crosswalk recorded.
     wrong = [m for m in mapping
@@ -318,7 +328,9 @@ def main():
         'crosswalk_sha256': hashlib.sha256(raw).hexdigest(),
         'source_snapshot_sha256': cw['report']['source_sha256'],
         'entries': len(out),
-        'extra_entries': len(issue4_groups.mapping(countable)) + len(build_agri_census.mapping(countable)),
+        'extra_entries': (len(issue4_groups.mapping(countable)) + len(build_agri_census.mapping(countable))
+                          + len(build_pslm_land.mapping(countable))
+                          + len(build_agri_credit.mapping(countable))),
         'vocab': vocab,
         'unresolved_review': unresolved,
         'map': out,

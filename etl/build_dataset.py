@@ -1412,8 +1412,17 @@ def load_economic_census(ec_dir):
 
     Extracts total establishments, workforce, and sector composition
     per district.  Returns: { norm_district: { ec_*: value, … } }
+
+    Totals are PBS's printed totals: the last row of each block, "Others", has
+    no PSIC code and is counted in the totals (and so in the denominator of
+    the shares) but in none of the named sectors. A blank cell counts as zero,
+    as it does in PBS's own totals.
     """
     import pandas as pd
+
+    def count(v):
+        v = to_num(v)
+        return 0 if v is None or pd.isna(v) else v
 
     prefix = "ec_"
     TABLE1_FILES = {
@@ -1460,7 +1469,10 @@ def load_economic_census(ec_dir):
                         i += 1; continue
 
             # Data row: col 0 numeric Sr.No, col 2 PSIC code, col 3 establishments, col 4 workforce
-            if current and pd.notna(df.iloc[i, 2] if df.shape[1] > 2 else None):
+            coded = df.shape[1] > 2 and pd.notna(df.iloc[i, 2])
+            others = (df.shape[1] > 2 and not coded
+                      and str(df.iloc[i, 1]).strip().lower() == "others")
+            if current and (coded or others):
                 try:
                     sr = int(df.iloc[i, 0]) if pd.notna(df.iloc[i, 0]) else None
                 except (ValueError, TypeError):
@@ -1468,13 +1480,15 @@ def load_economic_census(ec_dir):
 
                 if sr is not None:
                     psic = str(df.iloc[i, 2]).strip().replace(" to ", "-").replace(" ", "")
-                    est = to_num(df.iloc[i, 3]) or 0
-                    wf  = to_num(df.iloc[i, 4]) or 0
+                    est = count(df.iloc[i, 3])
+                    wf  = count(df.iloc[i, 4])
 
                     raw[current][f"{prefix}total_establishments"] += est
                     raw[current][f"{prefix}total_workforce"] += wf
 
-                    if psic in ("01-03", "1-3", "0103"):
+                    if others:
+                        pass   # unclassified: in the totals, in no sector
+                    elif psic in ("01-03", "1-3", "0103"):
                         raw[current]["_agriculture"] += est
                     elif psic in ("10-33", "1033"):
                         raw[current]["_manufacturing"] += est

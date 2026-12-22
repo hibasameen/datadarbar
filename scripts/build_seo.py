@@ -58,6 +58,14 @@ DATASET_NAMES = {
     "crops_district_fy": "Pakistan crop area, production and yield by district",
     "agri_census_2024_district": "Pakistan farms, land, livestock and machinery by district (Agricultural Census 2024)",
     "agri_census_2024_long": "Pakistan Agricultural Census 2024, every published table",
+    "agri_census_2010_district": "Pakistan farms, farm area and tenure by district (Agricultural Census 2010)",
+    "agri_census_2010_long": "Pakistan Agricultural Census 2010, every published table",
+    "agri_census_2010_tables": "Pakistan Agricultural Census 2010, index of tables and columns",
+    "agri_credit_district": "Pakistan agricultural credit by district, 2007 to 2024 (State Bank of Pakistan)",
+    "agri_credit_long": "Pakistan district agricultural credit, every published cell (State Bank of Pakistan)",
+    "econ_census_2023_district": "Pakistan establishments and workforce by district (Economic Census 2023)",
+    "econ_census_2023_psic": "Pakistan establishments and workforce by industry and district (Economic Census 2023)",
+    "econ_census_2023_unit_type": "Pakistan shops, factories, schools and other establishments by district (Economic Census 2023)",
     "census_entities": "Pakistan buildings and facilities counted by Census 2023",
     "gdp_growth": "Pakistan GDP growth by sector since 1951",
     "gdp_indicators": "Pakistan GDP, per-capita income and exchange rate",
@@ -121,15 +129,15 @@ DATASET_NAMES = {
 from issue4.tables import TABLES as _ISSUE4
 DATASET_NAMES.update({t["name"]: t["title"] for t in _ISSUE4})
 BASE_PAGES = {
-    "index.html": ("Pakistan Data Atlas — Pakistan Census, Trade & Economic Data", "Pakistan Data Atlas by Adaad brings Pakistan's official census, trade, budget and economic statistics together, with maps, downloadable datasets and source notes."),
+    "index.html": ("Pakistan Data Atlas — Pakistan Open Data Portal: Census, Trade & Economy", "Pakistan Data Atlas by Adaad is an open data portal for Pakistan's official census, trade, budget and economic statistics, with maps, a downloadable database and source notes."),
     "state.html": ("Pakistan Federal Tax Collection & Public Money \u2014 Pakistan Data Atlas", "Pakistan's federal tax collection by head since 1991-92, and what the courts, police and energy regulators publish: load shedding, rooftop solar, gas, oil and gas royalties, the 2022 floods and reservoirs."),
-    "places.html": ("Pakistan District & Tehsil Indicators Map \u2014 Pakistan Data Atlas", "Search {places_n} indicators for Pakistan's 156 districts and 649 tehsils: census, survey, poverty, agriculture, facilities, climate and satellite data on one map."),
+    "places.html": ("Pakistan District Dashboard: Census Panel 1951\u20132023 \u2014 Pakistan Data Atlas", "Dashboard of {places_n} indicators for Pakistan's 156 districts and 649 tehsils: census panel 1951\u20132023, surveys, poverty, agriculture, facilities, climate and satellite data on one map."),
     # trade.html and money.html were their own pages and are redirects now:
     # Economy is one page, and _retired() keeps them out of the sitemap. The
     # title below has to cover all fifteen topics, because it is the only
     # page any of them has.
     "finance.html": ("Pakistan GDP, Trade, Inflation & Budget Data — Pakistan Data Atlas", "Pakistan's economy in one place: GDP and sector shares since 1951, large-scale manufacturing, the federal budget, exports and imports by product and partner, the rupee, inflation, interest rates, remittances, the external balance, money and public finances since 1950, mining, crop prices and greenhouse gas emissions, and Pakistan beside its peers."),
-    "query.html": ("Download & Query Pakistan Open Data — Pakistan Data Atlas", "Query Pakistan census, trade, budget and State Bank data in your browser, or download the documented tables for your own analysis."),
+    "query.html": ("Pakistan Open Data Database: Query & Download — Pakistan Data Atlas", "Query a database of Pakistan census, trade, budget and State Bank data in your browser, or download the documented tables for your own analysis."),
     "about.html": ("About Pakistan Data Atlas — Pakistan in Numbers", "What Pakistan Data Atlas is, what it covers across Places, Economy and State, how it is built and who built it."),
     "methods.html": ("Methods and Sources — Pakistan Data Atlas", "What Pakistan Data Atlas is, where every figure comes from, how districts are matched across boundary changes, and what each source will and will not support."),
 }

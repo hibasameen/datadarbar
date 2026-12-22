@@ -39,3 +39,13 @@ GROUPS += _issue4_vocab()
 # Declared in build_agri_census.py, next to the expressions that make them.
 from build_agri_census import vocab as _agri_vocab
 GROUPS += _agri_vocab()
+
+# Rural land ownership from PSLM 2019-20 Section G: who owns land, how much,
+# who rents. Declared in build_pslm_land.py.
+from build_pslm_land import vocab as _pslm_land_vocab
+GROUPS += _pslm_land_vocab()
+
+# Agricultural credit by district from the State Bank of Pakistan's half-yearly
+# returns, full fiscal years 2007-08 to 2023-24. Declared in build_agri_credit.py.
+from build_agri_credit import vocab as _agri_credit_vocab
+GROUPS += _agri_credit_vocab()
