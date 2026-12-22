@@ -84,7 +84,7 @@ div.seg button:focus-visible{outline:2px solid var(--green-900);outline-offset:1
 .sharebtn:hover{color:var(--green-700);border-color:var(--green-500);background:var(--surface)}
 .sharebtn.ok{color:var(--surface);background:var(--green-600);border-color:var(--green-600)}
 .site-footer{position:fixed;left:0;right:0;bottom:0;z-index:120;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 16px;background:var(--green-900);color:rgba(255,255,255,.45);font-size:11px;font-weight:400;line-height:1.2;border-top:1px solid rgba(255,255,255,.08)}
-body{padding-bottom:34px}
+body{padding-bottom:var(--footer-h,34px)}
 .mobile-topic-toggle{display:none}
 @media(max-width:1000px){
 .wrap{margin-left:0;padding:18px 16px 40px}

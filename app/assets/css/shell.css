@@ -135,11 +135,16 @@ a{color:var(--green-800)}
   .site-footer{padding-inline:12px;font-size:10px;gap:5px}
   .footer-right{margin-left:0}
 }
-/* The bar cannot hold four groups on a phone. The licence line goes and the
-   links stay, rather than the bar wrapping to three rows over the content. */
-@media(max-width:640px){
-  .site-footer > span:nth-child(-n+5){display:none}
+/* The bar cannot hold four groups on a phone. The source and licence lines go;
+   the name (with the old one) and the links stay, rather than the bar wrapping
+   to four rows over the content. */
+@media(max-width:770px){
+  .site-footer > span:nth-child(n+2):nth-child(-n+6){display:none}
 }
+/* The bar is one row only on a wide screen. Everything that keeps clear of it
+   reads --footer-h, so the variable has to follow the rows. */
+@media(max-width:1620px){:root{--footer-h:45px}}
+@media(max-width:360px){:root{--footer-h:54px}}
 
 /* ── shared furniture ─────────────────────────────────────────────────────
    The few things every content page needs; anything a single page needs stays

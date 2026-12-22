@@ -78,7 +78,7 @@ p{{margin:0;font-size:15px;line-height:22px;max-height:88px;color:#2b3a31;
 .stat{{font-size:13px;color:#6b7a70;margin-top:auto}}
 </style></head><body>
 <div class="top"><img src="{mark}" alt="">
-  <div class="name"><h1>Pakistan Data Atlas</h1><div>formerly Data Darbar</div></div>
+  <div class="name"><h1>Pakistan Data Atlas</h1><div>Pakistan in numbers</div></div>
   <div class="pitch">Pakistan&rsquo;s official statistics, by place, by sector and by institution. Every chart downloads as CSV.</div>
 </div>
 <div class="cards">{arts}
