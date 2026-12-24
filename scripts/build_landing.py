@@ -172,8 +172,8 @@ def main():
     assistants = '\n'.join([
         shelf(ADD_TO_CLAUDE, 'Add to Claude', 'One click: opens Claude, ready to confirm',
               'claude-logo.svg'),
+        shelf('connect.html#chatgpt', 'Add to ChatGPT', 'Copy one address; needs a plan that allows it', 'chatgpt-logo.svg'),
         shelf('connect.html#codex', 'Add to Codex', 'Copy one command', 'codex-logo.svg'),
-        shelf('connect.html#ask', 'What you can ask', 'District facts, rankings and SQL over every table'),
     ])
     links = '\n'.join([
         shelf('datasets/', 'Data catalogue',

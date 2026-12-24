@@ -1,7 +1,7 @@
 # Pakistan Data Atlas connector (MCP)
 
 A read-only [Model Context Protocol](https://modelcontextprotocol.io) server over the
-site's public warehouse. It lets Claude, Codex or any MCP client look up district
+site's public warehouse. It lets Claude, ChatGPT, Codex or any MCP client look up district
 figures and run SQL against the same Parquet files and `catalog.json` that
 `/query.html` uses. There is no model on our side: the user's own assistant does the reasoning.
 

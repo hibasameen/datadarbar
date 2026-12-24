@@ -139,7 +139,7 @@ BASE_PAGES = {
     "finance.html": ("Pakistan GDP, Trade, Inflation & Budget Data — Pakistan Data Atlas", "Pakistan's economy in one place: GDP and sector shares since 1951, large-scale manufacturing, the federal budget, exports and imports by product and partner, the rupee, inflation, interest rates, remittances, the external balance, money and public finances since 1950, mining, crop prices and greenhouse gas emissions, and Pakistan beside its peers."),
     "query.html": ("Pakistan Open Data Database: Query & Download — Pakistan Data Atlas", "Query a database of Pakistan census, trade, budget and State Bank data in your browser, or download the documented tables for your own analysis."),
     "about.html": ("About Pakistan Data Atlas — Pakistan in Numbers", "What Pakistan Data Atlas is, what it covers across Places, Economy and State, how it is built and who built it."),
-    "connect.html": ("Pakistan Data in Claude and Codex: MCP Connector — Pakistan Data Atlas", "Add Pakistan Data Atlas to Claude or Codex: a free, read-only MCP connector for Pakistan's district, census, trade and budget statistics, with sources and caveats."),
+    "connect.html": ("Pakistan Data in Claude, ChatGPT and Codex: MCP Connector — Pakistan Data Atlas", "Add Pakistan Data Atlas to Claude, ChatGPT or Codex: a free, read-only MCP connector for Pakistan's district, census, trade and budget statistics, with sources and caveats."),
     "methods.html": ("Methods and Sources — Pakistan Data Atlas", "What Pakistan Data Atlas is, where every figure comes from, how districts are matched across boundary changes, and what each source will and will not support."),
 }
 
