@@ -84,10 +84,12 @@ def card(href, accent, title, desc, stat, links=()):
         f'      </article>')
 
 
-def shelf(href, title, desc):
+def shelf(href, title, desc, logo=None):
+    mark = (f'<img src="assets/img/{logo}" alt="" width="18" height="18" '
+            f'style="vertical-align:-4px;margin-right:6px"/>') if logo else ''
     return (
         f'      <a class="lshelf-item" href="{href}">\n'
-        f'        <span class="lshelf-title">{E(title)} &rarr;</span>\n'
+        f'        <span class="lshelf-title">{mark}{E(title)} &rarr;</span>\n'
         f'        <span class="lshelf-desc">{E(desc)}</span>\n'
         f'      </a>')
 
@@ -158,6 +160,14 @@ def main():
               ('state.html?t=floods', 'Floods')]),
     ])
 
+    # The connector: the same warehouse as tools for an assistant. One entry per
+    # client, because the install is different in each.
+    assistants = '\n'.join([
+        shelf('connect.html#claude', 'Add to Claude', 'Paste one link; nothing to install',
+              'claude-logo.svg'),
+        shelf('connect.html#codex', 'Add to Codex', 'One command in the terminal', 'codex-logo.svg'),
+        shelf('connect.html#ask', 'What you can ask', 'District facts, rankings and SQL over every table'),
+    ])
     links = '\n'.join([
         shelf('datasets/', 'Data catalogue',
               f'{f["tables"]} documented tables, source notes, CSV and Parquet'),
@@ -192,6 +202,14 @@ def main():
         <span class="lshelf-sub">{n(f['rows'])} rows in {f['tables']} tables · release {E(f['generated'])}</span>
       </div>
 {links}
+    </div>
+
+    <div class="lshelf">
+      <div class="lshelf-head">
+        <span class="lshelf-eyebrow">In your AI assistant</span>
+        <span class="lshelf-sub">Ask the same tables in plain language, with sources</span>
+      </div>
+{assistants}
     </div>
 
   </div>

@@ -12,32 +12,43 @@ comes from catalog.json, so the connector and the site cannot drift apart.
 
 Run locally (stdio, for Claude Desktop / Claude Code / Codex):
     uv run connector/atlas_mcp.py
-Run as a remote connector (streamable HTTP):
+Try it over HTTP on this machine (a public server should run hosted.py, which adds limits):
     uv run connector/atlas_mcp.py --http            # 127.0.0.1:8000/mcp
-    PORT=8080 uv run connector/atlas_mcp.py --http --host 0.0.0.0
 
 The warehouse folder is taken from --warehouse, then $ATLAS_WAREHOUSE, then
 ../warehouse (inside the packed desktop extension), then ../app/data/warehouse.
+
+With none of those present (the file was run on its own, for example straight from
+its URL), the server reads the site's public warehouse instead: catalog.json at start,
+then each Parquet table the first time a question needs it, kept in a local cache
+($ATLAS_CACHE, default ~/.cache/pakistan-data-atlas). $ATLAS_URL overrides the address.
 """
 from __future__ import annotations
 
 import argparse
 import base64
+import contextlib
 import datetime as _dt
 import difflib
 import json
 import math
 import os
 import re
+import shutil
+import sys
 import threading
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Any
 
 import duckdb
 
 SITE = "https://darbar.adaad.org"
+WAREHOUSE_URL = os.environ.get("ATLAS_URL") or SITE + "/data/warehouse"
 NAME = "Pakistan Data Atlas"
 MAX_ROWS_HARD = 1000
+MAX_RESULT_BYTES = 1_000_000  # of JSON, per query_sql call: a few huge cells can outweigh any row cap
 QUERY_TIMEOUT_S = 20
 MEMORY_LIMIT = os.environ.get("ATLAS_MEMORY_LIMIT", "512MB")
 
@@ -84,31 +95,85 @@ class AtlasError(ValueError):
     """An error whose message is safe and useful to show the model."""
 
 
+class RemoteWarehouse:
+    """The site's public warehouse, mirrored on demand into a local cache.
+
+    The catalogue is fetched at start (falling back to the cached copy when offline). A table's
+    Parquet file is fetched the first time it is needed and kept under a folder named for the
+    catalogue's build date, so a new release on the site is picked up at the next start."""
+
+    def __init__(self, base_url: str = WAREHOUSE_URL, cache: str | os.PathLike | None = None):
+        self.base = base_url.rstrip("/")
+        self.cache = Path(cache or os.environ.get("ATLAS_CACHE") or Path.home() / ".cache" / "pakistan-data-atlas")
+        self.cache.mkdir(parents=True, exist_ok=True)
+        cat = self.cache / "catalog.json"
+        try:
+            cat.write_bytes(self._get("catalog.json", timeout=20))
+        except OSError as e:
+            if not cat.exists():
+                raise SystemExit(f"{NAME}: could not reach {self.base}/catalog.json ({e}) and there is no cached copy.")
+            print(f"{NAME}: offline ({e}); using the cached catalogue.", file=sys.stderr)
+        self.catalog = json.loads(cat.read_text(encoding="utf-8"))
+        gen = re.sub(r"[^0-9A-Za-z._-]", "_", str(self.catalog.get("generated") or "unversioned"))
+        self.dir = self.cache / gen
+        self.dir.mkdir(exist_ok=True)
+        for old in self.cache.iterdir():  # earlier releases
+            if old.is_dir() and old != self.dir:
+                shutil.rmtree(old, ignore_errors=True)
+
+    def _get(self, name: str, timeout: float = 120) -> bytes:
+        req = urllib.request.Request(f"{self.base}/{name}", headers={"User-Agent": "pakistan-data-atlas-mcp"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read()
+
+    def fetch(self, file: str) -> Path:
+        if not re.fullmatch(r"[A-Za-z0-9_.-]+\.parquet", file):
+            raise AtlasError(f"Unexpected file name in the catalogue: {file!r}")
+        dest = self.dir / file
+        if not dest.exists():
+            try:
+                data = self._get(file)
+            except OSError as e:
+                raise AtlasError(f"Could not download {file} from {self.base} ({e}). Check the connection and try again.") from None
+            if data[:4] != b"PAR1" or data[-4:] != b"PAR1":
+                raise AtlasError(f"{self.base}/{file} did not return a Parquet file.")
+            part = dest.with_suffix(".part")
+            part.write_bytes(data)
+            os.replace(part, dest)
+        return dest
+
+
 class Atlas:
-    def __init__(self, warehouse: str | os.PathLike):
-        self.dir = Path(warehouse).resolve()
-        cat_path = self.dir / "catalog.json"
-        if not cat_path.exists():
-            raise FileNotFoundError(f"No catalog.json in {self.dir}")
-        self.catalog = json.loads(cat_path.read_text(encoding="utf-8"))
+    def __init__(self, warehouse: str | os.PathLike | RemoteWarehouse, spill: bool = True):
+        """spill=False keeps large sorts and joins from writing temporary files (for a shared server)."""
+        self.remote = warehouse if isinstance(warehouse, RemoteWarehouse) else None
+        if self.remote:
+            self.dir, self.catalog = self.remote.dir.resolve(), self.remote.catalog
+        else:
+            self.dir = Path(warehouse).resolve()
+            cat_path = self.dir / "catalog.json"
+            if not cat_path.exists():
+                raise FileNotFoundError(f"No catalog.json in {self.dir}")
+            self.catalog = json.loads(cat_path.read_text(encoding="utf-8"))
         self.tables = {t["name"]: t for t in self.catalog["tables"]}
-        self.generated = self.catalog.get("generated")
-        self.con = duckdb.connect(":memory:")
-        missing = []
-        for name, t in self.tables.items():
-            f = self.dir / t["file"]
-            if not f.exists():
-                missing.append(name)
-                continue
+        for name in self.tables:
             if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", name):
                 raise ValueError(f"Unsafe table name in catalog: {name!r}")
-            path = str(f).replace("'", "''")
-            self.con.execute(f"CREATE VIEW {name} AS SELECT * FROM read_parquet('{path}')")
-        for name in missing:
-            del self.tables[name]
+        self.generated = self.catalog.get("generated")
+        self.con = duckdb.connect(":memory:")
+        self._ready: set[str] = set()
+        self._load_lock = threading.Lock()
+        self._mention = re.compile(r"\b(" + "|".join(sorted(map(re.escape, self.tables), key=len, reverse=True)) + r")\b") \
+            if self.tables else None
+        if not self.remote:  # a local warehouse is registered whole; a table with no file is dropped
+            for name in [n for n, t in self.tables.items() if not (self.dir / t["file"]).exists()]:
+                del self.tables[name]
+            self._ensure(self.tables)
         # Lock the engine down: no files outside the warehouse, no network, no config changes.
         d = str(self.dir).replace("'", "''")
         self.con.execute(f"SET allowed_directories=['{d}']")
+        if not spill:
+            self.con.execute("SET temp_directory=''")
         self.con.execute("SET enable_external_access=false")
         self.con.execute(f"SET memory_limit='{MEMORY_LIMIT}'")
         self.con.execute("SET threads=2")
@@ -117,8 +182,28 @@ class Atlas:
         self._prefixes: list[str] | None = None
 
     # ---------- engine ----------
+    def _ensure(self, names) -> None:
+        """Register a view for each named table, fetching its file first when the warehouse is remote."""
+        todo = [n for n in names if n in self.tables and n not in self._ready]
+        if not todo:
+            return
+        with self._load_lock:
+            for name in todo:
+                if name in self._ready:
+                    continue
+                f = self.remote.fetch(self.tables[name]["file"]) if self.remote else self.dir / self.tables[name]["file"]
+                path = str(f).replace("'", "''")
+                self.con.execute(f"CREATE VIEW IF NOT EXISTS {name} AS SELECT * FROM read_parquet('{path}')")
+                self._ready.add(name)
+
+    def mentioned(self, sql: str) -> list[str]:
+        """Warehouse tables named in a statement, in catalogue order."""
+        found = set(self._mention.findall(sql)) if self._mention else set()
+        return [n for n in self.tables if n in found]
+
     def _run(self, sql: str, params: list | None = None, max_rows: int = MAX_ROWS_HARD,
-             timeout: float = QUERY_TIMEOUT_S) -> dict:
+             timeout: float = QUERY_TIMEOUT_S, max_bytes: int | None = None) -> dict:
+        self._ensure(self.mentioned(sql))  # before the clock starts: a first download is not a slow query
         cur = self.con.cursor()
         timed_out = threading.Event()
 
@@ -131,7 +216,22 @@ class Atlas:
         try:
             cur.execute(sql, params or [])
             cols = [d[0] for d in cur.description] if cur.description else []
-            raw = cur.fetchmany(max_rows + 1)
+            rows, size, truncated, too_big = [], 0, False, False
+            while not (truncated or too_big):
+                chunk = cur.fetchmany(min(100, max_rows + 1 - len(rows)))
+                if not chunk:
+                    break
+                for raw in chunk:
+                    if len(rows) == max_rows:
+                        truncated = True
+                        break
+                    row = dict(zip(cols, (_json_safe(v) for v in raw)))
+                    if max_bytes is not None:
+                        size += len(json.dumps(row, ensure_ascii=False).encode("utf-8", "replace"))
+                        if size > max_bytes:
+                            too_big = True
+                            break
+                    rows.append(row)
         except duckdb.Error as e:
             if timed_out.is_set():
                 raise AtlasError(f"Query stopped after {timeout:.0f} seconds. Narrow it with WHERE or aggregate.") from None
@@ -139,9 +239,10 @@ class Atlas:
         finally:
             timer.cancel()
             cur.close()
-        truncated = len(raw) > max_rows
-        rows = [dict(zip(cols, (_json_safe(v) for v in r))) for r in raw[:max_rows]]
-        return {"columns": cols, "rows": rows, "row_count": len(rows), "truncated": truncated}
+        out = {"columns": cols, "rows": rows, "row_count": len(rows), "truncated": truncated or too_big}
+        if too_big:
+            out["too_big"] = True
+        return out
 
     def _citation(self, t: dict) -> str:
         year = (self.generated or str(_dt.date.today()))[:4]
@@ -201,11 +302,14 @@ class Atlas:
         if len(stmts) != 1 or stmts[0].type != duckdb.StatementType.SELECT:
             raise AtlasError("Only a single SELECT (or WITH ... SELECT) statement is allowed.")
         cap = max(1, min(int(max_rows), MAX_ROWS_HARD))
-        res = self._run(sql, max_rows=cap)
-        used = [n for n in self.tables if re.search(rf"\b{re.escape(n)}\b", sql)]
+        res = self._run(sql, max_rows=cap, max_bytes=MAX_RESULT_BYTES)
+        used = self.mentioned(sql)
         res["sources"] = [{"table": n, "source": self.tables[n].get("source"),
                            "licence": (self.tables[n].get("licence") or {}).get("label")} for n in used]
-        if res["truncated"]:
+        if res.pop("too_big", False):
+            res["note"] = (f"Stopped at {res['row_count']} rows: the result passed {MAX_RESULT_BYTES // 1000:,} KB. "
+                           "Select fewer or shorter columns, or aggregate.")
+        elif res["truncated"]:
             res["note"] = f"Showing the first {cap} rows only; aggregate or add LIMIT/WHERE for the rest."
         return res
 
@@ -399,7 +503,8 @@ def load_icons(folder: str | os.PathLike | None = None) -> list:
     return icons
 
 
-def build_server(atlas: Atlas, host: str = "127.0.0.1", port: int = 8000):
+def build_server(atlas: Atlas, host: str = "127.0.0.1", port: int = 8000, gate=None):
+    """gate: optional context-manager factory entered around every tool call (hosted.py limits concurrency with it)."""
     try:  # mcp >= 2
         from mcp.server.mcpserver import MCPServer as Server
         server = Server(NAME, instructions=INSTRUCTIONS, website_url=SITE, icons=load_icons() or None)
@@ -412,7 +517,8 @@ def build_server(atlas: Atlas, host: str = "127.0.0.1", port: int = 8000):
 
     def guard(fn, *a, **k):
         try:
-            return fn(*a, **k)
+            with gate() if gate else contextlib.nullcontext():
+                return fn(*a, **k)
         except AtlasError as e:
             return {"error": str(e)}
 
@@ -478,10 +584,12 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=f"{NAME} MCP server")
     ap.add_argument("--warehouse", default=None, help="folder holding catalog.json and the Parquet files")
     ap.add_argument("--http", action="store_true", help="serve streamable HTTP instead of stdio")
-    ap.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"))
+    ap.add_argument("--host", default=os.environ.get("ATLAS_HOST", "127.0.0.1"))
     ap.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8000")))
     a = ap.parse_args()
-    atlas = Atlas(a.warehouse or default_warehouse())
+    where = Path(a.warehouse) if a.warehouse else default_warehouse()
+    # No warehouse on disk (the script is running on its own): read the site's public copy.
+    atlas = Atlas(where if a.warehouse or (where / "catalog.json").exists() else RemoteWarehouse())
     server = build_server(atlas, a.host, a.port)
     if not a.http:
         server.run("stdio")

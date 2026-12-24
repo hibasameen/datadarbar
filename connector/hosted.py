@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["mcp>=2.4,<3", "duckdb>=2.0", "uvicorn"]
+# ///
+"""The connector as a public web address: atlas_mcp.py plus the limits a shared server needs.
+
+    uv run connector/hosted.py                 # http://127.0.0.1:8080/mcp
+
+The tools and the data are exactly those of atlas_mcp.py. This file adds:
+  - a per-client and an overall request rate, answered with 429 when passed
+  - a cap on queries running at once; the rest wait briefly, then get a "busy" message
+  - a daily allowance of data sent, so nobody can run up a bandwidth bill
+  - small request bodies only, and no long-lived streams (every call is one POST and one reply)
+  - no request log: neither questions nor addresses are written anywhere
+
+Settings (environment): PORT, ATLAS_HOST, ATLAS_WAREHOUSE, ATLAS_MEMORY_LIMIT, ATLAS_MAX_QUERIES,
+ATLAS_CLIENT_PER_MIN, ATLAS_TOTAL_PER_MIN, ATLAS_MB_PER_DAY, ATLAS_PROXY_HOPS, ATLAS_SHARED_NETS,
+ATLAS_HELP_URL (where a browser that opens the address is sent).
+"""
+from __future__ import annotations
+
+import asyncio
+import contextlib
+import ipaddress
+import json
+import os
+import threading
+import time
+from collections import OrderedDict
+
+os.environ.setdefault("ATLAS_MEMORY_LIMIT", "200MB")  # before the import, which reads it
+
+import atlas_mcp as m  # noqa: E402
+
+MAX_BODY = 32 * 1024
+BUSY_WAIT_S = 8
+# Claude (web, desktop, phone) calls connectors from Anthropic's servers, so all its users share these
+# addresses. They count towards the overall rate only. https://platform.claude.com/docs/en/api/ip-addresses
+SHARED_NETS = "160.79.104.0/21,153.61.208.0/20"
+
+
+class Bucket:
+    __slots__ = ("tokens", "at")
+
+    def __init__(self, tokens: float, at: float):
+        self.tokens, self.at = tokens, at
+
+
+class RateLimit:
+    """Token buckets: `per_min` requests a minute for each key, with a burst of the same size."""
+
+    def __init__(self, per_min: int, max_keys: int = 10_000, clock=time.monotonic):
+        self.per_min, self.max_keys, self.clock = per_min, max_keys, clock
+        self.buckets: OrderedDict[str, Bucket] = OrderedDict()
+
+    def allow(self, key: str) -> bool:
+        now = self.clock()
+        b = self.buckets.pop(key, None) or Bucket(self.per_min, now)
+        b.tokens = min(self.per_min, b.tokens + (now - b.at) * self.per_min / 60)
+        b.at = now
+        ok = b.tokens >= 1
+        if ok:
+            b.tokens -= 1
+        self.buckets[key] = b  # most recently seen last
+        while len(self.buckets) > self.max_keys:
+            self.buckets.popitem(last=False)
+        return ok
+
+
+def query_gate(slots: int, wait: float = BUSY_WAIT_S):
+    sem = threading.BoundedSemaphore(slots)
+
+    @contextlib.contextmanager
+    def gate():
+        if not sem.acquire(timeout=wait):
+            raise m.AtlasError("The Atlas server is busy. Wait a few seconds and try again.")
+        try:
+            yield
+        finally:
+            sem.release()
+
+    return gate
+
+
+class DailyBytes:
+    """Bytes sent since midnight UTC, against an allowance."""
+
+    def __init__(self, limit: int, clock=time.time):
+        self.limit, self.clock, self.day, self.sent = limit, clock, None, 0
+
+    def _roll(self):
+        day = int(self.clock() // 86400)
+        if day != self.day:
+            self.day, self.sent = day, 0
+
+    def add(self, n: int):
+        self._roll()
+        self.sent += n
+
+    def spent(self) -> bool:
+        self._roll()
+        return self.sent >= self.limit
+
+
+class Front:
+    """ASGI wrapper: routes, limits, then the MCP app."""
+
+    def __init__(self, app, client_per_min: int, total_per_min: int, proxy_hops: int = 0,
+                 shared_nets: str = SHARED_NETS, mb_per_day: int = 1000, info: dict | None = None):
+        self.app, self.hops, self.info = app, proxy_hops, info or {}
+        self.per_client, self.total = RateLimit(client_per_min), RateLimit(total_per_min, max_keys=1)
+        self.bytes = DailyBytes(mb_per_day * 1_000_000)
+        self.shared = [ipaddress.ip_network(n.strip()) for n in shared_nets.split(",") if n.strip()]
+
+    def client(self, scope) -> str | None:
+        """Rate-limit key for the caller, or None for a shared address. Each proxy we run behind appends
+        the address it saw to X-Forwarded-For, so only the last `hops` entries can be believed."""
+        raw = (scope.get("client") or ("",))[0]
+        if self.hops:
+            fwd = b",".join(v for k, v in scope["headers"] if k == b"x-forwarded-for").decode("latin-1")
+            seen = [x.strip() for x in fwd.split(",") if x.strip()]
+            if len(seen) >= self.hops:
+                raw = seen[-self.hops]
+        try:
+            ip = ipaddress.ip_address(raw)
+        except ValueError:
+            return "unknown"
+        ip = getattr(ip, "ipv4_mapped", None) or ip
+        if any(ip in n for n in self.shared):
+            return None
+        # One IPv6 customer holds a whole /64.
+        return str(ip) if ip.version == 4 else str(ipaddress.ip_network((ip, 64), strict=False))
+
+    @staticmethod
+    async def read(receive) -> bytes | None:
+        """The whole request body, or None if it is over MAX_BODY. Read before any answer: refusing a request
+        whose body is still arriving resets the connection, and the caller never sees why."""
+        body, more = b"", True
+        while more:
+            msg = await receive()
+            if msg["type"] != "http.request":
+                break
+            body += msg.get("body", b"")
+            more = msg.get("more_body", False)
+            if len(body) > MAX_BODY:
+                return None
+        return body
+
+    @staticmethod
+    async def reply(send, status: int, body: dict, headers=()):
+        data = json.dumps(body).encode()
+        await send({"type": "http.response.start", "status": status, "headers": [
+            (b"content-type", b"application/json"), (b"content-length", str(len(data)).encode()), *headers]})
+        await send({"type": "http.response.body", "body": data})
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "lifespan":
+            return await self.app(scope, receive, send)
+        if scope["type"] != "http":
+            return
+        try:
+            body = await asyncio.wait_for(self.read(receive), 10)
+        except asyncio.TimeoutError:
+            return await self.reply(send, 408, {"error": "The request took too long to arrive."})
+        if body is None:
+            return await self.reply(send, 413, {"error": "The request is too large."})
+        path, method = scope["path"].rstrip("/") or "/", scope["method"]
+        # Someone will open the connector's address in a browser: show them the site, not an error.
+        accept = next((v for k, v in scope["headers"] if k == b"accept"), b"")
+        if method == "GET" and path in ("/", "/mcp") and b"text/html" in accept and self.info.get("help"):
+            return await self.reply(send, 302, {"help": self.info["help"]},
+                                    [(b"location", self.info["help"].encode()), (b"cache-control", b"no-store")])
+        if path in ("/", "/health") and method in ("GET", "HEAD"):
+            return await self.reply(send, 200, self.info)
+        if path != "/mcp":
+            return await self.reply(send, 404, {"error": "Not found. The connector is at /mcp."})
+        if method != "POST":  # no streams or sessions to open or close
+            return await self.reply(send, 405, {"error": "This is an MCP connector; add its address to an AI assistant.",
+                                                "help": self.info.get("help")}, [(b"allow", b"POST")])
+        key = self.client(scope)
+        # Per-client first, so one noisy client cannot use up everyone's allowance.
+        if (key is not None and not self.per_client.allow(key)) or not self.total.allow("all"):
+            return await self.reply(send, 429, {"error": "Too many requests. Try again in a minute."}, [(b"retry-after", b"30")])
+        if self.bytes.spent():
+            return await self.reply(send, 429, {"error": "The Atlas server has reached its limit for today. Try again after "
+                                                         f"midnight UTC, or use {m.SITE}."}, [(b"retry-after", b"3600")])
+
+        given = False
+
+        async def replay():
+            nonlocal given
+            if given:
+                return await receive()
+            given = True
+            return {"type": "http.request", "body": body, "more_body": False}
+
+        async def counted(msg):
+            self.bytes.add(len(msg.get("body") or b""))
+            await send(msg)
+
+        await self.app({**scope, "path": "/mcp", "raw_path": b"/mcp"}, replay, counted)
+
+
+def make_app(atlas: m.Atlas | None = None, **over):
+    from mcp.server.transport_security import TransportSecuritySettings
+
+    env = lambda name, default: int(os.environ.get(name) or default)  # noqa: E731
+    atlas = atlas or m.Atlas(m.default_warehouse(), spill=False)
+    atlas.districts(), atlas._prefix("x")  # fill the two lazy lookups before callers share them
+    server = m.build_server(atlas, gate=query_gate(over.pop("max_queries", env("ATLAS_MAX_QUERIES", 2)),
+                                                   over.pop("busy_wait", BUSY_WAIT_S)))
+    # Host and Origin checks protect private servers from a visitor's browser. This one is public,
+    # read-only and has no accounts, and its host name is the hosting provider's to choose.
+    inner = server.streamable_http_app(json_response=True, stateless_http=True, max_request_body_size=MAX_BODY,
+                                       transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=False))
+    opts = {"client_per_min": env("ATLAS_CLIENT_PER_MIN", 120), "total_per_min": env("ATLAS_TOTAL_PER_MIN", 600),
+            "mb_per_day": env("ATLAS_MB_PER_DAY", 1000),
+            "proxy_hops": env("ATLAS_PROXY_HOPS", 0), "shared_nets": os.environ.get("ATLAS_SHARED_NETS", SHARED_NETS), **over}
+    info = {"name": m.NAME, "connector": "/mcp", "data_built": atlas.generated, "tables": len(atlas.tables),
+            "site": m.SITE, "help": os.environ.get("ATLAS_HELP_URL") or m.SITE + "/connect.html"}
+    return Front(inner, info=info, **opts)
+
+
+def main() -> None:
+    import uvicorn
+
+    uvicorn.run(make_app(), host=os.environ.get("ATLAS_HOST", "127.0.0.1"), port=int(os.environ.get("PORT") or 8080),
+                access_log=False, proxy_headers=False, server_header=False, log_level="warning",
+                limit_concurrency=200, timeout_keep_alive=15)
+
+
+if __name__ == "__main__":
+    main()

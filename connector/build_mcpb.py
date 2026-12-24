@@ -43,7 +43,7 @@ PYTHON = ">=3.11"
 DESCRIPTION = "Pakistan's district, census and economic statistics, with sources and caveats, as read-only tools."
 
 
-def manifest(atlas: m.Atlas, tools: list[dict]) -> dict:
+def manifest(atlas: m.Atlas, tools: list[dict], online: bool = False) -> dict:
     n = len(atlas.tables)
     return {
         "manifest_version": "0.4",
@@ -57,8 +57,12 @@ def manifest(atlas: m.Atlas, tools: list[dict]) -> dict:
             "national accounts, energy, climate, schools, health, crime and the courts.\n\n"
             "This extension lets Claude look up a district, rank districts on an indicator, and run read-only SQL "
             "over the tables. Every answer carries the original source, and survey estimates carry their sample "
-            "size and a small-sample flag. All data is inside the extension: nothing is sent anywhere, and no "
-            f"account is needed. Data as built on {atlas.generated}.\n\n"
+            "size and a small-sample flag. "
+            + (f"Tables are downloaded from {m.SITE} the first time a question needs them and kept on this "
+               "computer, so the data follows the site's latest release; your questions are not sent to the site, "
+               "and no account is needed.\n\n" if online else
+               "All data is inside the extension: nothing is sent anywhere, and no "
+               f"account is needed. Data as built on {atlas.generated}.\n\n") +
             f"Licences: the code is MIT; each table keeps its source's terms ({reuse_summary(atlas)}). "
             "Non-commercial tables (for example State Bank of Pakistan, Meta's Relative Wealth Index) may not be "
             "reused commercially. Every table's terms are in the bundled LICENSE and in describe_table."),
@@ -159,6 +163,9 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--warehouse", default=str(REPO / "app" / "data" / "warehouse"))
     ap.add_argument("--out", default=None, help="output file (default connector/dist/<slug>-<version>.mcpb)")
+    ap.add_argument("--online", action="store_true",
+                    help="leave the data out: the server fetches tables from the site on demand. A few hundred KB, "
+                         "never stale, and small enough to publish from the site (default app/downloads/<slug>.mcpb)")
     a = ap.parse_args()
 
     wh = Path(a.warehouse)
@@ -172,17 +179,19 @@ def main() -> None:
 
     proj_text, lock_text, pins = locked_project()
     files: list[tuple[str, bytes | Path]] = [
-        ("manifest.json", (json.dumps(manifest(atlas, tools), indent=2, ensure_ascii=False) + "\n").encode()),
+        ("manifest.json", (json.dumps(manifest(atlas, tools, a.online), indent=2, ensure_ascii=False) + "\n").encode()),
         ("pyproject.toml", proj_text.encode()),
         ("uv.lock", lock_text.encode()),
         ("icon.png", icon),
         ("server/atlas_mcp.py", HERE / "atlas_mcp.py"),
         ("LICENSE", licence_text(atlas).encode()),
-        ("warehouse/catalog.json", wh / "catalog.json"),
     ]
-    files += [(f"warehouse/{t['file']}", wh / t["file"]) for t in atlas.tables.values()]
+    if not a.online:
+        files += [("warehouse/catalog.json", wh / "catalog.json")]
+        files += [(f"warehouse/{t['file']}", wh / t["file"]) for t in atlas.tables.values()]
 
-    out = Path(a.out) if a.out else HERE / "dist" / f"{SLUG}-{VERSION}.mcpb"
+    default = REPO / "app" / "downloads" / f"{SLUG}.mcpb" if a.online else HERE / "dist" / f"{SLUG}-{VERSION}.mcpb"
+    out = Path(a.out) if a.out else default
     out.parent.mkdir(parents=True, exist_ok=True)
     tmp = out.with_suffix(".tmp")
     with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
@@ -193,7 +202,8 @@ def main() -> None:
             else:
                 z.writestr(arc, src)
     tmp.replace(out)
-    print(f"{out}  ({out.stat().st_size / 1e6:.1f} MB, {len(atlas.tables)} tables, {len(tools)} tools, data built {atlas.generated})")
+    data = "data fetched from the site on demand" if a.online else f"data built {atlas.generated}"
+    print(f"{out}  ({out.stat().st_size / 1e6:.2f} MB, {len(atlas.tables)} tables, {len(tools)} tools, {data})")
     print("pinned: " + ", ".join(f"{n}=={v}" for n, v in pins.items()) + f"; uv.lock holds {lock_text.count('[[package]]')} packages")
 
 

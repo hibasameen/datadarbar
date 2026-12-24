@@ -93,6 +93,51 @@ def test_describe_and_list(atlas):
         atlas.describe_table("trade_hs")
 
 
+@pytest.fixture()
+def site(tmp_path):
+    """The warehouse served over HTTP, as the site serves it, with a log of what was asked for."""
+    import functools
+    import http.server
+    import threading
+
+    asked = []
+
+    class H(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *a):
+            asked.append(self.path.split("?")[0].lstrip("/"))
+
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(H, directory=str(m.default_warehouse())))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{srv.server_address[1]}", asked, tmp_path / "cache"
+    srv.shutdown()
+
+
+def test_remote_warehouse_fetches_only_what_is_asked_for(site, atlas):
+    url, asked, cache = site
+    remote = m.Atlas(m.RemoteWarehouse(url, cache))
+    assert asked == ["catalog.json"] and len(remote.tables) == len(atlas.tables)
+    assert remote.list_tables()["count"] == len(atlas.tables) and asked == ["catalog.json"]
+    sql = "SELECT rank, name, mpi FROM mpi_districts ORDER BY rank LIMIT 5"
+    assert remote.query_sql(sql)["rows"] == atlas.query_sql(sql)["rows"]
+    assert asked == ["catalog.json", "mpi_districts.parquet"]
+    assert remote.district_profile("Attock", "fertility")["values"] == atlas.district_profile("Attock", "fertility")["values"]
+    remote.query_sql(sql)
+    assert asked == ["catalog.json", "mpi_districts.parquet", "district_indicators.parquet"]  # nothing fetched twice
+    with pytest.raises(m.AtlasError):  # still locked to the cache folder
+        remote.query_sql("SELECT * FROM read_csv('/etc/passwd')")
+
+
+def test_remote_warehouse_works_offline_from_its_cache(site):
+    url, asked, cache = site
+    m.Atlas(m.RemoteWarehouse(url, cache)).query_sql("SELECT count(*) FROM mpi_districts")
+    offline = m.Atlas(m.RemoteWarehouse("http://127.0.0.1:9", cache))  # nothing listens here
+    assert offline.query_sql("SELECT count(*) AS n FROM mpi_districts")["rows"][0]["n"] > 100
+    with pytest.raises(m.AtlasError, match="Could not download"):
+        offline.query_sql("SELECT count(*) FROM trade_hs8")
+    with pytest.raises(SystemExit):
+        m.RemoteWarehouse("http://127.0.0.1:9", cache.parent / "empty")
+
+
 def test_end_to_end_over_stdio():
     from mcp import ClientSession, StdioServerParameters
     from mcp.client.stdio import stdio_client
