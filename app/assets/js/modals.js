@@ -196,7 +196,7 @@
       <button type="submit" class="dd-send" id="ddcSubmit">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
         Send message</button>
-      <p id="ddcStatus" class="dd-status"></p>
+      <p id="ddcStatus" class="dd-status" role="status"></p>
     </form>
   `;
 
@@ -652,6 +652,17 @@
         btn.disabled = true; btn.textContent = 'Sending…';
         status.textContent = ''; status.className = 'dd-status';
         var r = ['hiba', 'sameen', '@', 'gmail', '.com'].join('');
+        // If the form service fails (or was never activated), hand the visitor's words to their own mail app.
+        function failed(why) {
+          if (why && window.console) console.warn('Contact form: ' + why);
+          var val = function (id) { return document.getElementById(id).value.trim(); };
+          var a = document.createElement('a');
+          a.href = 'mailto:' + r + '?subject=' + encodeURIComponent(val('ddcSubject') || 'Pakistan Data Atlas Contact') +
+                   '&body=' + encodeURIComponent(val('ddcMessage') + '\n\n' + val('ddcName'));
+          a.textContent = 'Send it from your email app instead';
+          status.textContent = 'Your message was not sent. '; status.className = 'dd-status err';
+          status.appendChild(a);
+        }
         fetch('https://formsubmit.co/ajax/' + r, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -667,9 +678,9 @@
             if (d.success === 'true' || d.success === true) {
               status.textContent = 'Message sent successfully.'; status.className = 'dd-status ok';
               form.reset();
-            } else { status.textContent = 'Something went wrong. Please try again.'; status.className = 'dd-status err'; }
+            } else { failed(d.message || 'refused'); }
           })
-          .catch(function () { status.textContent = 'Network error. Please try again later.'; status.className = 'dd-status err'; })
+          .catch(function (err) { failed(String(err)); })
           .finally(function () {
             btn.disabled = false;
             btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send message';
