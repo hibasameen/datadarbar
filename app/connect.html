@@ -63,12 +63,25 @@
     <p>If it accepts remote MCP connectors, give it this address. No sign-in is needed.</p>
     <p><code>https://mcp.adaad.org/mcp</code> <button type="button" class="dd-about-link" style="padding:3px 10px;font-size:12px" data-copy-prev>Copy</button></p>
 
-    <h2 id="ask">What you can ask</h2>
+    <h2 id="ask">How to ask</h2>
+    <p><strong>Name the Atlas in your question.</strong> Otherwise the assistant may answer from memory or a web search.
+      Start with &ldquo;Using Pakistan Data Atlas&rdquo;:</p>
+    <p><code>Using Pakistan Data Atlas, which ten districts had the lowest female literacy in the 2023 census?</code> <button type="button" class="dd-about-link" style="padding:3px 10px;font-size:12px" data-copy-prev>Copy</button></p>
     <ul>
-      <li>Which ten districts had the lowest female literacy in the 2023 census?</li>
-      <li>What does the Atlas hold on Tharparkar's child nutrition, and how reliable are the figures?</li>
-      <li>How has federal tax collection changed by head since 2010?</li>
-      <li>Which tables cover crime, and what are their caveats?</li>
+      <li><strong>Say what, where and when.</strong> &ldquo;Female literacy by district, 2023 census&rdquo; works better than &ldquo;education in Pakistan&rdquo;.</li>
+      <li><strong>Ask for the source.</strong> Add &ldquo;give the source, year and table for each figure&rdquo;.</li>
+      <li><strong>Ask about caveats.</strong> District boundaries change between censuses, and some survey samples are small.
+        Try &ldquo;is this comparable over time?&rdquo; or &ldquo;how large is the sample?&rdquo;</li>
+      <li><strong>Check that it used the Atlas.</strong> The assistant normally shows when it calls a connector. If it didn't,
+        say &ldquo;look this up in Pakistan Data Atlas&rdquo;.</li>
+      <li><strong>Check before you publish.</strong> Assistants can misread a table. Ask for the SQL it ran, try it in the
+        <a href="query.html">SQL console</a>, and compare the figure with the <a href="datasets/">data catalogue</a>.</li>
+    </ul>
+    <h3>More to try</h3>
+    <ul>
+      <li>Using Pakistan Data Atlas, what is known about child nutrition in Tharparkar, and how reliable are the figures?</li>
+      <li>Using Pakistan Data Atlas, how has federal tax collection changed by head since 2010?</li>
+      <li>Using Pakistan Data Atlas, which tables cover crime, and what are their caveats?</li>
     </ul>
     <p>The assistant can look up one district, rank districts on an indicator, search the indicators,
       read any table's documentation, and run a single read-only SQL query. Survey estimates come back
