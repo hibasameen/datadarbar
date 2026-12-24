@@ -193,6 +193,7 @@
         <input type="text" id="ddcSubject" placeholder="Optional"/></div>
       <div class="dd-fg"><label for="ddcMessage">Message</label>
         <textarea id="ddcMessage" rows="5" required placeholder="Your message…"></textarea></div>
+      <input type="text" id="ddcTrap" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"/>
       <button type="submit" class="dd-send" id="ddcSubmit">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
         Send message</button>
@@ -642,7 +643,8 @@
       if (e.key === 'Escape' && window.__ddModalOpen) { closeAll(); }
     });
 
-    // Contact form → FormSubmit.co (email assembled at runtime to avoid scraping)
+    // Contact form → our relay, which emails it (the address below is only for the fallback link,
+    // assembled at runtime to avoid scraping)
     var form = document.getElementById('ddContactForm');
     if (form) {
       form.addEventListener('submit', function (e) {
@@ -652,7 +654,7 @@
         btn.disabled = true; btn.textContent = 'Sending…';
         status.textContent = ''; status.className = 'dd-status';
         var r = ['hiba', 'sameen', '@', 'gmail', '.com'].join('');
-        // If the form service fails (or was never activated), hand the visitor's words to their own mail app.
+        // If the relay fails, hand the visitor's words to their own mail app.
         function failed(why) {
           if (window.console) console.warn('Contact form: ' + why);
           offerEmail('Your message was not sent. ', 'dd-status err');
@@ -666,26 +668,25 @@
           status.textContent = words; status.className = cls;
           status.appendChild(a);
         }
-        // The service can take over a minute to answer. Keep waiting, but do not leave people stuck.
+        // On a slow connection, keep waiting but do not leave people stuck.
         var slow = setTimeout(function () {
           offerEmail('Still sending. You can keep waiting, or: ', 'dd-status');
         }, 15000);
-        fetch('https://formsubmit.co/ajax/' + r, {
+        fetch('https://s.adaad.org/contact', {   // our own relay; source: Adaad/site/analytics-relay
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
+          body: new URLSearchParams({
             name: document.getElementById('ddcName').value.trim(),
             email: document.getElementById('ddcEmail').value.trim(),
-            _subject: document.getElementById('ddcSubject').value.trim() || 'Pakistan Data Atlas Contact',
+            subject: document.getElementById('ddcSubject').value.trim(),
             message: document.getElementById('ddcMessage').value.trim(),
-            _template: 'table'
+            'bot-field': document.getElementById('ddcTrap').value
           })
         }).then(function (res) { return res.json(); })
           .then(function (d) {
-            if (d.success === 'true' || d.success === true) {
+            if (d.ok === true) {
               status.textContent = 'Message sent successfully.'; status.className = 'dd-status ok';
               form.reset();
-            } else { failed(d.message || 'refused'); }
+            } else { failed(d.error || 'refused'); }
           })
           .catch(function (err) { failed(String(err)); })
           .finally(function () {
