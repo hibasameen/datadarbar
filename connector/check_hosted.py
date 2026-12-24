@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a running hosted connector from outside:  python3 connector/check_hosted.py https://pakistan-data-atlas.fly.dev
+"""Check a running hosted connector from outside:  python3 connector/check_hosted.py https://mcp.adaad.org
 
 Asks real questions, confirms it refuses what it should, then sends about 150 quick requests with forged addresses to
 confirm the per-caller limit holds. That last step uses up your own allowance for a minute."""

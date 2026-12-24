@@ -5,7 +5,7 @@ site's public warehouse. It lets Claude, Codex or any MCP client look up distric
 figures and run SQL against the same Parquet files and `catalog.json` that
 `/query.html` uses. There is no model on our side: the user's own assistant does the reasoning.
 
-Live at `https://pakistan-data-atlas.fly.dev/mcp` (Fly.io, since 2026-12-25), serving its own copy of the
+Live at `https://mcp.adaad.org/mcp` (Fly.io, since 2026-12-25), serving its own copy of the
 warehouse. Redeploy it after every data release: see [On Fly.io](#on-flyio).
 
 ## Install
@@ -13,8 +13,8 @@ warehouse. Redeploy it after every data release: see [On Fly.io](#on-flyio).
 The public steps are on the site at `connect.html`. In Claude, add a custom connector with the address above. Or:
 
 ```bash
-claude mcp add --transport http pakistan-data-atlas https://pakistan-data-atlas.fly.dev/mcp
-codex mcp add pakistan-data-atlas --url https://pakistan-data-atlas.fly.dev/mcp
+claude mcp add --transport http pakistan-data-atlas https://mcp.adaad.org/mcp
+codex mcp add pakistan-data-atlas --url https://mcp.adaad.org/mcp
 ```
 
 ## Run it on your own computer, without this repo
@@ -183,8 +183,10 @@ Then, now and after every data release:
 ```bash
 connector/deploy_fly.sh --check          # gathers and checks the files, sends nothing
 connector/deploy_fly.sh                  # deploys
-python3 connector/check_hosted.py https://pakistan-data-atlas.fly.dev
+python3 connector/check_hosted.py https://mcp.adaad.org
 ```
 
 The last line of the check matters most after a first deploy: it fails if `ATLAS_PROXY_HOPS` is wrong for the host.
+`mcp.adaad.org` is a CNAME at Squarespace to `8lxd33n.pakistan-data-atlas.fly.dev`, and Fly renews its certificate.
+Give people only that address: it can move to another host, while `pakistan-data-atlas.fly.dev` (which also works) cannot.
 Fly has no spending cap, only alert emails; set one on its billing page. `fly scale count 0` switches the connector off.
