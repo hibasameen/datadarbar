@@ -140,7 +140,7 @@ BASE_PAGES = {
     "query.html": ("Pakistan Open Data Database: Query & Download — Pakistan Data Atlas", "Query a database of Pakistan census, trade, budget and State Bank data in your browser, or download the documented tables for your own analysis."),
     "about.html": ("About Pakistan Data Atlas — Pakistan in Numbers", "What Pakistan Data Atlas is, what it covers across Places, Economy and State, how it is built and who built it."),
     "connect.html": ("Pakistan Data in Claude, ChatGPT and Codex: MCP Connector — Pakistan Data Atlas", "Add Pakistan Data Atlas to Claude, ChatGPT or Codex: a free, read-only MCP connector for Pakistan's district, census, trade and budget statistics, with sources and caveats."),
-    "privacy.html": ("Privacy — Pakistan Data Atlas", "What Pakistan Data Atlas records when you use the website or its connector for AI assistants, how long it is kept, and how to ask about it."),
+    "privacy.html": ("Privacy — Pakistan Data Atlas", "What Pakistan Data Atlas records when you use the website or its connector for AI assistants and how long it is kept."),
     "terms.html": ("Terms of Use — Pakistan Data Atlas", "Terms for the Pakistan Data Atlas website, its downloads and its connector for AI assistants: data licences, accuracy, fair use and warranty."),
     "methods.html": ("Methods and Sources — Pakistan Data Atlas", "What Pakistan Data Atlas is, where every figure comes from, how districts are matched across boundary changes, and what each source will and will not support."),
 }
