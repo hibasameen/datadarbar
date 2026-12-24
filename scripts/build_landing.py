@@ -84,11 +84,18 @@ def card(href, accent, title, desc, stat, links=()):
         f'      </article>')
 
 
+# Claude's install link: opens its "Add custom connector" box with the name and address filled in.
+# https://claude.com/docs/connectors/building/directory-vs-custom (connect.html carries the same link)
+ADD_TO_CLAUDE = ('https://claude.ai/customize/connectors?modal=add-custom-connector'
+                 '&connectorName=Pakistan%20Data%20Atlas&connectorUrl=https%3A%2F%2Fmcp.adaad.org%2Fmcp')
+
+
 def shelf(href, title, desc, logo=None):
     mark = (f'<img src="assets/img/{logo}" alt="" width="18" height="18" '
             f'style="vertical-align:-4px;margin-right:6px"/>') if logo else ''
+    away = ' target="_blank" rel="noopener"' if href.startswith('https:') else ''
     return (
-        f'      <a class="lshelf-item" href="{href}">\n'
+        f'      <a class="lshelf-item" href="{E(href)}"{away}>\n'
         f'        <span class="lshelf-title">{mark}{E(title)} &rarr;</span>\n'
         f'        <span class="lshelf-desc">{E(desc)}</span>\n'
         f'      </a>')
@@ -163,9 +170,9 @@ def main():
     # The connector: the same warehouse as tools for an assistant. One entry per
     # client, because the install is different in each.
     assistants = '\n'.join([
-        shelf('connect.html#claude', 'Add to Claude', 'Paste one link; nothing to install',
+        shelf(ADD_TO_CLAUDE, 'Add to Claude', 'One click: opens Claude, ready to confirm',
               'claude-logo.svg'),
-        shelf('connect.html#codex', 'Add to Codex', 'One command in the terminal', 'codex-logo.svg'),
+        shelf('connect.html#codex', 'Add to Codex', 'Copy one command', 'codex-logo.svg'),
         shelf('connect.html#ask', 'What you can ask', 'District facts, rankings and SQL over every table'),
     ])
     links = '\n'.join([
