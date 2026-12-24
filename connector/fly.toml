@@ -1,0 +1,38 @@
+# Fly.io settings for the hosted connector. Deploy with connector/deploy_fly.sh.
+# One small machine, always on, never more: a flat cost, and the limits in hosted.py count in its memory.
+app = "pakistan-data-atlas"
+primary_region = "iad"     # US East: Fly's cheapest region, and Claude's apps call from Anthropic's servers
+swap_size_mb = 512         # room for a brief spike before the machine runs out of memory
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+  ATLAS_PROXY_HOPS = "2"   # Fly ends X-Forwarded-For with the app's own address; the caller is just before it
+  ATLAS_MB_PER_DAY = "1000"
+  # Browsers that open the connector's address go here. Change to /connect.html once that page is live.
+  ATLAS_HELP_URL = "https://darbar.adaad.org/"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = false
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "requests"
+    soft_limit = 50
+    hard_limit = 100
+
+  [[http_service.checks]]
+    method = "GET"
+    path = "/health"
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "20s"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
