@@ -11,7 +11,7 @@ stage="$(mktemp -d)"; trap 'rm -rf "$stage"' EXIT
 mkdir -p "$stage/connector" "$stage/app/assets/img" "$stage/app/data/warehouse"
 cp "$here/fly.toml" "$here/Dockerfile" "$stage/"
 cp "$here/"{requirements.txt,atlas_mcp.py,hosted.py} "$stage/connector/"
-cp "$repo/app/assets/img/"{favicon.svg,apple-touch-icon.png,favicon-32.png} "$stage/app/assets/img/"
+cp "$repo/app/assets/img/"{favicon.svg,apple-touch-icon.png,icon-128.png,favicon.ico} "$stage/app/assets/img/"
 cp "$repo/app/data/warehouse/catalog.json" "$repo/app/data/warehouse/"*.parquet "$stage/app/data/warehouse/"
 python3 - "$stage/app/data/warehouse" <<'PY'
 import json, pathlib, sys

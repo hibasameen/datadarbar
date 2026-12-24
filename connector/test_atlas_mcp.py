@@ -156,7 +156,8 @@ def test_end_to_end_over_stdio():
     info = getattr(init, "server_info", None) or getattr(init, "serverInfo")  # mcp 2.x / 1.x
     assert info.name == "Pakistan Data Atlas" and "low_n" in (init.instructions or "")
     icons = getattr(info, "icons", None) or []
-    assert [i.sizes for i in icons] == [["any"], ["180x180"], ["32x32"]] and icons[0].src.startswith("data:image/svg+xml;base64,")
+    assert [i.sizes for i in icons] == [["128x128"]] and icons[0].src.startswith("data:image/png;base64,")
+    assert len(info.model_dump_json(by_alias=True)) < 16_000  # Claude drops the lot beyond this
     assert tools == {"list_tables", "describe_table", "search_indicators", "district_profile",
                      "compare_districts", "query_sql", "example_queries"}
     assert json.loads(res.content[0].text)["rows"][0]["n"] > 100

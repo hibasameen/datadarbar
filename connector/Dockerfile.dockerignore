@@ -5,6 +5,7 @@
 !connector/hosted.py
 !app/assets/img/favicon.svg
 !app/assets/img/apple-touch-icon.png
-!app/assets/img/favicon-32.png
+!app/assets/img/icon-128.png
+!app/assets/img/favicon.ico
 !app/data/warehouse/catalog.json
 !app/data/warehouse/*.parquet

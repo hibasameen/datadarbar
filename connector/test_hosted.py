@@ -105,6 +105,14 @@ def test_a_browser_is_sent_to_the_site_but_clients_are_not(serve):
         c.close()
 
 
+def test_site_icon(serve):
+    u = serve()
+    starts = {"favicon.ico": b"\x00\x00\x01\x00", "favicon.png": b"\x89PNG", "apple-touch-icon.png": b"\x89PNG", "favicon.svg": b"<"}
+    for name, magic in starts.items():
+        code, body = ask(f"{u}/{name}")
+        assert code == 200 and body.startswith(magic), name
+
+
 def test_client_rate_limit(serve):
     u = serve(client_per_min=3) + "/mcp"
     assert [ask(u, "POST", LIST)[0] for _ in range(4)] == [200, 200, 200, 429]

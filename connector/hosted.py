@@ -34,6 +34,9 @@ os.environ.setdefault("ATLAS_MEMORY_LIMIT", "200MB")  # before the import, which
 import atlas_mcp as m  # noqa: E402
 
 MAX_BODY = 32 * 1024
+# The address's own site icon, which apps and browsers show beside it. Path -> (file in the icons folder, type).
+SITE_ICONS = {"/favicon.ico": ("favicon.ico", "image/x-icon"), "/favicon.svg": ("favicon.svg", "image/svg+xml"),
+              "/favicon.png": ("icon-128.png", "image/png"), "/apple-touch-icon.png": ("apple-touch-icon.png", "image/png")}
 BUSY_WAIT_S = 8
 # Claude (web, desktop, phone) calls connectors from Anthropic's servers, so all its users share these
 # addresses. They count towards the overall rate only. https://platform.claude.com/docs/en/api/ip-addresses
@@ -111,6 +114,8 @@ class Front:
         self.app, self.hops, self.info = app, proxy_hops, info or {}
         self.per_client, self.total = RateLimit(client_per_min), RateLimit(total_per_min, max_keys=1)
         self.bytes = DailyBytes(mb_per_day * 1_000_000)
+        folder = m.icon_folder()
+        self.icons = {p: ((folder / f).read_bytes(), t) for p, (f, t) in SITE_ICONS.items() if (folder / f).is_file()}
         self.shared = [ipaddress.ip_network(n.strip()) for n in shared_nets.split(",") if n.strip()]
 
     def client(self, scope) -> str | None:
@@ -173,6 +178,14 @@ class Front:
                                     [(b"location", self.info["help"].encode()), (b"cache-control", b"no-store")])
         if path in ("/", "/health") and method in ("GET", "HEAD"):
             return await self.reply(send, 200, self.info)
+        if path in self.icons and method in ("GET", "HEAD") and not self.bytes.spent():
+            data, kind = self.icons[path]
+            data = b"" if method == "HEAD" else data
+            self.bytes.add(len(data))
+            await send({"type": "http.response.start", "status": 200, "headers": [
+                (b"content-type", kind.encode()), (b"content-length", str(len(data)).encode()),
+                (b"cache-control", b"public, max-age=86400")]})
+            return await send({"type": "http.response.body", "body": data})
         if path != "/mcp":
             return await self.reply(send, 404, {"error": "Not found. The connector is at /mcp."})
         if method != "POST":  # no streams or sessions to open or close

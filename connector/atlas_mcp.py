@@ -478,19 +478,23 @@ class Atlas:
 
 
 # ---------------------------------------------------------------- MCP wiring
-ICON_FILES = [("favicon.svg", "image/svg+xml", ["any"]),
-              ("apple-touch-icon.png", "image/png", ["180x180"]),
-              ("favicon-32.png", "image/png", ["32x32"])]
+# One small PNG: Claude ignores inline SVGs, and drops a server's whole description when it passes about 16,000
+# characters. https://claude.com/docs/connectors/building/mcp-apps/design-guidelines#declare-an-app-icon-for-claude
+ICON_FILES = [("icon-128.png", "image/png", ["128x128"])]
+
+
+def icon_folder(folder: str | os.PathLike | None = None) -> Path:
+    return Path(folder or os.environ.get("ATLAS_ICONS") or Path(__file__).resolve().parent.parent / "app" / "assets" / "img")
 
 
 def load_icons(folder: str | os.PathLike | None = None) -> list:
-    """The site's own favicon files as data: URIs, so the connector carries the same mark as the site
+    """The site's own mark as a data: URI, so the connector carries the same mark as the site
     and needs no network. Folder: $ATLAS_ICONS, else ../app/assets/img. Returns [] if none are found."""
     try:
         from mcp.types import Icon
     except ImportError:  # older SDKs have no icons
         return []
-    d = Path(folder or os.environ.get("ATLAS_ICONS") or Path(__file__).resolve().parent.parent / "app" / "assets" / "img")
+    d = icon_folder(folder)
     icons = []
     for name, mime, sizes in ICON_FILES:
         f = d / name

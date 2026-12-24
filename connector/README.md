@@ -58,8 +58,9 @@ uv run connector/atlas_mcp.py --http     # http://127.0.0.1:8000/mcp
 The warehouse folder comes from `--warehouse`, then `$ATLAS_WAREHOUSE`, then
 `app/data/warehouse` in this repo.
 
-The server's icon is the site favicon, read from `app/assets/img` (or `$ATLAS_ICONS`)
-and sent inline, so changing the favicon changes the connector's icon too.
+The server's icon is `app/assets/img/icon-128.png` (or the same file in `$ATLAS_ICONS`), sent inline. Keep it a
+single PNG under 10 KB: Claude ignores inline SVGs and drops oversized icons. When the logo changes, remake it and
+`favicon.ico` from `connector/icon.png`.
 
 ### Claude Code
 
