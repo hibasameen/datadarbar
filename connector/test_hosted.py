@@ -113,6 +113,14 @@ def test_site_icon(serve):
         assert code == 200 and body.startswith(magic), name
 
 
+def test_openai_ownership_code(serve, monkeypatch):
+    path = "/.well-known/openai-apps-challenge"
+    monkeypatch.delenv("ATLAS_OPENAI_CHALLENGE", raising=False)
+    assert ask(serve() + path)[0] == 404
+    monkeypatch.setenv("ATLAS_OPENAI_CHALLENGE", "code-123")
+    assert ask(serve() + path) == (200, b"code-123")
+
+
 def test_client_rate_limit(serve):
     u = serve(client_per_min=3) + "/mcp"
     assert [ask(u, "POST", LIST)[0] for _ in range(4)] == [200, 200, 200, 429]
