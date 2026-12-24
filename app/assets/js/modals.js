@@ -654,15 +654,22 @@
         var r = ['hiba', 'sameen', '@', 'gmail', '.com'].join('');
         // If the form service fails (or was never activated), hand the visitor's words to their own mail app.
         function failed(why) {
-          if (why && window.console) console.warn('Contact form: ' + why);
+          if (window.console) console.warn('Contact form: ' + why);
+          offerEmail('Your message was not sent. ', 'dd-status err');
+        }
+        function offerEmail(words, cls) {
           var val = function (id) { return document.getElementById(id).value.trim(); };
           var a = document.createElement('a');
           a.href = 'mailto:' + r + '?subject=' + encodeURIComponent(val('ddcSubject') || 'Pakistan Data Atlas Contact') +
                    '&body=' + encodeURIComponent(val('ddcMessage') + '\n\n' + val('ddcName'));
           a.textContent = 'Send it from your email app instead';
-          status.textContent = 'Your message was not sent. '; status.className = 'dd-status err';
+          status.textContent = words; status.className = cls;
           status.appendChild(a);
         }
+        // The service can take over a minute to answer. Keep waiting, but do not leave people stuck.
+        var slow = setTimeout(function () {
+          offerEmail('Still sending. You can keep waiting, or: ', 'dd-status');
+        }, 15000);
         fetch('https://formsubmit.co/ajax/' + r, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
@@ -682,6 +689,7 @@
           })
           .catch(function (err) { failed(String(err)); })
           .finally(function () {
+            clearTimeout(slow);
             btn.disabled = false;
             btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Send message';
           });
