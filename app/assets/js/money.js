@@ -177,7 +177,7 @@ const TOPICS = [
 
 const TOPIC_DRAWS = {
   rupee:    () => { drawUsd(); drawReer(); },
-  prices:   () => { drawCpi(); drawFood(); },
+  prices:   () => { drawCpi(); drawFood(); drawCityPrices(); },
   rates:    () => { drawPolicy(); drawKibor(); drawSpread(); },
   external: () => { drawRes(); drawBop(); drawRemit(); drawEmig(); },
   money:    () => { drawMoney(); drawNpl(); },
@@ -432,6 +432,169 @@ function drawFood() {
       f.svg.append('path').datum(pair).attr('fill', col('cpi_rurf')).attr('opacity', .14)
         .attr('d', d3.area().x(p => x(dt(p.d))).y0(p => y(p.u)).y1(p => y(p.r)));
     } });
+}
+
+/* ---------------- charts: city prices ----------------
+   PBS's prices of 51 essentials in 17 cities. The payload is bigger than the rest
+   of this module's prices together, so it is fetched when the card is first on
+   screen, by a script tag so the page still works from a file. Its ?v= is copied
+   from this module's own tag: apply_shell.py hashes data/ into that stamp.
+
+   Not a multiLine chart, because the series change with the item. The national
+   average is always drawn. A city takes the first free colour when it is picked
+   and keeps it until it is dropped, so removing one never repaints the others;
+   six is what the palette can tell apart beside the national line. */
+const CITY_MAX = 6, CITY_DEF = ['Karachi', 'Lahore', 'Peshawar', 'Quetta'];
+const CITY_COL = DDPalette.categorical.slice(1, 1 + CITY_MAX), CITY_NAT = 'var(--green-900)';
+let CP = null, cpLoad = null, cityItem = '01', cityView = 'time', cityReal = false, cityPick = CITY_DEF.slice();
+const cityCode = c => c.toLowerCase();
+const citySetDefault = () => cityPick.filter(Boolean).slice().sort().join() === CITY_DEF.slice().sort().join();
+
+function loadCityPrices() {
+  if (cpLoad) return;
+  const own = document.querySelector('script[src*="assets/js/money.js"]');
+  const v = own && (own.getAttribute('src').match(/\?v=\w+/) || [''])[0];
+  cpLoad = document.createElement('script');
+  cpLoad.src = 'data/city_prices.js' + (v || '');
+  cpLoad.onload = () => { CP = window.DD_CITY_PRICES || null; buildCityItems(); drawCityPrices(); };
+  cpLoad.onerror = () => { cpLoad.remove(); cpLoad = null;
+    nodata('#chCityprices', 'The prices did not load. Check your connection and open this chart again.'); };
+  document.head.appendChild(cpLoad);
+}
+function buildCityItems() {
+  if (!CP) return;
+  const sel = d3.select('#cityItem'); sel.selectAll('*').remove();
+  d3.group(CP.items, i => i.g).forEach((list, g) => {
+    sel.append('optgroup').attr('label', g).selectAll('option').data(list).join('option')
+      .attr('value', i => i.id).text(i => `${i.n}, per ${i.per}`);
+  });
+}
+/* Prices for one line, in the rupees chosen. A month's deflator is read at mid-month. */
+const cityVals = a => a.map((v, i) => [CP.months[i] + '-01', v == null ? null
+  : cityReal ? v * DDDeflate.factorDate(CP.months[i] + '-15') : v]);
+const rs = v => v == null ? 'not published' : 'Rs ' + num(v, v < 100 ? 2 : 0);
+const lastShown = pts => { for (let i = pts.length - 1; i >= 0; i--) if (pts[i][1] != null) return pts[i]; return null; };
+
+function drawCityPrices() {
+  const card = document.getElementById('sec-cityprices');
+  if (!card || !card.offsetParent) return;                 // another tab is open; the nav redraws on arrival
+  if (!CP) { if (!cpLoad) nodata('#chCityprices', 'Loading prices…'); return loadCityPrices(); }
+  const it = CP.items.find(i => i.id === cityItem) || CP.items[0];
+  cityItem = it.id;
+  d3.select('#cityItem').property('value', it.id);
+  d3.selectAll('#cityView button').classed('on', function () { return this.dataset.cv === cityView; });
+  d3.selectAll('#cityPrice button').classed('on', function () { return (this.dataset.cr === 'real') === cityReal; });
+  d3.select('#sec-cityprices h2 .unit').text(`— ${it.n.toLowerCase()}, `
+    + (cityReal ? DDDeflate.unit : 'rupees') + ` per ${it.per}`);
+  cityChips();
+  if (cityView === 'rank') drawCityRank(it); else drawCityLines(it);
+}
+function cityChips() {
+  const box = d3.select('#chips-cityprices'); box.selectAll('*').remove();
+  box.style('display', cityView === 'rank' ? 'none' : null);
+  const full = cityPick.filter(Boolean).length >= CITY_MAX;
+  CP.cities.forEach(c => {
+    const slot = cityPick.indexOf(c), on = slot >= 0, colour = on ? CITY_COL[slot] : null;
+    box.append('button').attr('class', 'chip' + (on ? ' on' : '')).attr('aria-pressed', on)
+      .property('disabled', !on && full).style('opacity', !on && full ? .45 : null)
+      .attr('title', !on && full ? `Drop a city first: ${CITY_MAX} at a time` : null)
+      .style('background', colour).style('border-color', colour).text(c)
+      .on('click', () => {
+        if (on) cityPick[slot] = null;
+        else { const free = cityPick.indexOf(null); if (free >= 0) cityPick[free] = c; else cityPick.push(c); }
+        drawCityPrices(); writeHash(false);
+      });
+  });
+}
+function drawCityLines(it) {
+  const lines = cityPick.map((c, i) => c && { n: c, col: CITY_COL[i], pts: cityVals(it.v[CP.cities.indexOf(c)]) })
+    .filter(Boolean);
+  lines.push({ n: 'National average', col: CITY_NAT, pts: cityVals(it.nat), nat: true });
+  const f = frame('#chCityprices', 0.30, { t: 16, r: 122, b: 28, l: 52 });
+  const all = lines.flatMap(l => l.pts).filter(p => p[1] != null);
+  const x = xTime(f, d3.extent(CP.months, m => dt(m + '-01')));
+  const y = d3.scaleLinear().domain([0, d3.max(all, p => p[1]) * 1.08]).nice().range([f.H - f.m.b, f.m.t]);
+  axes(f, x, y, d => d.toLocaleString());
+  lines.forEach(l => {
+    linePath(f, l.pts, x, y, l.col, l.nat ? 2.8 : 1.8);
+    /* a month between two blanks is a line of no length: mark it */
+    l.pts.forEach((p, i) => { if (p[1] != null && !(l.pts[i - 1] || [])[1] && !(l.pts[i + 1] || [])[1])
+      f.svg.append('circle').attr('cx', x(dt(p[0]))).attr('cy', y(p[1])).attr('r', 2).attr('fill', l.col); });
+    endLabel(f, x, y, lastShown(l.pts), l.col, l.nat ? 'National' : l.n);
+  });
+  placeLabels(f);
+  hoverLayer(f, x, CP.months.map(m => m + '-01'), d => {
+    const i = CP.months.indexOf(d.slice(0, 7));
+    return `<b>${mLbl(d)}</b><br>` + lines.slice().sort((a, b) => (b.pts[i][1] ?? -1) - (a.pts[i][1] ?? -1))
+      .map(l => `${l.nat ? '<b>National</b>' : l.n} ${rs(l.pts[i][1])}`).join('<br>');
+  });
+}
+/* All 17 cities in the latest month, dearest first, against PBS's national average. */
+function drawCityRank(it) {
+  const i = CP.months.length - 1, m = CP.months[i] + '-01';
+  const nat = cityVals(it.nat)[i][1];
+  const rows = CP.cities.map((c, k) => ({ c, v: cityVals(it.v[k])[i][1] }));
+  const have = rows.filter(r => r.v != null).sort((a, b) => b.v - a.v), gone = rows.filter(r => r.v == null);
+  if (!have.length) return nodata('#chCityprices', `PBS published no city prices for this item in ${mLbl(m)}.`);
+  const ROW = 22, f = frame('#chCityprices', 0, { t: 26, r: 150, b: gone.length ? 26 : 8, l: 86 }
+    , 26 + ROW * have.length + (gone.length ? 26 : 8));
+  const right = f.narrow ? 96 : 150, left = 86;             // frame() narrows gutters for line charts
+  const x = d3.scaleLinear().domain([0, Math.max(nat || 0, have[0].v)]).range([left, f.W - right]);
+  have.forEach((r, k) => {
+    const y0 = 26 + k * ROW, d = nat ? 100 * (r.v / nat - 1) : null;
+    const g = f.svg.append('g').on('mousemove', e => showTip(`<b>${r.c}</b>, ${mLbl(m)}<br>${rs(r.v)} per ${it.per}`
+      + (d == null ? '' : `<br>${pct(d)} against the national average`), e)).on('mouseleave', hideTip);
+    g.append('rect').attr('x', 0).attr('y', y0).attr('width', f.W).attr('height', ROW).attr('fill', 'transparent');
+    g.append('text').attr('x', left - 8).attr('y', y0 + 15).attr('text-anchor', 'end').attr('font-size', 12)
+      .attr('fill', 'var(--ink)').text(r.c);
+    g.append('rect').attr('x', left).attr('y', y0 + 4).attr('width', Math.max(1, x(r.v) - left)).attr('height', ROW - 8)
+      .attr('rx', 2).attr('fill', DDPalette.categorical[0]);
+    g.append('text').attr('x', f.W - right + 8).attr('y', y0 + 15).attr('font-size', 12).attr('font-weight', 700)
+      .attr('fill', 'var(--ink)').text(rs(r.v));
+    if (!f.narrow && d != null) g.append('text').attr('x', f.W - 4).attr('y', y0 + 15).attr('text-anchor', 'end')
+      .attr('font-size', 11).attr('fill', 'var(--muted)').text(pct(d));
+  });
+  if (nat) {
+    f.svg.append('line').attr('x1', x(nat)).attr('x2', x(nat)).attr('y1', 20).attr('y2', 26 + ROW * have.length)
+      .attr('stroke', CITY_COL[0]).attr('stroke-width', 2).attr('stroke-dasharray', '4 3').style('pointer-events', 'none');
+    f.svg.append('text').attr('x', Math.max(x(nat), 175)).attr('y', 14).attr('text-anchor', 'end')
+      .attr('font-size', 11).attr('font-weight', 700).attr('fill', CITY_NAT)
+      .text(f.narrow ? `National, ${mLbl(m)}: ${rs(nat)}` : `${mLbl(m)}, national average ${rs(nat)}`);
+  }
+  if (gone.length) f.svg.append('text').attr('x', f.narrow ? 0 : left).attr('y', 26 + ROW * have.length + 17).attr('font-size', 11)
+    .attr('fill', 'var(--muted)').text('Not published: ' + gone.map(r => r.c).join(', '));
+}
+function cityCSV() {
+  const it = CP.items.find(i => i.id === cityItem), cols = [it.nat, ...it.v].map(cityVals);
+  return ['city-prices-' + it.n.toLowerCase().replace(/[^a-z]+/g, '-').replace(/-$/, '') + (cityReal ? '-real' : ''),
+    [['month', 'item', 'unit', 'national_average', ...CP.cities.map(c => c.toLowerCase())],
+     ...CP.months.map((m, i) => [m, it.pbs, it.unit, ...cols.map(c => c[i][1] == null ? '' : +c[i][1].toFixed(2))])]];
+}
+function initCityPrices() {
+  d3.select('#cityItem').on('change', function () { cityItem = this.value; drawCityPrices(); writeHash(false); });
+  d3.selectAll('#cityView button').on('click', function () { cityView = this.dataset.cv; drawCityPrices(); writeHash(false); });
+  const real = window.DDDeflate && DDDeflate.available;
+  d3.selectAll('#cityPrice button').on('click', function () { cityReal = !!real && this.dataset.cr === 'real';
+    drawCityPrices(); writeHash(false); });
+  if (real) d3.select('#cityPrice button[data-cr="real"]').text(DDDeflate.label);
+  else d3.select('#cityPrice').style('display', 'none');
+}
+/* c_-prefixed keys belong to the chips charts, so these four stay clear of them. */
+function cityToHash(p) {
+  if (cityItem !== '01') p.set('ci', cityItem);
+  if (cityView !== 'time') p.set('cv', cityView);
+  if (cityReal) p.set('cr', 'real');
+  if (!citySetDefault()) p.set('cc', cityPick.filter(Boolean).map(cityCode).join('.') || 'none');
+}
+function cityFromHash(o) {
+  cityItem = /^\d\d$/.test(o.ci || '') ? o.ci : '01';
+  cityView = o.cv === 'rank' ? 'rank' : 'time';
+  cityReal = o.cr === 'real' && !!window.DDDeflate && DDDeflate.available;
+  const all = ['Bahawalpur', 'Bannu', 'Faisalabad', 'Gujranwala', 'Hyderabad', 'Islamabad', 'Karachi', 'Khuzdar',
+    'Lahore', 'Larkana', 'Multan', 'Peshawar', 'Quetta', 'Rawalpindi', 'Sargodha', 'Sialkot', 'Sukkur'];
+  const want = o.cc == null ? null : [...new Set(o.cc.split('.'))].map(c => all.find(a => cityCode(a) === c)).filter(Boolean);
+  if (!want) { if (!citySetDefault()) cityPick = CITY_DEF.slice(); }
+  else if (want.slice().sort().join() !== cityPick.filter(Boolean).sort().join()) cityPick = want.slice(0, CITY_MAX);
 }
 
 /* ---------------- charts: rates ---------------- */
@@ -990,6 +1153,7 @@ const CSV = {
   reer:   () => ['effective-exchange-rates', pairTable(CH.reer.avail)],
   cpi:    () => ['inflation-yoy', pairTable(CH.cpi.avail)],
   food:   () => ['inflation-components-yoy', pairTable(CH.food.avail)],
+  cityprices: () => cityCSV(),
   policy: () => ['policy-rates', pairTable(CH.policy.avail)],
   kibor:  () => ['kibor-month-end', pairTable(CH.kibor.avail)],
   spread: () => ['lending-deposit-rates', pairTable(CH.spread.avail)],
@@ -1047,6 +1211,7 @@ function initCsv() {
     .on('click', function () {
     const f = CSV[this.dataset.csv]; if (!f) return;
     const card = this.closest('.card');
+    if (this.dataset.csv === 'cityprices' && !CP) return;     // still loading
     const [name, rows, view] = f(); downloadCSV(name, rows, card && card.id, view);
   });
 }
@@ -1122,6 +1287,7 @@ function writeHash(push) {
   if (topic === 'peers' && peerInd !== 'NY.GDP.PCAP.PP.KD') p.set('pi', peerInd);
   if (topic === 'longrun' && gdpView !== 'level') p.set('gv', gdpView);
   if (topic === 'money' && moneyPrice === 'real') p.set('mp', 'real');
+  if (topic === 'prices') cityToHash(p);
   const charts = TOPIC_CHARTS[topic] || [];
   charts.forEach(c => { if (!isDefault(c)) p.set('c_' + c, [...SEL[c]].join('.')); });
   const hv = '#' + p.toString(); _lastNavHash = hv;
@@ -1149,6 +1315,7 @@ function applyStateFromHash() {
     SEL[c] = new Set(v ? v.split('.').filter(x => CH[c].avail.includes(x)) : CH[c].def);
     if (!SEL[c].size) SEL[c] = new Set(CH[c].def);
   });
+  cityFromHash(o);
   if (o.bv === 'trend' || o.bv === 'tree') bopView = o.bv;
   if (o.pi) peerInd = o.pi;
   gdpView = o.gv === 'growth' ? 'growth' : 'level';
@@ -1181,6 +1348,7 @@ function initTopics() {
   d3.select(window).on('keydown.bop', e => { if (e.key === 'Escape' && bopOpen.size) { bopOpen.clear(); drawBop(); writeHash(true); } });
   window.addEventListener('hashchange', () => { if (!applyingHash) applyStateFromHash(); });
   window.addEventListener('popstate', () => { if (!applyingHash) applyStateFromHash(); });
+  initCityPrices();
   initShare();
   applyStateFromHash();
 }

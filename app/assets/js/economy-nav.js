@@ -82,6 +82,9 @@
       { k: 'prices', label: 'Inflation',
         dek: 'Consumer price inflation, its components, and the gap between town and country.',
         cards: ['sec-cpi', 'sec-food'] },
+      { k: 'cityprices', label: 'City prices',
+        dek: 'What 51 essentials cost in 17 cities every month since January 2020, from flour and onions to petrol, beside the national average.',
+        cards: ['sec-cityprices'] },
       { k: 'rates', label: 'Interest rates',
         dek: 'The policy rate, the interbank curve, and what banks pay depositors and charge borrowers.',
         cards: ['sec-policy', 'sec-kibor', 'sec-spread'] },
@@ -300,7 +303,7 @@
       if (theme === 'Prices & money' && M && M.cpi_nat) {
         var c = M.cpi_nat, lc = c[c.length - 1];
         if (lc) return { n: lc[1].toFixed(1) + '%', u: 'inflation, ' + mon(lc[0]),
-          p: 'Consumer prices on a year earlier; the policy rate and what banks charge; money and bad loans; the rupee.',
+          p: 'Consumer prices on a year earlier; what essentials cost in 17 cities; the policy rate and what banks charge; money and bad loans; the rupee.',
           spark: c.map(function (d) { return d[1]; }), zero: true, span: mon(c[0][0]) + ' to ' + mon(lc[0]) };
       }
       if (theme === 'External' && M && M.res_sbp) {
@@ -327,7 +330,7 @@
   var OVERVIEW_P = {
     'Output & growth': 'Sector shares since 1951-52, what drove growth each year, how sectors feed each other, and factory output.',
     'Trade': 'Exports and imports over time, every product and partner, and what is growing and shrinking.',
-    'Prices & money': 'Inflation, interest rates, money and bad loans, and the rupee.',
+    'Prices & money': 'Inflation, city prices, interest rates, money and bad loans, and the rupee.',
     'External': 'Reserves, the balance of payments, remittances and migration.',
     'Land & resources': 'Mining since 1960, wholesale crop prices, and greenhouse gas emissions by sector.',
     'The long view': 'The economy, money and prices since 1950, and Pakistan beside its peers.',

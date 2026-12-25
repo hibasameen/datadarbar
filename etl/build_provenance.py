@@ -172,6 +172,15 @@ CHARTS = {
  'sec-food': dict(table='sbp_observations', publication='CPI components, 2015-16 base',
     selection='components by urban and rural', calc='year-on-year percentage change',
     note='Core is non-food non-energy (NFNE).'),
+ 'sec-cityprices': dict(table='city_prices_monthly',
+    publication='Monthly Review on Price Indices, average monthly prices of SPI items by city',
+    selection='the 51 items of the 2015-16 basket in 17 cities, monthly from January 2020',
+    note='Nominal unless Real is chosen; Real deflates each month by the GDP '
+         'deflator. 2019 is in the table but not drawn, because PBS changed the '
+         'items and package sizes in January 2020. PBS later revised some '
+         'national averages; these are as first published. June 2025 was '
+         'recovered from a search index of PBS’s file, which is no longer '
+         'available.'),
  'sec-policy': dict(table='sbp_observations', publication='Structure of interest rates',
     selection='the policy (target) rate',
     note='The policy rate proper begins in May 2015; before that the reverse '
@@ -624,6 +633,7 @@ PUBLISHER = {
     'diaspora_remittances_monthly': 'Pakistan Bureau of Statistics',
     'mineral_extraction': 'Pakistan Bureau of Statistics, via the Finance Division',
     'crop_prices_wholesale': 'Ministry of National Food Security and Research',
+    'city_prices_monthly': 'Pakistan Bureau of Statistics',
     'emissions_national_sector': 'PakEmis (Pakistan Air Quality Initiative)',
 }
 
