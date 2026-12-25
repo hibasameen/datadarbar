@@ -3197,6 +3197,52 @@ def register_city_prices(register):
         )
 
 
+def register_city_wages(register):
+    """PBS city wages, cement, fertiliser and CNG, built by etl/city_prices/build_wages_materials.py
+    from raw_data/pbs_spi_2019_2026. Added with catalog_merge.py city_wages."""
+    f = OUT / "city_wages_materials_monthly.parquet"
+    if not f.exists():
+        return
+    register(
+        "city_wages_materials_monthly",
+        "Daily wages of masons, labourers and other building workers, and prices of cement, fertilisers and "
+        "CNG, in 17 cities: six months of 2019 and most months from July 2025 to October 2026.",
+        "Beside the basket in city_prices_monthly, PBS prints a sheet of \u201cnon-index essential items\u201d "
+        "with its monthly price release. This is that sheet from every release we hold that contains it: "
+        "January, March, April, May, June and September 2019, and July 2025 to October 2026 except November "
+        "2025 and March 2026. The 20 months are not a continuous series: nothing is known here about October "
+        "2019 to June 2025, so do not interpolate or calculate annual growth across the gap as if it were. "
+        "One row per month, item and city: 5,304 rows, of which 3,996 have a price. PBS prints no price "
+        "where an item is not collected (fertilisers are never priced in Islamabad, Sialkot or Karachi), and "
+        "price_status says so. Wages are what PBS records as the daily rate for hired building workers, not "
+        "average earnings, and say nothing about days worked; the electrician\u2019s charge is per wiring point, "
+        "not per day. An item_id is the same in 2019 and 2025-26 only where PBS\u2019s specification is: "
+        "carpenter and Kissan urea are in 2019 only, painter and \u201cother urea\u201d from 2025 only, and CNG "
+        "is per kg in 2019 but per kg or litre, differing by city, from 2025, so do not average CNG across "
+        "cities. PBS printed no city price for powdered single super phosphate or triple super phosphate. "
+        "The national average is PBS\u2019s own and repeats on every city row; it is the simple mean of the "
+        "cities priced in 2019 and their geometric mean from 2025, which is 1 to 2 per cent lower for "
+        "wages, and it rests on as few as 7 cities for some fertilisers. Prices are nominal.",
+        {"month": "calendar month, YYYY-MM",
+         "item_id": "short item key, the same across periods only where PBS\u2019s specification is the same",
+         "item_group": "Wages, Cement, Fertiliser or Fuel (added by Pakistan Data Atlas)",
+         "item": "short item name (added by Pakistan Data Atlas)",
+         "description": "the item as PBS words it in that month\u2019s sheet",
+         "unit": "what one price buys: day, wiring point, 50 kg bag, kg, or kg or litre",
+         "city": "one of PBS\u2019s 17 cities", "province": "province or territory of the city (added by Pakistan Data Atlas)",
+         "price_pkr": "average price or wage in the city for the month, rupees; null where PBS printed none",
+         "price_status": "reported, or not_reported_by_pbs",
+         "national_average_price_pkr": "PBS\u2019s average over the cities priced; the same on every city row",
+         "source_item_number": "the item\u2019s serial number in that month\u2019s sheet",
+         "source_id": "the report the row was read from, PBS-YYYY-MM",
+         "source_url": "PBS\u2019s address for that report"},
+        "Pakistan Bureau of Statistics, Monthly Review on Price Indices, annexure of average monthly prices "
+        "of non-index essential items by city, 2019 and July 2025 to October 2026",
+        f"SELECT * FROM '{f.as_posix()}'",
+        unit="Rs per stated unit (nominal)",
+    )
+
+
 def finalise_catalog(tables, con):
     """Stamp shelf, licence, provenance, span, keys and sample rows onto each
     table entry (in place) and return the samples dict. Fails on a table the

@@ -83,8 +83,11 @@
         dek: 'Consumer price inflation, its components, and the gap between town and country.',
         cards: ['sec-cpi', 'sec-food'] },
       { k: 'cityprices', label: 'City prices',
-        dek: 'What 51 essentials cost in 17 cities every month since January 2020, from flour and onions to petrol, beside the national average.',
-        cards: ['sec-cityprices'] },
+        dek: 'What 51 essentials cost in 17 cities every month since January 2020, from flour and onions to petrol; and cement and fertiliser prices.',
+        cards: ['sec-cityprices', 'sec-materials'] },
+      { k: 'labour', label: 'Labour market',
+        dek: 'Daily wage rates for masons, labourers, plumbers, painters and electricians in 17 cities.',
+        cards: ['sec-wages'] },
       { k: 'rates', label: 'Interest rates',
         dek: 'The policy rate, the interbank curve, and what banks pay depositors and charge borrowers.',
         cards: ['sec-policy', 'sec-kibor', 'sec-spread'] },
@@ -306,7 +309,7 @@
       if (theme === 'Prices & money' && M && M.cpi_nat) {
         var c = M.cpi_nat, lc = c[c.length - 1];
         if (lc) return { n: lc[1].toFixed(1) + '%', u: 'inflation, ' + mon(lc[0]),
-          p: 'Consumer prices on a year earlier; what essentials cost in 17 cities; the policy rate and what banks charge; money and bad loans; farm credit; the rupee.',
+          p: 'Consumer prices on a year earlier; what essentials and a day’s labour cost in 17 cities; the policy rate and what banks charge; money and bad loans; farm credit; the rupee.',
           spark: c.map(function (d) { return d[1]; }), zero: true, span: mon(c[0][0]) + ' to ' + mon(lc[0]) };
       }
       if (theme === 'External' && M && M.res_sbp) {
