@@ -2,6 +2,7 @@
 # Put the hosted connector on Fly.io, or update it after a data release.
 #   connector/deploy_fly.sh --check    gather and check the files; send nothing
 #   connector/deploy_fly.sh            the same, then deploy
+# .github/workflows/connector.yml runs this on every data release; run it by hand only if that is not working.
 # Needs flyctl, signed in (fly auth login), and the app created once (fly apps create pakistan-data-atlas).
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"; repo="$(dirname "$here")"
@@ -22,6 +23,6 @@ if bad:
 print(f"Ready: {len(cat['tables'])} tables, data built {cat['generated']}, {sum(f.stat().st_size for f in d.iterdir()) / 1e6:.0f} MB")
 PY
 [ "${1:-}" = "--check" ] && exit 0
-command -v fly >/dev/null || { echo "flyctl is not installed: brew install flyctl"; exit 1; }
+fly="$(command -v fly || command -v flyctl)" || { echo "flyctl is not installed: brew install flyctl"; exit 1; }
 cd "$stage"
-fly deploy --remote-only --ha=false
+"$fly" deploy --remote-only --ha=false

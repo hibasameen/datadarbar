@@ -6,7 +6,7 @@ figures and run SQL against the same Parquet files and `catalog.json` that
 `/query.html` uses. There is no model on our side: the user's own assistant does the reasoning.
 
 Live at `https://mcp.adaad.org/mcp` (Fly.io, since 2026-12-25), serving its own copy of the
-warehouse. Redeploy it after every data release: see [On Fly.io](#on-flyio).
+warehouse. It redeploys itself after every data release: see [On Fly.io](#on-flyio).
 
 ## Install
 
@@ -145,8 +145,9 @@ claude mcp add --transport http pakistan-data-atlas http://127.0.0.1:8080/mcp
 docker build -f connector/Dockerfile -t atlas-connector .         # from the repo root
 ```
 
-The image carries its own copy of `app/data/warehouse`, so it puts no load on the site; redeploy it with each data
-release. It fits a 512 MB instance (about 130 MB idle, under 400 MB in normal use).
+The image carries its own copy of `app/data/warehouse`, so it puts no load on the site
+and has to be redeployed with each data release. It fits a 512 MB instance (about 130 MB idle, under
+400 MB in normal use).
 
 | Limit | Default | Setting |
 |---|---|---|
@@ -179,12 +180,21 @@ fly auth signup                          # or: fly auth login
 fly apps create pakistan-data-atlas      # if the name is taken, pick another and change `app` in fly.toml
 ```
 
-Then, now and after every data release:
+After that it deploys itself. `.github/workflows/connector.yml` runs when a merge to `main` changes
+`app/data/warehouse` or `connector`: it runs the tests, deploys, then checks that the live server carries the new
+release. It needs a Fly token, limited to this app, in the repository secret `FLY_API_TOKEN`:
+
+```bash
+fly tokens create deploy -a pakistan-data-atlas -x 8760h    # good for a year; make a new one before it runs out
+```
+
+Paste the whole of what it prints into GitHub: Settings, Secrets and variables, Actions, New repository secret.
+To deploy without a data change, use Run workflow on the repository's Actions page. By hand, from an up-to-date `main`:
 
 ```bash
 connector/deploy_fly.sh --check          # gathers and checks the files, sends nothing
 connector/deploy_fly.sh                  # deploys
-python3 connector/check_hosted.py https://mcp.adaad.org
+python3 connector/check_hosted.py https://mcp.adaad.org --expect app/data/warehouse/catalog.json
 ```
 
 The last line of the check matters most after a first deploy: it fails if `ATLAS_PROXY_HOPS` is wrong for the host.

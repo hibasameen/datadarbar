@@ -2,7 +2,9 @@
 """Check a running hosted connector from outside:  python3 connector/check_hosted.py https://mcp.adaad.org
 
 Asks real questions, confirms it refuses what it should, then sends about 150 quick requests with forged addresses to
-confirm the per-caller limit holds. That last step uses up your own allowance for a minute."""
+confirm the per-caller limit holds. That last step uses up your own allowance for a minute.
+
+Add --expect app/data/warehouse/catalog.json to confirm the server carries that release and not an older one."""
 import json
 import sys
 import time
@@ -38,6 +40,11 @@ def check(label, ok, detail=""):
 
 info = json.loads(urllib.request.urlopen(urllib.request.Request(base + "/health", headers={"user-agent": "atlas-check"}), timeout=40).read())
 check("server is up", info.get("connector") == "/mcp", f"{info.get('tables')} tables, data built {info.get('data_built')}")
+if "--expect" in sys.argv:
+    with open(sys.argv[sys.argv.index("--expect") + 1], encoding="utf-8") as f:
+        want = json.load(f)
+    check("carries this release", (info.get("tables"), info.get("data_built")) == (len(want["tables"]), want["generated"]),
+          f"expected {len(want['tables'])} tables, data built {want['generated']}")
 check("lists its 7 tools", len(call()[1]["result"]["tools"]) == 7)
 t = time.time()
 rows = tool("compare_districts", group_key="literacy", indicator="literacy_ratio_female", limit=3).get("rows", [])
