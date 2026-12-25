@@ -1,0 +1,54 @@
+name: Deploy hosted connector
+
+# mcp.adaad.org carries its own copy of the warehouse, so it is redeployed whenever the data or the
+# connector changes on main. Needs the repository secret FLY_API_TOKEN: see connector/README.md.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/data/warehouse/**'
+      - 'connector/**'
+      - '!connector/**/*.md'
+      - '.github/workflows/connector.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time. A newer push waits for the running one and replaces any that was already waiting.
+concurrency:
+  group: connector
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check that the Fly token is set
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: |
+          [ -n "$FLY_API_TOKEN" ] || { echo "::error::FLY_API_TOKEN is not set. See 'On Fly.io' in connector/README.md."; exit 1; }
+
+      # The image's own Python and pinned packages, so the tests run what will be deployed.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test the connector against this warehouse
+        run: |
+          python -m pip install --quiet --require-hashes -r connector/requirements.txt
+          python -m pip install --quiet pytest
+          python -m pytest -q connector
+
+      - uses: superfly/flyctl-actions/setup-flyctl@ed8efb33836e8b2096c7fd3ba1c8afe303ebbff1 # 1.6
+      - name: Deploy
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: connector/deploy_fly.sh
+
+      - name: Check the live connector
+        run: python connector/check_hosted.py https://mcp.adaad.org --expect app/data/warehouse/catalog.json
