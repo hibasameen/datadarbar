@@ -645,7 +645,7 @@ function cityCard(o) {
     if (!want) { if (!isDefault()) pick = o.cities.slice(); }
     else if (!same(pick, want)) pick = want.slice(0, CITY_MAX);
   }
-  return { draw, csv, init, toHash, fromHash };
+  return { draw, csv, init, toHash, fromHash, ready: () => !!P };
 }
 const CITY_CARDS = {
   cityprices: cityCard({ name: 'cityprices', file: 'data/city_prices.js', data: () => window.DD_CITY_PRICES, first: '01',
@@ -1275,7 +1275,8 @@ function initCsv() {
     .on('click', function () {
     const f = CSV[this.dataset.csv]; if (!f) return;
     const card = this.closest('.card');
-    if (this.dataset.csv === 'cityprices' && !CP) return;     // still loading
+    const city = CITY_CARDS[this.dataset.csv];
+    if (city && !city.ready()) return;                        // still loading
     const [name, rows, view] = f(); downloadCSV(name, rows, card && card.id, view);
   });
 }
