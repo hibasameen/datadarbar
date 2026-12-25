@@ -3146,7 +3146,15 @@ def register_city_prices(register):
             "means 3 per cent). Gas charges are an administered tariff, the same in every city: the "
             "series steps from Rs 295 to Rs 1,711 between October and December 2023, and the November "
             "2023 report words the item differently (\u201cGas Charges for Q1\u201d), which is kept as "
-            "its own item_id. Prices are nominal.",
+            "its own item_id. PBS later revised the national averages for July 2020, October 2022 and "
+            "April 2025, and this table keeps every figure as first published. For most items, "
+            "therefore, national_mom_pct in August 2020, November 2022 and May 2025, and "
+            "national_yoy_pct in July 2021, October 2023 and April 2026, do not match a change "
+            "calculated from national_average_price_pkr. June 2025 is less certain than the other "
+            "months: PBS\u2019s file is no longer available, so its prices were recovered from a search "
+            "index\u2019s text of it. All 51 national averages agree with PBS\u2019s July 2025 report, but "
+            "only 254 of the month\u2019s 863 city prices could be checked against another copy. "
+            "Prices are nominal.",
             {"month": "calendar month, YYYY-MM",
              "item_id": "basket and item number, e.g. 2015-16-01; identifies the item within its basket",
              "basket": "2007-08 (months in 2019) or 2015-16 (from January 2020)",
