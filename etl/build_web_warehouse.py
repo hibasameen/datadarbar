@@ -3115,6 +3115,80 @@ def register_econ_census_2023(register):
         )
 
 
+def register_city_prices(register):
+    """PBS monthly city prices of essential items, built by etl/city_prices/build.py from the
+    extract in raw_data/pbs_spi_full_series_2019_2026. Added with catalog_merge.py city_prices."""
+    common = ("Each month PBS prints the average retail price of the items in its Sensitive Price "
+              "Indicator basket in 17 cities: Islamabad, Rawalpindi, Gujranwala, Sialkot, Lahore, "
+              "Faisalabad, Sargodha, Multan, Bahawalpur, Karachi, Hyderabad, Sukkur, Larkana, Peshawar, "
+              "Bannu, Quetta and Khuzdar. This is every month from January 2019 to October 2026, read "
+              "from the annexure PBS published with each month\u2019s price release (for older months, "
+              "from archived copies of the same PBS files; source_url gives PBS\u2019s own address). "
+              "These are prices in rupees for a stated unit, not index numbers: they are not the weekly "
+              "SPI or the CPI. There are two baskets. January to December 2019 is the 53-item basket on "
+              "the 2007-08 base; from January 2020 it is the 51-item basket on the 2015-16 base. An "
+              "item_id carries its basket, because specifications and package sizes change between "
+              "them (wheat flour 10 kg then 20 kg, cooking oil 2.5 litres then 5, tea 200 g then 190 g), "
+              "so a series is one item_id in one city; do not join across the break on the commodity "
+              "name. Wheat and kerosene are in the older basket only. ")
+    f = OUT / "city_prices_monthly.parquet"
+    if f.exists():
+        register(
+            "city_prices_monthly",
+            "Monthly average retail prices of about 50 essential items in 17 cities, January 2019 to "
+            "October 2026, with PBS\u2019s national average and its change on the month and the year.",
+            common + "One row per month, item and city: 81,906 rows, of which 266 have no price because "
+            "PBS left the cell blank (price_status says so; nothing is interpolated). Most blanks are "
+            "IRRI rice in Sialkot, Gujranwala and Lahore, and assorted items in Khuzdar. The national "
+            "average and its percentage changes are PBS\u2019s own figures copied from each report and "
+            "repeat on every city row of an item and month; they are not the mean of the city prices "
+            "shown, so do not sum or re-average them across cities. Percentages are in per cent (3.00 "
+            "means 3 per cent). Gas charges are an administered tariff, the same in every city: the "
+            "series steps from Rs 295 to Rs 1,711 between October and December 2023, and the November "
+            "2023 report words the item differently (\u201cGas Charges for Q1\u201d), which is kept as "
+            "its own item_id. Prices are nominal.",
+            {"month": "calendar month, YYYY-MM",
+             "item_id": "basket and item number, e.g. 2015-16-01; identifies the item within its basket",
+             "basket": "2007-08 (months in 2019) or 2015-16 (from January 2020)",
+             "commodity": "short item name; a grouping only, not a key across baskets",
+             "description": "the item as PBS specifies it",
+             "unit": "the unit or package the price is for",
+             "city": "one of PBS\u2019s 17 cities", "province": "province or territory of the city (added by Pakistan Data Atlas)",
+             "price_pkr": "average price in the city for the month, rupees; null where PBS printed none",
+             "price_status": "reported, or not_reported_by_pbs",
+             "national_average_price_pkr": "PBS\u2019s national average price for the item and month; the same on every city row",
+             "national_mom_pct": "PBS\u2019s change in the national average on the previous month, per cent",
+             "national_yoy_pct": "PBS\u2019s change in the national average on the same month a year earlier, per cent",
+             "source_item_number": "the item\u2019s serial number in that month\u2019s annexure",
+             "source_id": "the report the row was read from, PBS-YYYY-MM",
+             "source_url": "PBS\u2019s address for that report"},
+            "Pakistan Bureau of Statistics, Monthly Review on Price Indices, annexure of average "
+            "monthly prices of SPI items by city, January 2019 to October 2026; extracted 10 November 2026",
+            f"SELECT * FROM '{f.as_posix()}'",
+            unit="Rs per stated unit (nominal); changes in per cent",
+        )
+    f = OUT / "city_price_items.parquet"
+    if f.exists():
+        register(
+            "city_price_items",
+            "The items priced in city_prices_monthly: what each is, its unit, its basket and the months "
+            "and cities it covers.",
+            common + "One row per item_id: 53 in the 2007-08 basket and 52 in the 2015-16 basket (its 51 "
+            "items, with gas charges under two wordings). Use it to choose a series and to see where "
+            "an item\u2019s unit differs between baskets before comparing 2019 with later years.",
+            {"item_id": "basket and item number", "basket": "2007-08 or 2015-16",
+             "commodity": "short item name", "description": "the item as PBS specifies it",
+             "unit": "the unit or package the price is for",
+             "first_month": "first month the item appears, YYYY-MM", "last_month": "last month it appears",
+             "months": "number of months with a row", "cities": "number of cities with a row",
+             "prices_published": "city-month prices PBS printed",
+             "prices_blank": "city-month cells PBS left blank"},
+            "Pakistan Bureau of Statistics, Monthly Review on Price Indices, annexure of average "
+            "monthly prices of SPI items by city; item list compiled by Pakistan Data Atlas",
+            f"SELECT * FROM '{f.as_posix()}'",
+        )
+
+
 def finalise_catalog(tables, con):
     """Stamp shelf, licence, provenance, span, keys and sample rows onto each
     table entry (in place) and return the samples dict. Fails on a table the
