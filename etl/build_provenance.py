@@ -202,6 +202,12 @@ CHARTS = {
          'month-end deflated by the GDP deflator, interpolated between '
          'fiscal-year midpoints, into the rupees of the latest complete fiscal '
          'year.'),
+ 'sec-agricredit': dict(table='agri_credit_district',
+    publication='Agriculture Credit Data, district-wise',
+    selection='bank credit disbursed in full fiscal years, 2007-08 to 2023-24, summed over districts',
+    note='Nominal unless Real is chosen; Real uses the GDP deflator. SBP did not '
+         'publish 2022-23 by district. Microfinance is not included. Holding '
+         'sizes (subsistence, economic, above economic) are SBP’s classes.'),
  'sec-npl': dict(table='sbp_observations', publication='Segment-wise advances and non-performing loans',
     selection='NPLs as a share of gross advances',
     note='The series ends June 2025.'),
@@ -634,6 +640,7 @@ PUBLISHER = {
     'mineral_extraction': 'Pakistan Bureau of Statistics, via the Finance Division',
     'crop_prices_wholesale': 'Ministry of National Food Security and Research',
     'city_prices_monthly': 'Pakistan Bureau of Statistics',
+    'agri_credit_district': 'State Bank of Pakistan',
     'emissions_national_sector': 'PakEmis (Pakistan Air Quality Initiative)',
 }
 
