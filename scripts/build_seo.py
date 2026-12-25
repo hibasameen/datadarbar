@@ -63,6 +63,8 @@ DATASET_NAMES = {
     "agri_census_2010_tables": "Pakistan Agricultural Census 2010, index of tables and columns",
     "agri_credit_district": "Pakistan agricultural credit by district, 2007 to 2024 (State Bank of Pakistan)",
     "agri_credit_long": "Pakistan district agricultural credit, every published cell (State Bank of Pakistan)",
+    "city_prices_monthly": "Pakistan monthly prices of essential items in 17 cities, 2019 to 2026",
+    "city_price_items": "Pakistan city price items: specifications, units and coverage",
     "econ_census_2023_district": "Pakistan establishments and workforce by district (Economic Census 2023)",
     "econ_census_2023_psic": "Pakistan establishments and workforce by industry and district (Economic Census 2023)",
     "econ_census_2023_unit_type": "Pakistan shops, factories, schools and other establishments by district (Economic Census 2023)",

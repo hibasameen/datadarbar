@@ -89,6 +89,8 @@ KIND = {
     'gdp_indicators': 'economy',
     'gva_by_activity_annual': 'economy',
     'gva_by_activity_quarterly': 'economy',
+    'city_prices_monthly': 'economy',
+    'city_price_items': 'economy',
     'lsm_qim': 'economy',
     'lsm_sector_indices': 'economy',
     'trade_hs8': 'economy',
@@ -304,6 +306,8 @@ LICENCE = {
     'ljcp_court_districts': (['gov-unlicensed'], 'Law & Justice Commission of Pakistan.'),
     'ljcp_judges_province': (['gov-unlicensed'], 'Law & Justice Commission of Pakistan.'),
     'ljcp_judicial_strength': (['gov-unlicensed'], 'Law & Justice Commission of Pakistan.'),
+    'city_prices_monthly': (['pbs-open'], 'PBS\u2019s monthly city prices, read from its price annexures by Pakistan Data Atlas.'),
+    'city_price_items': (['pbs-open'], 'PBS\u2019s item specifications; the coverage counts are Pakistan Data Atlas\u2019s.'),
     'lsm_qim': (['pbs-open'], ''),
     'lsm_sector_indices': (['pbs-open'], ''),
     'mouza_crosswalk': (['pbs-open', 'cc-by-4.0'], 'geoBoundaries ADM3 is CC BY 4.0.'),
@@ -404,6 +408,12 @@ PROVENANCE = {
                              ['farm_disbursed_mn', 'nonfarm_disbursed_mn', 'farm_outstanding_mn',
                               'nonfarm_outstanding_mn', 'farm_borrowers', 'nonfarm_borrowers',
                               'district_code', 'district']),
+    'city_prices_monthly': ('published', 'PBS\u2019s prices and national averages as printed in each month\u2019s '
+                            'annexure; blanks are kept and nothing is interpolated. The province column '
+                            'is added.', ['province']),
+    'city_price_items': ('mixed', 'Item names, specifications and units are PBS\u2019s; the months, cities '
+                         'and counts are tallied from city_prices_monthly.',
+                         ['first_month', 'last_month', 'months', 'cities', 'prices_published', 'prices_blank']),
     'econ_census_2023_psic': ('published', 'PBS\u2019s Tables 1 and 3, joined on the PSIC code; no figure is '
                               'changed. The section letter is added.', ['psic_section']),
     'econ_census_2023_unit_type': ('published', 'PBS\u2019s Tables 2 and 4, joined on its unit-type code; no '

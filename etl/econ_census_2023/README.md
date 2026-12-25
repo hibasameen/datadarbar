@@ -36,6 +36,19 @@ Each such row carries a `note` in `econ_census_2023_psic`.
 - Table 1 and Table 3 agree in 1,869 of the 1,870 district-section rows both print; Tables 2 and 4 differ in
   14 of 2,788.
 
+## Against PBS's national tables (2026-12-20)
+- Province totals of establishments and workforce equal PBS's national Table 7 in all four provinces, and the
+  size split equals Table 9. Pakistan's 7,142,941 and 25,344,121 are these four plus Islamabad (86,154 and
+  621,514), which has no district workbook.
+- Punjab by PSIC section equals PBS's Table 2 in every row, workforce included.
+- Jails (unit-type code 5) have a row in Table 7 (168 establishments, 26,253 workers in the four provinces) and
+  none in the district workbooks. The district "Others" exceeds Table 7's by the jail figures, exactly in Punjab
+  and Balochistan and to within 2 establishments and 610 workers in Sindh and Khyber Pakhtunkhwa, so jails sit
+  in "Others" and cannot be split out by district.
+- Two places where PBS's province table and district workbooks differ: Table 7 has 17 more old homes and 17
+  fewer retail shops in Balochistan, and 2 fewer Shop Production and 2 more Others-plus-jails in Sindh.
+- An independent re-read of the 15 workbooks reproduces all 505 district blocks.
+
 ## The map
 The `econCensus` group in Places (built by `load_economic_census` in `etl/build_dataset.py`) reads Table 1 from
 the same workbooks and carries the same totals, "Others" included: Attock is 68,514 in both. Its sector shares
