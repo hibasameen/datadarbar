@@ -3,12 +3,12 @@
 <meta name="theme-color" content="#0c3a1e"/>
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg"/><link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png"/><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="stylesheet" href="assets/css/shell.css?v=0387833e"/>
-<link rel="stylesheet" href="assets/css/explorer.css?v=0387833e"/>
-<link rel="stylesheet" href="assets/css/charts.css?v=0387833e"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="stylesheet" href="assets/css/shell.css?v=ae2be040"/>
+<link rel="stylesheet" href="assets/css/explorer.css?v=ae2be040"/>
+<link rel="stylesheet" href="assets/css/charts.css?v=ae2be040"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<script src="assets/js/d3.v7.min.js?v=0387833e"></script>
-<script src="assets/js/palette.js?v=0387833e"></script><!-- SEO:START -->
+<script src="assets/js/d3.v7.min.js?v=ae2be040"></script>
+<script src="assets/js/palette.js?v=ae2be040"></script><!-- SEO:START -->
 <title>Pakistan GDP, Trade, Inflation &amp; Budget Data — Pakistan Data Atlas</title>
 <meta name="description" content="Pakistan&#x27;s economy in one place: GDP and sector shares since 1951, large-scale manufacturing, the federal budget, exports and imports by product and partner, the rupee, inflation, interest rates, remittances, the external balance, money and public finances since 1950, mining, crop prices and greenhouse gas emissions, and Pakistan beside its peers.">
 <link rel="canonical" href="https://atlas.adaad.org/finance.html">
@@ -284,13 +284,41 @@
   <h2>What essentials cost, city by city <span class="unit">— average retail price, rupees</span></h2>
   <div class="desc">Pick an item, then compare up to six cities with the national average, or rank all 17 for the latest month.</div>
   <div class="controls">
-   <div class="select-wrap" style="width:250px;max-width:100%"><select id="cityItem" aria-label="Item"></select><svg class="select-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"/></svg></div>
-   <div class="seg" id="cityView"><button data-cv="time" class="on">Over time</button><button data-cv="rank">City ranking</button></div>
-   <div class="seg" id="cityPrice"><button data-cr="nom" class="on">Nominal</button><button data-cr="real">Real</button></div>
+   <div class="select-wrap" style="width:250px;max-width:100%"><select class="cc-item" aria-label="Item"></select><svg class="select-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"/></svg></div>
+   <div class="seg cc-view"><button data-v="time" class="on">Over time</button><button data-v="rank">City ranking</button></div>
+   <div class="seg cc-price"><button data-v="nom" class="on">Nominal</button><button data-v="real">Real</button></div>
   </div>
   <div class="chips" id="chips-cityprices"></div>
   <div id="chCityprices"></div>
   <div class="src">Pakistan Bureau of Statistics, average monthly prices of the items in its Sensitive Price Indicator basket, as first published.</div>
+ </div>
+
+ <div class="card" data-topic="prices" id="sec-materials">
+  <button class="csvbtn" data-csv="materials">CSV</button>
+  <h2>Cement and fertiliser prices <span class="unit">— average retail price, rupees</span></h2>
+  <div class="desc">A 50 kg bag of cement or of eight kinds of fertiliser. PBS prices fertiliser only in some of its 17 cities, and never in Karachi, Islamabad or Sialkot.</div>
+  <div class="controls">
+   <div class="select-wrap" style="width:290px;max-width:100%"><select class="cc-item" aria-label="Item"></select><svg class="select-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"/></svg></div>
+   <div class="seg cc-view"><button data-v="time" class="on">Over time</button><button data-v="rank">City ranking</button></div>
+   <div class="seg cc-price"><button data-v="nom" class="on">Nominal</button><button data-v="real">Real</button></div>
+  </div>
+  <div class="chips" id="chips-materials"></div>
+  <div id="chMaterials"></div>
+  <div class="src">Pakistan Bureau of Statistics, average monthly prices of non-index essential items.</div>
+ </div>
+
+ <div class="card" data-topic="prices" id="sec-wages">
+  <button class="csvbtn" data-csv="wages">CSV</button>
+  <h2>What building workers are paid <span class="unit">— daily wage, rupees</span></h2>
+  <div class="desc">The going daily rate for hired building workers in 17 cities, by trade; electricians are paid per wiring point. It is a rate for a day worked, not what workers earn in a month.</div>
+  <div class="controls">
+   <div class="select-wrap" style="width:250px;max-width:100%"><select class="cc-item" aria-label="Trade"></select><svg class="select-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="6 9 12 15 18 9"/></svg></div>
+   <div class="seg cc-view"><button data-v="time" class="on">Over time</button><button data-v="rank">City ranking</button></div>
+   <div class="seg cc-price"><button data-v="nom" class="on">Nominal</button><button data-v="real">Real</button></div>
+  </div>
+  <div class="chips" id="chips-wages"></div>
+  <div id="chWages"></div>
+  <div class="src">Pakistan Bureau of Statistics, average monthly prices of non-index essential items.</div>
  </div>
 
  <div class="card" data-topic="rates" id="sec-policy">
@@ -553,30 +581,30 @@
 </main>
 </div>
 <div class="tip" id="tip"></div>
-<script src="data/macro_data.js?v=0387833e"></script>
-<script src="data/growth_data.js?v=0387833e"></script>
-<script src="data/structure_data.js?v=0387833e"></script>
-<script src="data/money_data.js?v=0387833e"></script>
-<script src="data/history_data.js?v=0387833e"></script>
-<script src="data/resources_data.js?v=0387833e"></script>
-<script src="data/migration_data.js?v=0387833e"></script>
-<script src="data/recon_data.js?v=0387833e"></script>
-<script src="data/agri_credit.js?v=0387833e"></script>
-<script src="data/deflator_data.js?v=0387833e"></script>
-<script src="assets/js/deflate.js?v=0387833e"></script>
-<script src="data/provenance.js?v=0387833e"></script>
-<script src="data/trade_data.js?v=0387833e"></script>
-<script src="assets/js/provenance.js?v=0387833e"></script>
-<script src="assets/js/econ_data.js?v=0387833e"></script>
-<script src="assets/js/econ-shell.js?v=0387833e"></script>
-<script type="module" src="assets/js/finance.js?v=0387833e"></script>
-<script type="module" src="assets/js/money.js?v=0387833e"></script>
-<script type="module" src="assets/js/trade.js?v=0387833e"></script>
-<script src="assets/js/explorer.js?v=0387833e"></script>
-<script src="assets/js/economy-nav.js?v=0387833e"></script>
-<script src="assets/js/shell.js?v=0387833e"></script>
-<script src="assets/js/modals.js?v=0387833e"></script>
-<script src="assets/js/analytics.js?v=0387833e"></script>
+<script src="data/macro_data.js?v=ae2be040"></script>
+<script src="data/growth_data.js?v=ae2be040"></script>
+<script src="data/structure_data.js?v=ae2be040"></script>
+<script src="data/money_data.js?v=ae2be040"></script>
+<script src="data/history_data.js?v=ae2be040"></script>
+<script src="data/resources_data.js?v=ae2be040"></script>
+<script src="data/migration_data.js?v=ae2be040"></script>
+<script src="data/recon_data.js?v=ae2be040"></script>
+<script src="data/agri_credit.js?v=ae2be040"></script>
+<script src="data/deflator_data.js?v=ae2be040"></script>
+<script src="assets/js/deflate.js?v=ae2be040"></script>
+<script src="data/provenance.js?v=ae2be040"></script>
+<script src="data/trade_data.js?v=ae2be040"></script>
+<script src="assets/js/provenance.js?v=ae2be040"></script>
+<script src="assets/js/econ_data.js?v=ae2be040"></script>
+<script src="assets/js/econ-shell.js?v=ae2be040"></script>
+<script type="module" src="assets/js/finance.js?v=ae2be040"></script>
+<script type="module" src="assets/js/money.js?v=ae2be040"></script>
+<script type="module" src="assets/js/trade.js?v=ae2be040"></script>
+<script src="assets/js/explorer.js?v=ae2be040"></script>
+<script src="assets/js/economy-nav.js?v=ae2be040"></script>
+<script src="assets/js/shell.js?v=ae2be040"></script>
+<script src="assets/js/modals.js?v=ae2be040"></script>
+<script src="assets/js/analytics.js?v=ae2be040"></script>
 <!-- dd:footer -->
 <footer class="site-footer">
   <span>&copy; 2026 Hiba Sameen &middot; Pakistan Data Atlas, formerly Data Darbar</span><span class="footer-sep">&middot;</span><span>Data: <a href="https://www.pbs.gov.pk/" target="_blank" rel="noopener">Pakistan Bureau of Statistics</a>, <a href="https://www.sbp.org.pk/" target="_blank" rel="noopener">State Bank of Pakistan</a> and the sources <a href="about.html#acknowledgements">acknowledged</a></span><span class="footer-sep">&middot;</span><span>Code: <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT Licence</a> &middot; Derived data: <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> unless <a href="datasets/#licences">stated otherwise</a></span><span class="footer-sep">&middot;</span><span><a href="datasets/">Data Catalogue</a> &middot; <a href="districts/">District Profiles</a> &middot; <a href="methods.html">Methods</a> &middot; <a href="https://adaad.org/" target="_blank" rel="noopener">Adaad</a> &middot; <a href="https://aiwan.adaad.org/" target="_blank" rel="noopener">Aiwan-e-Jamhoor</a></span>

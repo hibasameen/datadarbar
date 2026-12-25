@@ -181,6 +181,23 @@ CHARTS = {
          'national averages; these are as first published. June 2025 was '
          'recovered from a search index of PBS’s file, which is no longer '
          'available.'),
+ 'sec-materials': dict(table='city_wages_materials_monthly',
+    publication='Monthly Review on Price Indices, average monthly prices of non-index essential items by city',
+    selection='cement and eight fertilisers in 17 cities, 20 months between January 2019 and October 2026',
+    note='PBS prints these on a sheet that is in only some of the monthly files we hold: six months of 2019, and July 2025 to October 2026 except November 2025 and March 2026. '
+         'Dotted lines cross the missing months. '
+         'PBS’s national average is over the cities it prices, as few as seven '
+         'for some fertilisers. Nominal unless Real is chosen; Real deflates '
+         'each month by the GDP deflator.'),
+ 'sec-wages': dict(table='city_wages_materials_monthly',
+    publication='Monthly Review on Price Indices, average monthly prices of non-index essential items by city',
+    selection='daily wage rates of five building trades in 17 cities, 20 months between January 2019 and October 2026',
+    note='PBS prints these on a sheet that is in only some of the monthly files we hold: six months of 2019, and July 2025 to October 2026 except November 2025 and March 2026. '
+         'Dotted lines cross the missing months. '
+         'PBS averaged the cities with a simple mean in 2019 and uses a '
+         'geometric mean now, which is 1 to 2 per cent lower for wages. '
+         'Nominal unless Real is chosen; Real deflates each month by the GDP '
+         'deflator.'),
  'sec-policy': dict(table='sbp_observations', publication='Structure of interest rates',
     selection='the policy (target) rate',
     note='The policy rate proper begins in May 2015; before that the reverse '
@@ -641,6 +658,7 @@ PUBLISHER = {
     'crop_prices_wholesale': 'Ministry of National Food Security and Research',
     'city_prices_monthly': 'Pakistan Bureau of Statistics',
     'agri_credit_district': 'State Bank of Pakistan',
+    'city_wages_materials_monthly': 'Pakistan Bureau of Statistics',
     'emissions_national_sector': 'PakEmis (Pakistan Air Quality Initiative)',
 }
 

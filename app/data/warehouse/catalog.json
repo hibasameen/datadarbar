@@ -2993,6 +2993,125 @@
    ]
   },
   {
+   "name": "city_wages_materials_monthly",
+   "file": "city_wages_materials_monthly.parquet",
+   "bytes": 17626,
+   "rows": 5304,
+   "description": "Daily wages of masons, labourers and other building workers, and prices of cement, fertilisers and CNG, in 17 cities: six months of 2019 and most months from July 2025 to October 2026.",
+   "notes": "Beside the basket in city_prices_monthly, PBS prints a sheet of “non-index essential items” with its monthly price release. This is that sheet from every release we hold that contains it: January, March, April, May, June and September 2019, and July 2025 to October 2026 except November 2025 and March 2026. The 20 months are not a continuous series: nothing is known here about October 2019 to June 2025, so do not interpolate or calculate annual growth across the gap as if it were. One row per month, item and city: 5,304 rows, of which 3,996 have a price. PBS prints no price where an item is not collected (fertilisers are never priced in Islamabad, Sialkot or Karachi), and price_status says so. Wages are what PBS records as the daily rate for hired building workers, not average earnings, and say nothing about days worked; the electrician’s charge is per wiring point, not per day. An item_id is the same in 2019 and 2025-26 only where PBS’s specification is: carpenter and Kissan urea are in 2019 only, painter and “other urea” from 2025 only, and CNG is per kg in 2019 but per kg or litre, differing by city, from 2025, so do not average CNG across cities. PBS printed no city price for powdered single super phosphate or triple super phosphate. The national average is PBS’s own and repeats on every city row; it is the simple mean of the cities priced in 2019 and their geometric mean from 2025, which is 1 to 2 per cent lower for wages, and it rests on as few as 7 cities for some fertilisers. Prices are nominal.",
+   "unit": "Rs per stated unit (nominal)",
+   "source": "Pakistan Bureau of Statistics, Monthly Review on Price Indices, annexure of average monthly prices of non-index essential items by city, 2019 and July 2025 to October 2026",
+   "columns": [
+    {
+     "name": "month",
+     "type": "VARCHAR",
+     "description": "calendar month, YYYY-MM"
+    },
+    {
+     "name": "item_id",
+     "type": "VARCHAR",
+     "description": "short item key, the same across periods only where PBS’s specification is the same",
+     "derived": true
+    },
+    {
+     "name": "item_group",
+     "type": "VARCHAR",
+     "description": "Wages, Cement, Fertiliser or Fuel (added by Pakistan Data Atlas)",
+     "derived": true
+    },
+    {
+     "name": "item",
+     "type": "VARCHAR",
+     "description": "short item name (added by Pakistan Data Atlas)",
+     "derived": true
+    },
+    {
+     "name": "description",
+     "type": "VARCHAR",
+     "description": "the item as PBS words it in that month’s sheet"
+    },
+    {
+     "name": "unit",
+     "type": "VARCHAR",
+     "description": "what one price buys: day, wiring point, 50 kg bag, kg, or kg or litre"
+    },
+    {
+     "name": "city",
+     "type": "VARCHAR",
+     "description": "one of PBS’s 17 cities"
+    },
+    {
+     "name": "province",
+     "type": "VARCHAR",
+     "description": "province or territory of the city (added by Pakistan Data Atlas)",
+     "derived": true
+    },
+    {
+     "name": "price_pkr",
+     "type": "DOUBLE",
+     "description": "average price or wage in the city for the month, rupees; null where PBS printed none"
+    },
+    {
+     "name": "price_status",
+     "type": "VARCHAR",
+     "description": "reported, or not_reported_by_pbs"
+    },
+    {
+     "name": "national_average_price_pkr",
+     "type": "DOUBLE",
+     "description": "PBS’s average over the cities priced; the same on every city row"
+    },
+    {
+     "name": "source_item_number",
+     "type": "INTEGER",
+     "description": "the item’s serial number in that month’s sheet"
+    },
+    {
+     "name": "source_id",
+     "type": "VARCHAR",
+     "description": "the report the row was read from, PBS-YYYY-MM"
+    },
+    {
+     "name": "source_url",
+     "type": "VARCHAR",
+     "description": "PBS’s address for that report"
+    }
+   ],
+   "kind": "economy",
+   "licence": {
+    "reuse": "open",
+    "label": "Open",
+    "note": "PBS’s figures, read from its price annexures by Pakistan Data Atlas.",
+    "terms": [
+     {
+      "key": "pbs-open",
+      "name": "PBS open licence",
+      "url": "https://www.pbs.gov.pk/wp-content/uploads/2020/07/policy.pdf",
+      "summary": "PBS Data Dissemination Policy (August 2026), section 9.1: copy, adapt and redistribute, commercially too, acknowledging PBS as the source, marking changes, and not presenting derived figures as official PBS statistics."
+     }
+    ]
+   },
+   "provenance": {
+    "type": "published",
+    "label": "As published",
+    "note": "PBS’s prices and averages as printed; blanks are kept and nothing is interpolated. Item keys, short names, groups and the province are added.",
+    "derived_columns": [
+     "item_id",
+     "item_group",
+     "item",
+     "province"
+    ]
+   },
+   "span": {
+    "column": "month",
+    "from": "2019-01",
+    "to": "2026-10"
+   },
+   "keys": [
+    "province"
+   ]
+  },
+  {
    "name": "climate_district_annual",
    "file": "climate_district_annual.parquet",
    "bytes": 495326,
