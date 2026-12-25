@@ -86,8 +86,7 @@ def card(href, accent, title, desc, stat, links=()):
 
 # Claude's install link: opens its "Add custom connector" box with the name and address filled in.
 # https://claude.com/docs/connectors/building/directory-vs-custom (connect.html carries the same link)
-ADD_TO_CLAUDE = ('https://claude.ai/customize/connectors?modal=add-custom-connector'
-                 '&connectorName=Pakistan%20Data%20Atlas&connectorUrl=https%3A%2F%2Fmcp.adaad.org%2Fmcp')
+ADD_TO_CLAUDE = 'https://claude.ai/directory/pakistan-data-atlas'  # the listing in Claude's directory
 
 
 def shelf(href, title, desc, logo=None):
@@ -170,7 +169,7 @@ def main():
     # The connector: the same warehouse as tools for an assistant. One entry per
     # client, because the install is different in each.
     assistants = '\n'.join([
-        shelf(ADD_TO_CLAUDE, 'Add to Claude', 'One click: opens Claude, ready to confirm',
+        shelf(ADD_TO_CLAUDE, 'Add to Claude', "Opens the Atlas in Claude's directory",
               'claude-logo.svg'),
         shelf('connect.html#chatgpt', 'Add to ChatGPT', 'Copy one address; needs a plan that allows it', 'chatgpt-logo.svg'),
         shelf('connect.html#codex', 'Add to Codex', 'Copy one command', 'codex-logo.svg'),
