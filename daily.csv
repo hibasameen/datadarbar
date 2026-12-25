@@ -1,0 +1,5 @@
+date,metric,count
+2026-12-25,calls:compare_districts,1
+2026-12-25,calls:query_sql,3
+2026-12-25,refused:rate,11
+2026-12-25,requests:tools-list,140
