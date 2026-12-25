@@ -56,6 +56,28 @@
       return;
     }
 
+    // Connector page: which assistant's install step was used.
+    //   connect-<claude|chatgpt|codex|link|ask>-open   a button that opens the assistant
+    //   connect-<...>-copy                             a Copy button (address or command)
+    // The section is the nearest heading above the control. A click shows
+    // intent, not a finished install; the server's own totals are at
+    // mcp.adaad.org/stats.
+    if (page === 'connect') {
+      var ctl = t.closest('[data-copy-prev]') || t.closest('a.dd-about-link[href^="http"]');
+      if (ctl) {
+        var sec = '', el = ctl;
+        while (el && el.parentNode && !(el.parentNode.classList && el.parentNode.classList.contains('method-content'))) el = el.parentNode;
+        for (; el; el = el.previousElementSibling) {
+          if (el.tagName === 'H2' && el.id) { sec = el.id; break; }
+        }
+        if (sec) {
+          var kind = ctl.hasAttribute('data-copy-prev') ? 'copy' : 'open';
+          ev('connect-' + sec + '-' + kind, 'Connector — ' + sec + ' ' + kind);
+        }
+        return;
+      }
+    }
+
     // Per-chart share buttons (trade/finance)
     if (t.closest('.sharebtn')) {
       ev('share-' + page, 'Share — ' + page);

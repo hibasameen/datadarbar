@@ -156,6 +156,48 @@ def test_daily_data_allowance(serve):
     assert not d.spent()
 
 
+def hello(name):
+    return {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
+        "protocolVersion": "2025-06-18", "capabilities": {}, "clientInfo": {"name": name, "version": "1"}}}
+
+
+def test_stats_count_connections_calls_and_refusals_and_nothing_else(serve):
+    u = serve(client_per_min=6)
+    secret = "SELECT 'a question nobody should be able to read back' AS q"
+    assert ask(u + "/mcp", "POST", hello("Claude-AI"))[0] == 200
+    assert ask(u + "/mcp", "POST", hello("claude-ai"))[0] == 200
+    assert ask(u + "/mcp", "POST", hello("Codex MCP Client"))[0] == 200
+    assert ask(u + "/mcp", "POST", LIST)[0] == 200
+    call = {"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": {"name": "query_sql", "arguments": {"sql": secret}}}
+    assert ask(u + "/mcp", "POST", call)[0] == 200
+    assert ask(u + "/mcp", "POST", {**call, "params": {"name": "no_such_tool", "arguments": {}}})[0] == 200
+    assert ask(u + "/mcp", "POST", LIST)[0] == 429  # the seventh in a minute
+    assert ask(u + "/mcp", "POST", b"not json", {"content-type": "text/plain"}.items())[0] == 429
+
+    code, raw = ask(u + "/stats")
+    stats = json.loads(raw)
+    (day, counts), = stats["days"].items()
+    assert code == 200 and day == time.strftime("%Y-%m-%d", time.gmtime()) and stats["started"].endswith("Z")
+    assert counts == {"calls:query_sql": 1, "calls:unknown": 1, "connections:claude-ai": 2,
+                      "connections:codex-mcp-client": 1, "refused:rate": 2, "requests:tools-list": 1}
+    assert b"nobody" not in raw and b"127.0.0.1" not in raw and b"no_such_tool" not in raw
+    assert ask(u + "/stats", "POST", LIST)[0] == 404  # read-only
+
+
+def test_daily_counts_roll_over_and_stay_bounded():
+    now = [0.0]
+    c = h.DailyCounts(keep_days=2, max_keys=3, clock=lambda: now[0])
+    for name in ["a", "b", "c", "d", "e"]:
+        c.add("connections:" + name)
+    assert c.days["1970-01-01"] == {"connections:a": 1, "connections:b": 1, "connections:c": 1, "connections:other": 2}
+    for day in (1, 2):
+        now[0] = day * 86400
+        c.add("calls:query_sql")
+    assert list(c.snapshot()["days"]) == ["1970-01-02", "1970-01-03"]
+    assert h.client_name("  Visual Studio Code/1.2 <script> ") == "visual-studio-code-1.2-script"
+    assert h.client_name(None) == "unnamed" and len(h.client_name("x" * 500)) == 40 and h.client_name({"a": 1}) == "a-1"
+
+
 def test_buckets_refill_and_stay_bounded():
     now = [0.0]
     r = h.RateLimit(60, max_keys=10, clock=lambda: now[0])

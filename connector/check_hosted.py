@@ -46,6 +46,9 @@ check("runs SQL", tool("query_sql", sql="SELECT count(*) AS n FROM mpi_districts
 for label, sql in [("refuses to read files", "SELECT * FROM read_text('/etc/passwd')"), ("refuses changes", "DROP VIEW mpi_districts")]:
     err = tool("query_sql", sql=sql).get("error", "")
     check(label, bool(err) and not err.startswith("HTTP"), err[:60])
+stats = json.loads(urllib.request.urlopen(urllib.request.Request(base + "/stats", headers={"user-agent": "atlas-check"}), timeout=40).read())
+today = stats.get("days", {}).get(time.strftime("%Y-%m-%d", time.gmtime()), {})
+check("counts its use at /stats", today.get("calls:query_sql", 0) >= 3, f"since {stats.get('started')}; these checks are counted too")
 with ThreadPoolExecutor(10) as pool:
     codes = list(pool.map(lambda i: call(headers={"x-forwarded-for": f"198.51.{i // 250}.{i % 250 + 1}",
                                                   "fly-client-ip": f"198.51.100.{i % 250 + 1}"})[0], range(150)))
