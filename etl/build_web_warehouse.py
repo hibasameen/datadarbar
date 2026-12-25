@@ -3093,7 +3093,13 @@ def register_econ_census_2023(register):
             "that \u2018post office\u2019 covers courier and delivery services, public and private, "
             "and that police stations include chowkis and check-posts; \u2018Hospital\u2019 is "
             "printed as \u2018Health Establishments\u2019 in parts of Table 2. Codes 1, 5 and 23 "
-            "are not published.",
+            "are not published. Code 5 is jails: PBS\u2019s national Table 7 gives them a row of "
+            "their own (Punjab 67 establishments and 17,234 workers, Khyber Pakhtunkhwa 28 and "
+            "3,566, Sindh 55 and 4,915, Balochistan 18 and 538) but the district tables print no "
+            "such row. \u2018Others\u2019 here is larger than Table 7\u2019s \u2018Others\u2019 "
+            "by those amounts, exactly in Punjab and Balochistan and to within 2 establishments "
+            "and 610 workers in Sindh and Khyber Pakhtunkhwa, so jails are counted in "
+            "\u2018Others\u2019 and cannot be separated by district.",
             {"province": "province", "district_code": "PBS 2023 district code",
              "district": "district, as the PBS 2023 boundary file names it",
              "unit_type_code": "PBS\u2019s unit-type code (2 to 24)",
