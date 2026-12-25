@@ -29,7 +29,7 @@ already loads (about 15,000 values): 76 years of one temperature measure over
 """
 
 DEFAULT_REVIEW = 'Retain source definition; validate dimensions during implementation'
-DIEM_DS = 'FAO Data in Emergencies (DIEM) household surveys, rounds 2–6; district shares by Data Darbar'
+DIEM_DS = 'FAO Data in Emergencies (DIEM) household surveys, rounds 2–6; district shares by Pakistan Data Atlas'
 DIEM_NOTE = ("concat(households, ' households surveyed in ', round_label, "
              "CASE WHEN note IS NOT NULL THEN '. ' || note END)")
 CLIMATE_DS = 'ERA5-Land (Copernicus C3S) and CHIRPS (UCSB), district means by Adaad'
@@ -144,7 +144,7 @@ GROUPS = [
                           form='Share of area (%)', agg='mean', expr='100 * ws_baseline_share_extremely_high')]),
     # ── emissions ───────────────────────────────────────────────────────────
     dict(group_key='emissions', group_label='Greenhouse gas emissions — PakEmis FY2015-16 to FY2024-25',
-         dataset='PakEmis (Pakistan Air Quality Initiative) release 1.0.0rc68, districts by Data Darbar',
+         dataset='PakEmis (Pakistan Air Quality Initiative) release 1.0.0rc68, districts by Pakistan Data Atlas',
          sub='Emissions', family='Greenhouse gas emissions',
          table='emissions_district_year', year='fy', note_expr='note',
          indicators=[dict(ind='ghg_kt_co2e', label='Greenhouse gas emissions released here (kt CO2e)', dp=0,

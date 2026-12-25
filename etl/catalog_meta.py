@@ -142,7 +142,7 @@ KEY_COLS = ['dds_id', 'tehsil_code', 'dd_id', 'tehsil_id', 'adm3_pcode',
 
 
 # ── licences ────────────────────────────────────────────────────────────────
-# Data Darbar's own work - the cleaning, joins, crosswalks and derived columns -
+# Pakistan Data Atlas's own work - the cleaning, joins, crosswalks and derived columns -
 # is CC BY 4.0. The figures underneath stay under their publisher's terms, and
 # those are not all the same: a table cannot be offered on freer terms than
 # its source allows. Each table names the terms that govern it here, and the
@@ -217,7 +217,7 @@ LICENCES = {
     'fao-fam': dict(
         name='FAO microdata terms (DIEM)', reuse='unstated',
         url='https://microdata.fao.org/index.php/catalog/3032',
-        summary='District shares computed by Data Darbar from FAO’s Data in Emergencies '
+        summary='District shares computed by Pakistan Data Atlas from FAO’s Data in Emergencies '
                 'household microdata. FAO’s terms allow aggregate reporting and forbid '
                 'passing on the household records, which are not published here. No licence '
                 'is stated for estimates like these: cite FAO DIEM and the round.'),
@@ -260,31 +260,31 @@ LICENCE = {
     'census_entities': (['pbs-open'], ''),
     'census_panel_2017': (['pbs-open'], ''),
     'census_panel_2023': (['pbs-open'], ''),
-    'census_panel_1998': (['pbs-open', 'us-gov-pd', 'cc-by-4.0'], 'Tehsil rows come from PBS\u2019s census via the US Census Bureau\u2019s Demobase; the link to the 2023 frame is Data Darbar\u2019s work.'),
-    'census_panel_1951_1981': (['pbs-open', 'cc-by-4.0'], 'The link to the 2023 frame is Data Darbar\u2019s work.'),
-    'census_population_history': (['pbs-open', 'cc-by-4.0'], 'The footprints that hold still across censuses are Data Darbar\u2019s work.'),
+    'census_panel_1998': (['pbs-open', 'us-gov-pd', 'cc-by-4.0'], 'Tehsil rows come from PBS\u2019s census via the US Census Bureau\u2019s Demobase; the link to the 2023 frame is Pakistan Data Atlas\u2019s work.'),
+    'census_panel_1951_1981': (['pbs-open', 'cc-by-4.0'], 'The link to the 2023 frame is Pakistan Data Atlas\u2019s work.'),
+    'census_population_history': (['pbs-open', 'cc-by-4.0'], 'The footprints that hold still across censuses are Pakistan Data Atlas\u2019s work.'),
     'census_series_index': (['pbs-open'], ''),
-    'census_unit_map': (['pbs-open', 'cc-by-4.0'], 'The mapping itself is Data Darbar’s work.'),
+    'census_unit_map': (['pbs-open', 'cc-by-4.0'], 'The mapping itself is Pakistan Data Atlas’s work.'),
     'climate_events': (['ec-reuse'], ''),
     'climate_impacts': (['gov-unlicensed'], 'NDMA situation reports.'),
     'crops_district_fy': (['pbs-open'], ''),
-    'agri_census_2024_district': (['pbs-open'], 'PBS\u2019s weighted estimates; the shares and per-farm rates are Data Darbar\u2019s arithmetic on them.'),
+    'agri_census_2024_district': (['pbs-open'], 'PBS\u2019s weighted estimates; the shares and per-farm rates are Pakistan Data Atlas\u2019s arithmetic on them.'),
     'agri_census_2024_long': (['pbs-open'], ''),
-    'agri_census_2010_district': (['pbs-open'], 'PBS\u2019s figures read from its PDFs; the shares and averages are Data Darbar\u2019s arithmetic on them.'),
-    'agri_census_2010_long': (['pbs-open'], 'PBS\u2019s figures, read from the text of its PDFs by Data Darbar.'),
-    'agri_census_2010_tables': (['pbs-open'], 'PBS\u2019s titles; the column headers are placed by Data Darbar and are a guess.'),
-    'econ_census_2023_district': (['pbs-open'], 'PBS\u2019s printed totals; the comparison across its four tables and the two ratios are Data Darbar\u2019s.'),
-    'econ_census_2023_psic': (['pbs-open'], 'PBS\u2019s figures, read from its Excel workbooks by Data Darbar.'),
-    'econ_census_2023_unit_type': (['pbs-open'], 'PBS\u2019s figures, read from its Excel workbooks by Data Darbar.'),
+    'agri_census_2010_district': (['pbs-open'], 'PBS\u2019s figures read from its PDFs; the shares and averages are Pakistan Data Atlas\u2019s arithmetic on them.'),
+    'agri_census_2010_long': (['pbs-open'], 'PBS\u2019s figures, read from the text of its PDFs by Pakistan Data Atlas.'),
+    'agri_census_2010_tables': (['pbs-open'], 'PBS\u2019s titles; the column headers are placed by Pakistan Data Atlas and are a guess.'),
+    'econ_census_2023_district': (['pbs-open'], 'PBS\u2019s printed totals; the comparison across its four tables and the two ratios are Pakistan Data Atlas\u2019s.'),
+    'econ_census_2023_psic': (['pbs-open'], 'PBS\u2019s figures, read from its Excel workbooks by Pakistan Data Atlas.'),
+    'econ_census_2023_unit_type': (['pbs-open'], 'PBS\u2019s figures, read from its Excel workbooks by Pakistan Data Atlas.'),
     'diaspora_destinations': (['pbs-open'], 'Bureau of Emigration figures as disseminated by PBS.'),
     'diaspora_emigrants_by_skill': (['pbs-open'], 'Bureau of Emigration figures as disseminated by PBS.'),
     'diaspora_emigrants_district': (['pbs-open'], 'Bureau of Emigration figures as disseminated by PBS.'),
     'diaspora_occupations': (['pbs-open'], 'Bureau of Emigration figures as disseminated by PBS.'),
     'diaspora_remittances_monthly': (['pbs-open'], 'Bureau of Emigration figures as disseminated by PBS.'),
-    'district_crosswalk_2017_2023': (['pbs-open', 'cc-by-4.0'], 'The crosswalk is Data Darbar’s work.'),
+    'district_crosswalk_2017_2023': (['pbs-open', 'cc-by-4.0'], 'The crosswalk is Pakistan Data Atlas’s work.'),
     'district_crosswalk_cod_2023': (['cc-by-igo', 'pbs-open', 'cc-by-4.0'],
                                     'COD-AB names, p-codes and polygons are OCHA’s (CC BY-IGO); '
-                                    'the PBS codes are PBS’s; the matching is Data Darbar’s.'),
+                                    'the PBS codes are PBS’s; the matching is Pakistan Data Atlas’s.'),
     'district_indicators': (['pbs-open', 'survey-programmes'],
                             'PBS figures are open; the DHS and MICS estimates follow the survey '
                             'programmes’ terms.'),
@@ -292,7 +292,7 @@ LICENCE = {
     'file_catalog': (['pbs-open', 'gov-unlicensed'], 'Lists PBS and Finance Division files.'),
     'gdp_growth': (['pbs-open'], ''),
     'gdp_indicators': (['pbs-open'], ''),
-    'geography_keys': (['cc-by-4.0'], 'Data Darbar’s measurements of the PBS layers.'),
+    'geography_keys': (['cc-by-4.0'], 'Pakistan Data Atlas’s measurements of the PBS layers.'),
     'gva_by_activity_annual': (['pbs-open'], ''),
     'gva_by_activity_quarterly': (['pbs-open'], ''),
     'health_access_district': (['cc-by-4.0'], 'Malaria Atlas Project and WorldPop, both CC BY 4.0.'),
@@ -309,7 +309,7 @@ LICENCE = {
     'mouza_crosswalk': (['pbs-open', 'cc-by-4.0'], 'geoBoundaries ADM3 is CC BY 4.0.'),
     'mouza_tehsil': (['pbs-open'], ''),
     'mpi_districts': (['pbs-open', 'cc-by-4.0'],
-                      'Computed by Data Darbar from PBS PSLM/HIES microdata.'),
+                      'Computed by Pakistan Data Atlas from PBS PSLM/HIES microdata.'),
     'national_accounts': (['pbs-open'], ''),
     'nepra_disco_annual': (['gov-unlicensed'], 'NEPRA reports.'),
     'nepra_plant_years': (['gov-unlicensed'], 'NEPRA reports.'),
@@ -324,17 +324,17 @@ LICENCE = {
                          'follow the survey programmes.'),
     'police_crime_annual': (['gov-unlicensed'], 'Provincial police returns.'),
     'police_crime_district': (['gov-unlicensed'], 'Provincial police returns.'),
-    'agri_credit_district': (['sbp'], 'SBP\u2019s figures read from its Excel and PDF releases; the totals and the 2023 district codes are Data Darbar\u2019s.'),
-    'agri_credit_long': (['sbp'], 'SBP\u2019s figures, read from its Excel and PDF releases by Data Darbar.'),
+    'agri_credit_district': (['sbp'], 'SBP\u2019s figures read from its Excel and PDF releases; the totals and the 2023 district codes are Pakistan Data Atlas\u2019s.'),
+    'agri_credit_long': (['sbp'], 'SBP\u2019s figures, read from its Excel and PDF releases by Pakistan Data Atlas.'),
     'sbp_handbook_series': (['sbp'], ''),
     'sbp_observations': (['sbp'], ''),
     'sbp_series_catalog': (['sbp'], ''),
     'school_access_district': (['cc-by-4.0', 'pbs-open'],
-                               'Derived by Data Darbar from schools_pk, WorldPop and the Malaria '
+                               'Derived by Pakistan Data Atlas from schools_pk, WorldPop and the Malaria '
                                'Atlas friction surface.'),
-    'school_access_tehsil': (['cc-by-4.0'], 'Derived by Data Darbar from schools_pk and WorldPop.'),
-    'school_distance_stats': (['cc-by-4.0'], 'Derived by Data Darbar from schools_pk and WorldPop.'),
-    'school_layer_coverage': (['cc-by-4.0'], 'Data Darbar’s ledger of the school layer.'),
+    'school_access_tehsil': (['cc-by-4.0'], 'Derived by Pakistan Data Atlas from schools_pk and WorldPop.'),
+    'school_distance_stats': (['cc-by-4.0'], 'Derived by Pakistan Data Atlas from schools_pk and WorldPop.'),
+    'school_layer_coverage': (['cc-by-4.0'], 'Pakistan Data Atlas’s ledger of the school layer.'),
     'school_validation_district': (['pbs-open', 'cc-by-4.0'], ''),
     'school_validation_summary': (['pbs-open', 'cc-by-4.0'], ''),
     'school_validation_tehsil': (['pbs-open', 'cc-by-4.0'], ''),
@@ -343,7 +343,7 @@ LICENCE = {
                    'the Islamabad rows come from OpenStreetMap and stay under the ODbL.'),
     'sindh_crime_annual': (['gov-unlicensed'], 'Sindh Police.'),
     'sindh_fir_daily': (['gov-unlicensed'], 'Sindh Police.'),
-    'subdistrict_crosswalk_2017_2023': (['pbs-open', 'cc-by-4.0'], 'The crosswalk is Data Darbar’s work.'),
+    'subdistrict_crosswalk_2017_2023': (['pbs-open', 'cc-by-4.0'], 'The crosswalk is Pakistan Data Atlas’s work.'),
     'tehsil_nightlights': (['cc-by-4.0'], 'Earth Observation Group, CC BY 4.0.'),
     'tehsil_satellite': (['cc-by-nc-4.0', 'cc-by-4.0'],
                          'The Relative Wealth Index is Meta’s, non-commercial; the WorldPop '
@@ -374,11 +374,11 @@ def licence_of(table):
 # PBS's open licence asks reusers to mark changes and not to present derived
 # figures as official statistics; the same honesty is owed for every source.
 # So every table says which of its figures are the publisher's and which are
-# Data Darbar's.
+# Pakistan Data Atlas's.
 #   published  the publisher's figures, unchanged (we may add join keys,
 #              labels and quality flags, which are not figures)
 #   mixed      the publisher's figures plus columns we constructed
-#   derived    the figures themselves are Data Darbar's: computed, estimated
+#   derived    the figures themselves are Pakistan Data Atlas's: computed, estimated
 #              from microdata, aggregated from rasters or points, modelled,
 #              or reallocated across boundaries
 # Audited 4 October 2026 against the ETL that builds each table.
@@ -400,7 +400,7 @@ PROVENANCE = {
                          'and from the text of its PDFs; no figure is changed.', []),
     'agri_credit_district': ('mixed', 'The holding-class amounts are SBP\u2019s; the farm and non-farm '
                              'totals are summed from them rather than taken from SBP\u2019s printed '
-                             'total, and the 2023 district codes are assigned by Data Darbar.',
+                             'total, and the 2023 district codes are assigned by Pakistan Data Atlas.',
                              ['farm_disbursed_mn', 'nonfarm_disbursed_mn', 'farm_outstanding_mn',
                               'nonfarm_outstanding_mn', 'farm_borrowers', 'nonfarm_borrowers',
                               'district_code', 'district']),
@@ -455,34 +455,34 @@ PROVENANCE = {
                           ['map_comparable', 'map_weight', 'is_rate', 'series_ambiguous']),
     'census_panel_1998': ('mixed', 'Figures as PBS published them; the link of each unit to the '
                           '2023 frame, of each glance district to the 2017 districts it became, '
-                          'and of each 1998 tehsil to the 2017 tehsils it became, is Data '
-                          'Darbar\u2019s. Tehsil rows are sums over linked groups, and their '
+                          'and of each 1998 tehsil to the 2017 tehsils it became, is Pakistan Data '
+                          'Atlas\u2019s. Tehsil rows are sums over linked groups, and their '
                           'literacy, sex ratio and household size are calculated from those sums.',
                           ['map_comparable', 'map_weight', 'value']),
     'census_panel_1951_1981': ('mixed', 'Figures as PBS published them on the districts of 1998; '
                                'footprints that join districts PBS counted together, and the link '
-                               'to the 2023 frame, are Data Darbar\u2019s.',
+                               'to the 2023 frame, are Pakistan Data Atlas\u2019s.',
                                ['map_key', 'map_comparable', 'map_weight', 'value']),
     'census_population_history': ('mixed', 'Pakistan and provinces as PBS printed them; district '
                                   'series are sums over footprints that hold still, built by '
-                                  'Data Darbar.', ['population', 'map_key']),
+                                  'Pakistan Data Atlas.', ['population', 'map_key']),
     'census_panel_2023': ('mixed', 'Figures as published or as corrected against PBS’s other '
                           'rendering; a wholly rural unit’s urban proportion, printed as a '
                           'dash, is set to 0.',
                           ['map_comparable', 'map_weight', 'value_corrected', 'renderings_disagree']),
-    'district_indicators': ('mixed', 'Some figures are read as published; most are Data '
-                            'Darbar’s: ratios computed from census counts, and estimates from '
+    'district_indicators': ('mixed', 'Some figures are read as published; most are Pakistan Data '
+                            'Atlas’s: ratios computed from census counts, and estimates from '
                             'PSLM, HIES, LFS, DHS and MICS microdata. place_indicator_index.derived '
                             'says which.', []),
     'health_facilities_pk': ('mixed', 'Facilities as published; the care grouping and the 2023 '
-                             'district (point in polygon) are assigned by Data Darbar.',
+                             'district (point in polygon) are assigned by Pakistan Data Atlas.',
                              ['care_group', 'in_care_layer', 'district_code', 'district_2023',
                               'province_2023', 'district_key']),
     'healthsites_osm_2019': ('mixed', 'Amenities as mapped; the 2023 district is assigned by point '
                              'in polygon.', ['district_code', 'district_2023', 'province_2023',
                                              'district_key']),
     'imf_pakistan_fiscal': ('mixed', 'The IMF’s figures; which are projections is set by '
-                            'Data Darbar from the edition date.', ['is_projection']),
+                            'Pakistan Data Atlas from the edition date.', ['is_projection']),
     'ljcp_case_flows': ('mixed', 'Case counts as printed; the rates and reconciliation checks are '
                         'computed.', ['clearance_rate_pct', 'backlog_change', 'backlog_growth_pct',
                                       'stock_flow_residual', 'stock_flow_check',
@@ -496,24 +496,24 @@ PROVENANCE = {
                                'that the table implies is zero, it is set to 0 and listed in '
                                'inferred_zero_fields.', ['inferred_zero_fields']),
     'nepra_plants': ('mixed', 'A register compiled from every report: spellings, first and last '
-                     'years are Data Darbar’s.', ['name_variants', 'first_fy', 'last_fy']),
-    'place_indicators': ('mixed', 'Values are the source’s or Data Darbar’s by indicator '
+                     'years are Pakistan Data Atlas’s.', ['name_variants', 'first_fy', 'last_fy']),
+    'place_indicators': ('mixed', 'Values are the source’s or Pakistan Data Atlas’s by indicator '
                          '— place_indicator_index.derived says which. A value drawn on a '
                          'later-split unit is repeated on each successor shape.', []),
     'schools_pk': ('mixed', 'Schools as the registers list them. Standardised levels, the gender '
-                   'read from the name, the district by polygon and the analysis fields are Data '
-                   'Darbar’s; so are the positions themselves where coord_method is not '
+                   'read from the name, the district by polygon and the analysis fields are Pakistan Data '
+                   'Atlas’s; so are the positions themselves where coord_method is not '
                    'gps_at_source (multilaterated or geocoded).',
                    ['level_std', 'primary_plus', 'middle_plus', 'high_plus', 'gender',
                     'functional', 'district_key_boundary', 'coord_method', 'coord_precision',
                     'coord_tier', 'coord_resid_m', 'pin_vs_solved_m', 'in_analysis',
                     'analysis_sex', 'analysis_note', 'analysis_district_key_boundary']),
     'trade_by_country': ('mixed', 'Monthly rows are as published; Q1–Q4 and FY_from_quarters '
-                         'are the months summed by Data Darbar.', []),
-    # ── constructed by Data Darbar ──
+                         'are the months summed by Pakistan Data Atlas.', []),
+    # ── constructed by Pakistan Data Atlas ──
     **{t: ('derived', n, []) for t, n in [
         ('census_series_index', 'A coverage index computed from the census panels.'),
-        ('census_unit_map', 'Data Darbar’s mapping of census units onto the 2023 frame.'),
+        ('census_unit_map', 'Pakistan Data Atlas’s mapping of census units onto the 2023 frame.'),
         ('district_crosswalk_2017_2023', 'Constructed crosswalk; the populations in it are PBS’s.'),
         ('subdistrict_crosswalk_2017_2023', 'Constructed crosswalk; the populations in it are PBS’s.'),
         ('district_crosswalk_cod_2023', 'Constructed crosswalk; areas and overlaps measured from '
@@ -521,19 +521,19 @@ PROVENANCE = {
         ('geography_keys', 'Measured from the boundary layers and the tables.'),
         ('health_access_district', 'Population-weighted statistics of modelled travel-time surfaces.'),
         ('health_access_tehsil', 'Population-weighted statistics of modelled travel-time surfaces.'),
-        ('mouza_crosswalk', 'Data Darbar’s match of PBS tehsils to boundary polygons.'),
+        ('mouza_crosswalk', 'Pakistan Data Atlas’s match of PBS tehsils to boundary polygons.'),
         ('mpi_districts', 'Alkire-Foster index computed from PSLM 2019-20 microdata.'),
-        ('place_indicator_index', 'Metadata about the indicators, built by Data Darbar.'),
+        ('place_indicator_index', 'Metadata about the indicators, built by Pakistan Data Atlas.'),
         ('school_access_district', 'Distances and counts computed from the school layer and WorldPop.'),
         ('school_access_tehsil', 'Distances and counts computed from the school layer and WorldPop.'),
         ('school_distance_stats', 'Distance distributions computed from the school layer and WorldPop.'),
-        ('school_layer_coverage', 'Data Darbar’s coverage ledger.'),
+        ('school_layer_coverage', 'Pakistan Data Atlas’s coverage ledger.'),
         ('school_validation_district', 'A validation test computed against the Mouza Census.'),
-        ('school_validation_summary', 'Rank correlations computed by Data Darbar.'),
+        ('school_validation_summary', 'Rank correlations computed by Pakistan Data Atlas.'),
         ('school_validation_tehsil', 'A validation test computed against the Mouza Census.'),
         ('tehsil_nightlights', 'Population-weighted radiance computed from VIIRS composites.'),
         ('tehsil_satellite', 'Zonal statistics of Meta’s wealth grid, WorldPop and VIIRS.'),
-        ('trade_reconciliation', 'A comparison of PBS’s totals computed by Data Darbar.'),
+        ('trade_reconciliation', 'A comparison of PBS’s totals computed by Pakistan Data Atlas.'),
     ]},
 }
 
@@ -563,7 +563,7 @@ def provenance_of(table, columns):
 
 
 # ── Places indicator groups ──────────────────────────────────────────────────
-# Whether a curated group's VALUES are the publisher's or Data Darbar's.
+# Whether a curated group's VALUES are the publisher's or Pakistan Data Atlas's.
 # 'mixed' groups list the indicator ids that are constructed; the rest of the
 # group is as published. Every census-panel series is as published.
 PLACES_DERIVED = {
@@ -588,7 +588,7 @@ PLACES_DERIVED = {
 
 
 def place_value_derived(group_key, indicator):
-    """True where Data Darbar constructed the figure, for a curated indicator."""
+    """True where Pakistan Data Atlas constructed the figure, for a curated indicator."""
     import fnmatch
     if group_key in PLACES_DERIVED['published']:
         return False

@@ -28,3 +28,6 @@ node_modules
 
 # iCloud sync duplicates ("name 2.js") - never part of the site
 * [0-9].*
+
+# packed desktop extension (rebuild with connector/build_mcpb.py)
+connector/dist/

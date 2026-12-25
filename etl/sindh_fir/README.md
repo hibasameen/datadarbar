@@ -22,7 +22,7 @@ python3 etl/sindh_fir/pipeline.py rebuild
 python3 -m unittest discover -s etl/sindh_fir -p 'test_*.py'
 ```
 
-`rebuild` recovers complete tables from saved indexed responses, deduplicates identical copies, verifies source hashes, and writes CSV, JSON and Parquet. `build` uses the existing source manifests without rerunning recovery. All paths default to the surrounding Data Darbar workspace, regardless of the current directory. Optional `--raw` and `--out` arguments must precede the command.
+`rebuild` recovers complete tables from saved indexed responses, deduplicates identical copies, verifies source hashes, and writes CSV, JSON and Parquet. `build` uses the existing source manifests without rerunning recovery. All paths default to the surrounding Pakistan Data Atlas workspace, regardless of the current directory. Optional `--raw` and `--out` arguments must precede the command.
 
 To append an original PDF once accessible:
 

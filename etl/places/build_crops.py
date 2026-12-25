@@ -10,7 +10,7 @@ lists them; the values are read when one is chosen.
 What the frame does and does not cover, checked rather than assumed:
 
   All 122 district codes join PBS's 2023 layer exactly. 34 of the 156 districts
-  Data Darbar draws have no crop rows at all - every district of Azad Jammu &
+  Pakistan Data Atlas draws have no crop rows at all - every district of Azad Jammu &
   Kashmir and Gilgit-Baltistan, which have their own agricultural authorities,
   six of Karachi's seven, the districts created most recently (Chaman, Duki,
   Surab, Sohbatpur, Upper Chitral, Upper and Lower Kohistan, Keamari), and

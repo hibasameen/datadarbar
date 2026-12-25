@@ -116,6 +116,7 @@ class Front:
         self.bytes = DailyBytes(mb_per_day * 1_000_000)
         folder = m.icon_folder()
         self.icons = {p: ((folder / f).read_bytes(), t) for p, (f, t) in SITE_ICONS.items() if (folder / f).is_file()}
+        self.challenge = os.environ.get("ATLAS_OPENAI_CHALLENGE", "").strip()
         self.shared = [ipaddress.ip_network(n.strip()) for n in shared_nets.split(",") if n.strip()]
 
     def client(self, scope) -> str | None:
@@ -185,6 +186,12 @@ class Front:
             await send({"type": "http.response.start", "status": 200, "headers": [
                 (b"content-type", kind.encode()), (b"content-length", str(len(data)).encode()),
                 (b"cache-control", b"public, max-age=86400")]})
+            return await send({"type": "http.response.body", "body": data})
+        # OpenAI's plugin directory checks we own this address by reading its code back from here.
+        if path == "/.well-known/openai-apps-challenge" and method in ("GET", "HEAD") and self.challenge:
+            data = b"" if method == "HEAD" else self.challenge.encode()
+            await send({"type": "http.response.start", "status": 200, "headers": [
+                (b"content-type", b"text/plain; charset=utf-8"), (b"content-length", str(len(data)).encode())]})
             return await send({"type": "http.response.body", "body": data})
         if path != "/mcp":
             return await self.reply(send, 404, {"error": "Not found. The connector is at /mcp."})

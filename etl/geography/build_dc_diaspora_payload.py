@@ -4,13 +4,13 @@ Two new map layers from PBS's Insight Explorer portals, written into window.DD_P
 so the map's `pov` groups can draw them:
 
   dc_tehsils / dc_districts   Digital Census 2023 building enumeration: counts of 23 unit types by tehsil
-                              (PBS code) and district (Data Darbar district key), plus per-1,000-people rates.
+                              (PBS code) and district (Pakistan Data Atlas district key), plus per-1,000-people rates.
   diaspora_districts          Bureau of Emigration registrations by district of origin, 2011-2024, per 1,000.
 
 Population for the rates is the 2023 census (Stage-2 warehouse) where the unit is a census unit; the 58 GB/AJK
 tehsils and the 24 GB/AJK districts are not in the 2023 release and use WorldPop 2020 instead (flagged pop_src).
 
-Inputs (paths relative to the iCloud Data Darbar folder unless given):
+Inputs (paths relative to the iCloud Pakistan Data Atlas folder unless given):
   --units-tehsil   raw_data/pbs_insight_explorer/economic_2026-09-27/derived/economic_units_2023_tehsil_wide.csv
   --units-district raw_data/pbs_insight_explorer/economic_2026-09-27/derived/economic_units_2023_district_wide.csv
   --census         data_darbar_warehouse/stage2/optionB-2026-09-26/warehouse/census2023_tehsil_wide.parquet
@@ -60,7 +60,7 @@ for r in ut.itertuples(index=False):
         rec[u + '_pk'] = round(v / pop * 1000, 2) if pop else None
     dc_t[r.code] = rec
 
-# ---- districts: sum the tehsil counts onto Data Darbar district keys (several PBS districts share a polygon key in GB/AJK) ----
+# ---- districts: sum the tehsil counts onto Pakistan Data Atlas district keys (several PBS districts share a polygon key in GB/AJK) ----
 ud = pd.read_csv(a.units_district, dtype={'code': str})
 ud['dk'] = ud.name.map(dkey)
 wp_dist = sat.assign(dk=idx.dk).groupby('dk')['pop'].sum()

@@ -1,4 +1,4 @@
-# Data Darbar - crawling policy
+# Pakistan Data Atlas - crawling policy
 #
 # Search engines may index the pages. The data files the pages load
 # (/data/) are not for crawling, and AI-training and bulk crawlers are

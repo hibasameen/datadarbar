@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Two Issue 4 district tables that Data Darbar builds rather than copies.
+"""Two Issue 4 district tables that Pakistan Data Atlas builds rather than copies.
 
     python3 -I etl/issue4/derive.py [--adaad <Adaad/data>] [--out <warehouse>/issue4/derived]
 

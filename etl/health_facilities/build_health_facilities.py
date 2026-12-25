@@ -16,7 +16,7 @@ the export. Nothing else is altered: names, categories and positions are as
 published.
 
 What is added. Every point is placed in a PBS Census 2023 district by its
-position (district_code, district_2023, province_2023), and in Data Darbar's
+position (district_code, district_2023, province_2023), and in Pakistan Data Atlas's
 147-district frame (district_key), so the tables join the rest of the site.
 The ALHASAN categories are grouped into care types (care_group), and
 in_care_layer marks the ones the Places map draws: care facilities, not

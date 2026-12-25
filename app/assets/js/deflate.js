@@ -1,4 +1,4 @@
-/* Data Darbar - real and nominal rupees.
+/* Pakistan Data Atlas - real and nominal rupees.
 
    One deflator for every page that offers a "Real" view: the GDP deflator by
    fiscal year (data/deflator_data.js, built by etl/economy/build_deflator.py

@@ -1,8 +1,8 @@
 {
- "name": "Data Darbar",
+ "name": "Pakistan Data Atlas",
  "version": 1,
  "generated": "2026-12-19",
- "license": "Data Darbar’s derived data CC BY 4.0 unless a table states other terms (each table’s licence field) · code MIT",
+ "license": "Pakistan Data Atlas’s derived data CC BY 4.0 unless a table states other terms (each table’s licence field) · code MIT",
  "kinds": [
   {
    "key": "geography",
@@ -158,7 +158,7 @@
    "licence": {
     "reuse": "open",
     "label": "Open",
-    "note": "PBS’s figures read from its PDFs; the shares and averages are Data Darbar’s arithmetic on them.",
+    "note": "PBS’s figures read from its PDFs; the shares and averages are Pakistan Data Atlas’s arithmetic on them.",
     "terms": [
      {
       "key": "pbs-open",
@@ -276,7 +276,7 @@
    "licence": {
     "reuse": "open",
     "label": "Open",
-    "note": "PBS’s figures, read from the text of its PDFs by Data Darbar.",
+    "note": "PBS’s figures, read from the text of its PDFs by Pakistan Data Atlas.",
     "terms": [
      {
       "key": "pbs-open",
@@ -302,7 +302,7 @@
    "description": "The index to the Agricultural Census 2010 tables: each table’s title, area note, source PDF page and a header for every column number.",
    "notes": "One row per table, source file and column. header_guess is the header text nearest each column by position on the page: reliable under single-level headers, unreliable where a header spans several columns, so confirm it against the PDF page given before using a column. Join to agri_census_2010_long on source_file, table_id and col_index.",
    "unit": null,
-   "source": "PBS Agricultural Census 2010 tabulation PDFs, saved 2026-11-01; headers placed by Data Darbar",
+   "source": "PBS Agricultural Census 2010 tabulation PDFs, saved 2026-11-01; headers placed by Pakistan Data Atlas",
    "columns": [
     {
      "name": "source_file",
@@ -360,7 +360,7 @@
    "licence": {
     "reuse": "open",
     "label": "Open",
-    "note": "PBS’s titles; the column headers are placed by Data Darbar and are a guess.",
+    "note": "PBS’s titles; the column headers are placed by Pakistan Data Atlas and are a guess.",
     "terms": [
      {
       "key": "pbs-open",
@@ -386,7 +386,7 @@
    "bytes": 154000,
    "rows": 172,
    "description": "Farms, land, tenure, irrigation, crops, livestock and machinery by district from the Agricultural Census 2024, with derived shares and rates.",
-   "notes": "The 7th Agricultural Census (fieldwork September 2024 to February 2025) is a weighted sample, not a count: PBS drew 11,083 mouzas and urban blocks, listed every household in them, took holdings of 100 acres or 50 cattle at 100 per cent and sub-sampled the rest, and raised the result to the frame. Every count is therefore a fraction, the design aims at a 15 per cent margin of error at district level, and no sampling errors are published. Treat shares and per-farm rates as the usable figures and the counts as approximate. Where the farm count is below 5,000 (farms_implausible), the weighting has plainly gone wrong — Umerkot at 2,098 farms on 210,000 acres, Kech, Nushki, Awaran, Duki, Chagai, Hyderabad and the Karachi districts — and per-farm rates should not be used; Khyber, Harnai and Mohmand, with more farms than one and a half times their rural households in the 2023 census (Khyber 756,000 farms averaging 0.4 acres), are the same problem in the other direction and carry the same flag. rural_hh is the Census 2023 denominator used for the test. Sindh’s district farm counts are unreliable well beyond that flag. In Table 1.1 a size class’s farm area divided by its farms has to fall inside the class: a farm in the 1.0 to 2.5 acre class cannot average 26 acres, as Umerkot’s does (Tando Muhammad Khan 29, Hyderabad 20; Jacobabad 0.3, Korangi 0.01). Where it does not, the counts and the areas were raised with different weights. Of Sindh’s 30 districts, 21 fail in three or more of the nine classes (5 per cent tolerance, classes of fewer than 20 farms not tested). Counts look too low against their areas in Badin, Hyderabad, Karachi West, Mirpur Khas, Sanghar, Sukkur, Tando Allahyar, Tando Muhammad Khan, Thatta and Umerkot, and too high in Jacobabad, Kambar Shahdad Kot, Karachi Central, Karachi East, Karachi South, Kashmore, Korangi, Larkana and Malir; in the 2.5 to 12.5 acre classes Naushahro Feroze’s look too low and Tharparkar’s too high. Dadu, Ghotki, Jamshoro, Keamari, Khairpur, Matiari, Shaheed Benazirabad, Shikarpur and Sujawal pass. The large-farm classes (25 acres and above) pass in 27 of the 30, so the fault is mainly in how the sampled small holdings were raised. Sindh’s province rows are consistent: the district errors offset within the province. PBS’s own Sindh report records inconsistencies in farm numbers against earlier censuses that required revalidation (section 16.1), and its internal review of 24 July 2025 recommended further analysis of Sindh’s farm-size distribution (section 17.3). In Sindh, use farm areas and the province figures; do not rank or compare districts on farm counts, average farm size or any per-farm rate. The check is Data Darbar’s, on Table 1.1 as published (1 November 2026). The geography is PBS’s 2023 district frame, joining the geography layer on district_code; Cholistan Area and Malakand Protected Area are published as units of their own and carry no code; Gilgit-Baltistan and Azad Jammu & Kashmir were enumerated but are in none of the published tables, so Pakistan is the four provinces plus Islamabad. Crop areas here are what farmers reported and run well above the Crop Reporting Service series in crops_district_fy (wheat 14.4 against 9.1 million hectares nationally); the two are different instruments and should not be read against each other. The <crop>_farms, <crop>_area_ac and <crop>_irrigated_ac columns are Chapter 6 as published, for wheat, paddy, cotton, maize, sugarcane, potatoes, oilseeds, fodders, vegetables and orchards; in Ziarat, Chaman and Killa Abdullah PBS’s orchard table reports more farms with orchards than farms, so that share exceeds 100 per cent as published. PBS omits rows that would be zero, so a missing figure is usually a zero; Washuk’s row is missing from the acre table alone and is filled from the hectare table. Areas are in acres as PBS gives them.",
+   "notes": "The 7th Agricultural Census (fieldwork September 2024 to February 2025) is a weighted sample, not a count: PBS drew 11,083 mouzas and urban blocks, listed every household in them, took holdings of 100 acres or 50 cattle at 100 per cent and sub-sampled the rest, and raised the result to the frame. Every count is therefore a fraction, the design aims at a 15 per cent margin of error at district level, and no sampling errors are published. Treat shares and per-farm rates as the usable figures and the counts as approximate. Where the farm count is below 5,000 (farms_implausible), the weighting has plainly gone wrong — Umerkot at 2,098 farms on 210,000 acres, Kech, Nushki, Awaran, Duki, Chagai, Hyderabad and the Karachi districts — and per-farm rates should not be used; Khyber, Harnai and Mohmand, with more farms than one and a half times their rural households in the 2023 census (Khyber 756,000 farms averaging 0.4 acres), are the same problem in the other direction and carry the same flag. rural_hh is the Census 2023 denominator used for the test. Sindh’s district farm counts are unreliable well beyond that flag. In Table 1.1 a size class’s farm area divided by its farms has to fall inside the class: a farm in the 1.0 to 2.5 acre class cannot average 26 acres, as Umerkot’s does (Tando Muhammad Khan 29, Hyderabad 20; Jacobabad 0.3, Korangi 0.01). Where it does not, the counts and the areas were raised with different weights. Of Sindh’s 30 districts, 21 fail in three or more of the nine classes (5 per cent tolerance, classes of fewer than 20 farms not tested). Counts look too low against their areas in Badin, Hyderabad, Karachi West, Mirpur Khas, Sanghar, Sukkur, Tando Allahyar, Tando Muhammad Khan, Thatta and Umerkot, and too high in Jacobabad, Kambar Shahdad Kot, Karachi Central, Karachi East, Karachi South, Kashmore, Korangi, Larkana and Malir; in the 2.5 to 12.5 acre classes Naushahro Feroze’s look too low and Tharparkar’s too high. Dadu, Ghotki, Jamshoro, Keamari, Khairpur, Matiari, Shaheed Benazirabad, Shikarpur and Sujawal pass. The large-farm classes (25 acres and above) pass in 27 of the 30, so the fault is mainly in how the sampled small holdings were raised. Sindh’s province rows are consistent: the district errors offset within the province. PBS’s own Sindh report records inconsistencies in farm numbers against earlier censuses that required revalidation (section 16.1), and its internal review of 24 July 2025 recommended further analysis of Sindh’s farm-size distribution (section 17.3). In Sindh, use farm areas and the province figures; do not rank or compare districts on farm counts, average farm size or any per-farm rate. The check is Pakistan Data Atlas’s, on Table 1.1 as published (1 November 2026). The geography is PBS’s 2023 district frame, joining the geography layer on district_code; Cholistan Area and Malakand Protected Area are published as units of their own and carry no code; Gilgit-Baltistan and Azad Jammu & Kashmir were enumerated but are in none of the published tables, so Pakistan is the four provinces plus Islamabad. Crop areas here are what farmers reported and run well above the Crop Reporting Service series in crops_district_fy (wheat 14.4 against 9.1 million hectares nationally); the two are different instruments and should not be read against each other. The <crop>_farms, <crop>_area_ac and <crop>_irrigated_ac columns are Chapter 6 as published, for wheat, paddy, cotton, maize, sugarcane, potatoes, oilseeds, fodders, vegetables and orchards; in Ziarat, Chaman and Killa Abdullah PBS’s orchard table reports more farms with orchards than farms, so that share exceeds 100 per cent as published. PBS omits rows that would be zero, so a missing figure is usually a zero; Washuk’s row is missing from the acre table alone and is filled from the hectare table. Areas are in acres as PBS gives them.",
    "unit": "farms, acres, head, machines; shares as fractions, intensity in per cent",
    "source": "PBS Agricultural Census 2024, Excel tables for the national and four provincial volumes, pull of 2026-11-01",
    "columns": [
@@ -847,7 +847,7 @@
    "licence": {
     "reuse": "open",
     "label": "Open",
-    "note": "PBS’s weighted estimates; the shares and per-farm rates are Data Darbar’s arithmetic on them.",
+    "note": "PBS’s weighted estimates; the shares and per-farm rates are Pakistan Data Atlas’s arithmetic on them.",
     "terms": [
      {
       "key": "pbs-open",
@@ -1118,7 +1118,7 @@
    "licence": {
     "reuse": "non-commercial",
     "label": "Non-commercial",
-    "note": "SBP’s figures read from its Excel and PDF releases; the totals and the 2023 district codes are Data Darbar’s.",
+    "note": "SBP’s figures read from its Excel and PDF releases; the totals and the 2023 district codes are Pakistan Data Atlas’s.",
     "terms": [
      {
       "key": "sbp",
@@ -1131,7 +1131,7 @@
    "provenance": {
     "type": "mixed",
     "label": "Includes derived",
-    "note": "The holding-class amounts are SBP’s; the farm and non-farm totals are summed from them rather than taken from SBP’s printed total, and the 2023 district codes are assigned by Data Darbar.",
+    "note": "The holding-class amounts are SBP’s; the farm and non-farm totals are summed from them rather than taken from SBP’s printed total, and the 2023 district codes are assigned by Pakistan Data Atlas.",
     "derived_columns": [
      "farm_disbursed_mn",
      "nonfarm_disbursed_mn",
@@ -1239,7 +1239,7 @@
    "licence": {
     "reuse": "non-commercial",
     "label": "Non-commercial",
-    "note": "SBP’s figures, read from its Excel and PDF releases by Data Darbar.",
+    "note": "SBP’s figures, read from its Excel and PDF releases by Pakistan Data Atlas.",
     "terms": [
      {
       "key": "sbp",
@@ -1726,7 +1726,7 @@
     {
      "name": "district_key",
      "type": "VARCHAR",
-     "description": "Data Darbar key"
+     "description": "Pakistan Data Atlas key"
     },
     {
      "name": "release",
@@ -1773,7 +1773,7 @@
    "bytes": 61415,
    "rows": 15387,
    "description": "Census 2023’s count of enumerated structures — 24 kinds, from schools and hospitals to factories, mosques and police stations — by district and tehsil.",
-   "notes": "The only table here that covers the whole frame Data Darbar draws: 156 districts and 649 tehsils, every district of Azad Jammu & Kashmir and Gilgit-Baltistan included. Neither census panel has a row for either, so for those 58 tehsils these are the only values on the site. Two cautions. A missing row is not a zero — a district with no jail has no jail row — so coverage varies by kind: hostels, hotels and hospitals reach all 156 districts, universities 74, orphanages 66. And ‘Home’ is returned for 9 districts of 156; the portal’s own documentation says to treat it as unavailable, so it is here but deliberately not offered as a map indicator. The district and tehsil aggregations agree exactly for all 24 kinds.",
+   "notes": "The only table here that covers the whole frame Pakistan Data Atlas draws: 156 districts and 649 tehsils, every district of Azad Jammu & Kashmir and Gilgit-Baltistan included. Neither census panel has a row for either, so for those 58 tehsils these are the only values on the site. Two cautions. A missing row is not a zero — a district with no jail has no jail row — so coverage varies by kind: hostels, hotels and hospitals reach all 156 districts, universities 74, orphanages 66. And ‘Home’ is returned for 9 districts of 156; the portal’s own documentation says to treat it as unavailable, so it is here but deliberately not offered as a map indicator. The district and tehsil aggregations agree exactly for all 24 kinds.",
    "unit": "structures",
    "source": "PBS Digital Census 2023 via economic.data.gov.pk, pull of 2026-09-27",
    "columns": [
@@ -1956,7 +1956,7 @@
    "licence": {
     "reuse": "open",
     "label": "Open",
-    "note": "The link to the 2023 frame is Data Darbar’s work.",
+    "note": "The link to the 2023 frame is Pakistan Data Atlas’s work.",
     "terms": [
      {
       "key": "pbs-open",
@@ -1975,7 +1975,7 @@
    "provenance": {
     "type": "mixed",
     "label": "Includes derived",
-    "note": "Figures as PBS published them on the districts of 1998; footprints that join districts PBS counted together, and the link to the 2023 frame, are Data Darbar’s.",
+    "note": "Figures as PBS published them on the districts of 1998; footprints that join districts PBS counted together, and the link to the 2023 frame, are Pakistan Data Atlas’s.",
     "derived_columns": [
      "map_key",
      "map_comparable",
@@ -2121,7 +2121,7 @@
    "licence": {
     "reuse": "open",
     "label": "Open",
-    "note": "Tehsil rows come from PBS’s census via the US Census Bureau’s Demobase; the link to the 2023 frame is Data Darbar’s work.",
+    "note": "Tehsil rows come from PBS’s census via the US Census Bureau’s Demobase; the link to the 2023 frame is Pakistan Data Atlas’s work.",
     "terms": [
      {
       "key": "pbs-open",
@@ -2146,7 +2146,7 @@
    "provenance": {
     "type": "mixed",
     "label": "Includes derived",
-    "note": "Figures as PBS published them; the link of each unit to the 2023 frame, of each glance district to the 2017 districts it became, and of each 1998 tehsil to the 2017 tehsils it became, is Data Darbar’s. Tehsil rows are sums over linked groups, and their literacy, sex ratio and household size are calculated from those sums.",
+    "note": "Figures as PBS published them; the link of each unit to the 2023 frame, of each glance district to the 2017 districts it became, and of each 1998 tehsil to the 2017 tehsils it became, is Pakistan Data Atlas’s. Tehsil rows are sums over linked groups, and their literacy, sex ratio and household size are calculated from those sums.",
     "derived_columns": [
      "map_comparable",
      "map_weight",
@@ -2166,7 +2166,7 @@
   {
    "name": "census_panel_2017",
    "file": "census_panel_2017.parquet",
-   "bytes": 8272900,
+   "bytes": 8273047,
    "rows": 4397361,
    "description": "Population and Housing Census 2017 unit tables: 35 of 40 tables at district, tehsil, sub-tehsil and sub-division level.",
    "notes": "Do not sum across unit_type, locality or sex — each is a nested hierarchy and adding the levels together double- or triple-counts. Tables are not uniform about the sex column: in table 1, 5,997 rows carry the sex split in the indicator label while sex stays 'all', so filter on the indicator there rather than on sex. Many indicators are RATES or PERCENTAGES (literacy, sex ratio, growth) and must never be summed; read the indicator label before aggregating. missing = TRUE marks a cell PBS printed as a dash; in this panel 899,800 of those 901,438 rows carry a recovered value of 0, read back from the combined district PDFs, so the zero is real rather than absent — unlike 2023, where a dash is left NULL. series_ambiguous = TRUE on 31,963 rows flags a series whose key is not unique within its table, so a filter on indicator and col_label alone may return more than one series there. Tables 23–26 are the individual-locality tables and are not in this panel. Comparing to census_panel_2023 by table_id or indicator is unsafe: the numbering differs and only 50 indicator labels match verbatim.",
@@ -2336,7 +2336,7 @@
     {
      "name": "dds_id",
      "type": "VARCHAR",
-     "description": "Data Darbar sub-district identifier, present on every row"
+     "description": "Pakistan Data Atlas sub-district identifier, present on every row"
     },
     {
      "name": "dd_id",
@@ -2538,7 +2538,7 @@
    "licence": {
     "reuse": "open",
     "label": "Open",
-    "note": "The footprints that hold still across censuses are Data Darbar’s work.",
+    "note": "The footprints that hold still across censuses are Pakistan Data Atlas’s work.",
     "terms": [
      {
       "key": "pbs-open",
@@ -2557,7 +2557,7 @@
    "provenance": {
     "type": "mixed",
     "label": "Includes derived",
-    "note": "Pakistan and provinces as PBS printed them; district series are sums over footprints that hold still, built by Data Darbar.",
+    "note": "Pakistan and provinces as PBS printed them; district series are sums over footprints that hold still, built by Pakistan Data Atlas.",
     "derived_columns": [
      "population",
      "map_key"
@@ -2736,7 +2736,7 @@
    "licence": {
     "reuse": "open",
     "label": "Open",
-    "note": "The mapping itself is Data Darbar’s work.",
+    "note": "The mapping itself is Pakistan Data Atlas’s work.",
     "terms": [
      {
       "key": "pbs-open",
@@ -2755,7 +2755,7 @@
    "provenance": {
     "type": "derived",
     "label": "Derived",
-    "note": "Data Darbar’s mapping of census units onto the 2023 frame.",
+    "note": "Pakistan Data Atlas’s mapping of census units onto the 2023 frame.",
     "derived_columns": []
    },
    "span": {
@@ -2786,7 +2786,7 @@
     {
      "name": "cod_district_key",
      "type": "VARCHAR",
-     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Data Darbar’s district_key"
+     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Pakistan Data Atlas’s district_key"
     },
     {
      "name": "cod_adm2_pcode",
@@ -3005,7 +3005,7 @@
     {
      "name": "cod_district_key",
      "type": "VARCHAR",
-     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Data Darbar’s district_key"
+     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Pakistan Data Atlas’s district_key"
     },
     {
      "name": "cod_adm2_pcode",
@@ -3621,7 +3621,7 @@
    "bytes": 743950,
    "rows": 78023,
    "description": "Area, production and yield by crop, district and fiscal year, 1981–82 to 2024–25.",
-   "notes": "108 crops over 122 districts and 44 fiscal years. Every district code joins the PBS 2023 layer exactly, but the frame is older than that layer: 34 of the 156 districts Data Darbar draws have no crop rows at all — every district of Azad Jammu & Kashmir and Gilgit-Baltistan, which have their own agricultural authorities, six of Karachi’s seven, the most recently created districts (Chaman, Duki, Surab, Sohbatpur, Upper Chitral, Upper and Lower Kohistan, Keamari), and Sujawal, whose only rows were the Sindh rice total (below). Karachi appears once, under Karachi Central’s code, and is vestigial rather than city-wide: six crops and nothing at all in recent years. Two crops are unlabelled on PBS’s portal and are carried as ‘Unnamed crop (portal id 124/125)’ rather than dropped — 125 is not small, at 85,000 hectares in 2024–25. Coverage varies by crop: the majors run from 1981–82, most vegetables and fruit from 2008–09. Cotton production is in thousand bales of 170 kg and its yield in bales per hectare, though the portal labels every crop in tonnes: the rows sum to the official bales series. 402 rows the portal publishes are left out because they are not figures. The Sindh rice total is filed under Sujawal in every year it has, 2004–05 to 2022–23 (14 rows), so Sindh and national sums would count the province twice. Balochistan’s Kinno, 2010–11 to 2022–23, and its sugar beet in 2013–14 under both crop ids (388 rows) double from one district to the next in PBS’s district order, reaching 80 million thousand hectares in Gwadar: a running total dragged down a column, with no value recoverable.",
+   "notes": "108 crops over 122 districts and 44 fiscal years. Every district code joins the PBS 2023 layer exactly, but the frame is older than that layer: 34 of the 156 districts Pakistan Data Atlas draws have no crop rows at all — every district of Azad Jammu & Kashmir and Gilgit-Baltistan, which have their own agricultural authorities, six of Karachi’s seven, the most recently created districts (Chaman, Duki, Surab, Sohbatpur, Upper Chitral, Upper and Lower Kohistan, Keamari), and Sujawal, whose only rows were the Sindh rice total (below). Karachi appears once, under Karachi Central’s code, and is vestigial rather than city-wide: six crops and nothing at all in recent years. Two crops are unlabelled on PBS’s portal and are carried as ‘Unnamed crop (portal id 124/125)’ rather than dropped — 125 is not small, at 85,000 hectares in 2024–25. Coverage varies by crop: the majors run from 1981–82, most vegetables and fruit from 2008–09. Cotton production is in thousand bales of 170 kg and its yield in bales per hectare, though the portal labels every crop in tonnes: the rows sum to the official bales series. 402 rows the portal publishes are left out because they are not figures. The Sindh rice total is filed under Sujawal in every year it has, 2004–05 to 2022–23 (14 rows), so Sindh and national sums would count the province twice. Balochistan’s Kinno, 2010–11 to 2022–23, and its sugar beet in 2013–14 under both crop ids (388 rows) double from one district to the next in PBS’s district order, reaching 80 million thousand hectares in Gwadar: a running total dragged down a column, with no value recoverable.",
    "unit": "thousand hectares, thousand tonnes, tonnes per hectare",
    "source": "PBS Agriculture Statistics via the national accounts portal, pull of 2026-09-27",
    "columns": [
@@ -4019,7 +4019,7 @@
    "description": "Shocks, income, hunger, diet and coping among rural households in the districts FAO surveyed, five rounds from 2021 to 2024: weighted shares by district and round.",
    "notes": "Selected rural districts of Balochistan, Khyber Pakhtunkhwa and Sindh, not a national sample, and a different set of districts each round: compare a district with itself only where it was surveyed in both rounds. Rounds 2–3 used FAO’s first questionnaire and rounds 4–6 its second. Round 3 was in the field in March–April 2022, before the floods; round 4 in 2023, after them. Hunger questions ask about the last 30 days. Shares count only households that answered (not don’t-know, refused or not asked) and are withheld where fewer than 30 did. Usta Muhammad’s round 6 sample sits under Jaffarabad, which the 2023 census counts it within.",
    "unit": "% of households",
-   "source": "FAO, Data in Emergencies (DIEM) Pakistan household surveys, rounds 2–6 (FAM microdata); district shares by Data Darbar",
+   "source": "FAO, Data in Emergencies (DIEM) Pakistan household surveys, rounds 2–6 (FAM microdata); district shares by Pakistan Data Atlas",
    "columns": [
     {
      "name": "district_code",
@@ -4029,7 +4029,7 @@
     {
      "name": "cod_district_key",
      "type": "VARCHAR",
-     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Data Darbar’s district_key"
+     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Pakistan Data Atlas’s district_key"
     },
     {
      "name": "province",
@@ -4157,14 +4157,14 @@
       "key": "fao-fam",
       "name": "FAO microdata terms (DIEM)",
       "url": "https://microdata.fao.org/index.php/catalog/3032",
-      "summary": "District shares computed by Data Darbar from FAO’s Data in Emergencies household microdata. FAO’s terms allow aggregate reporting and forbid passing on the household records, which are not published here. No licence is stated for estimates like these: cite FAO DIEM and the round."
+      "summary": "District shares computed by Pakistan Data Atlas from FAO’s Data in Emergencies household microdata. FAO’s terms allow aggregate reporting and forbid passing on the household records, which are not published here. No licence is stated for estimates like these: cite FAO DIEM and the round."
      }
     ]
    },
    "provenance": {
     "type": "derived",
     "label": "Derived",
-    "note": "Weighted shares of households per surveyed district, computed by Data Darbar from FAO’s DIEM microdata (etl/issue4/derive.py).",
+    "note": "Weighted shares of households per surveyed district, computed by Pakistan Data Atlas from FAO’s DIEM microdata (etl/issue4/derive.py).",
     "derived_columns": []
    },
    "keys": [
@@ -4228,7 +4228,7 @@
    "licence": {
     "reuse": "open",
     "label": "Open",
-    "note": "The crosswalk is Data Darbar’s work.",
+    "note": "The crosswalk is Pakistan Data Atlas’s work.",
     "terms": [
      {
       "key": "pbs-open",
@@ -4258,14 +4258,14 @@
    "bytes": 8638,
    "rows": 160,
    "description": "The 160 districts of OCHA’s COD-AB frame, each matched to the PBS 2023 district it belongs to.",
-   "notes": "Datasets drawn on COD-AB polygons — satellite zonal statistics, Adaad’s climate, fire, forest and flood tables — name their districts by an upper-case district_key on a 160-district frame: the 136 census districts rebuilt from COD tehsils, plus Azad Jammu & Kashmir and Gilgit-Baltistan as COD draws them. That key, cod_district_key here, is not Data Darbar’s district_key, and nothing on the map joins to it; district_code does. 127 districts are matched through their COD tehsil codes, which PBS’s tehsil layer carries; 29 by name, because no COD tehsil code survives there (all of AJK and GB, and districts created after 2022); and 4 by area. COD draws Gilgit-Baltistan in 14 districts and PBS in 10, so Darel and Tangir fold into Diamer, Gupis Yasin into Ghizer and Rondu into Skardu. Sum counts across a merged group; weight a mean by area_weight, or by population for anything about people. overlap_share measures each match: the two layers are different digitisations of the same borders, and the note says where they part — most in Karachi, Quetta, Killa Abdullah, Chaman and Batagram, and in Kharmang, which COD draws so much larger that 56 per cent of it lies inside PBS’s Skardu. A table keyed on COD p-codes joins on cod_adm2_pcode, except for COD’s Lehri (PK218): its two tehsils went to Kachhi and Sibi, so it has no single home.",
+   "notes": "Datasets drawn on COD-AB polygons — satellite zonal statistics, Adaad’s climate, fire, forest and flood tables — name their districts by an upper-case district_key on a 160-district frame: the 136 census districts rebuilt from COD tehsils, plus Azad Jammu & Kashmir and Gilgit-Baltistan as COD draws them. That key, cod_district_key here, is not Pakistan Data Atlas’s district_key, and nothing on the map joins to it; district_code does. 127 districts are matched through their COD tehsil codes, which PBS’s tehsil layer carries; 29 by name, because no COD tehsil code survives there (all of AJK and GB, and districts created after 2022); and 4 by area. COD draws Gilgit-Baltistan in 14 districts and PBS in 10, so Darel and Tangir fold into Diamer, Gupis Yasin into Ghizer and Rondu into Skardu. Sum counts across a merged group; weight a mean by area_weight, or by population for anything about people. overlap_share measures each match: the two layers are different digitisations of the same borders, and the note says where they part — most in Karachi, Quetta, Killa Abdullah, Chaman and Batagram, and in Kharmang, which COD draws so much larger that 56 per cent of it lies inside PBS’s Skardu. A table keyed on COD p-codes joins on cod_adm2_pcode, except for COD’s Lehri (PK218): its two tehsils went to Kachhi and Sibi, so it has no single home.",
    "unit": "districts",
-   "source": "OCHA COD-AB Pakistan v01 (HDX, World Food Programme SDI) and PBS Digital Census 2023 boundaries; matched by Data Darbar",
+   "source": "OCHA COD-AB Pakistan v01 (HDX, World Food Programme SDI) and PBS Digital Census 2023 boundaries; matched by Pakistan Data Atlas",
    "columns": [
     {
      "name": "cod_district_key",
      "type": "VARCHAR",
-     "description": "the district_key of tables drawn on the COD frame, an upper-case name; not Data Darbar’s district_key"
+     "description": "the district_key of tables drawn on the COD frame, an upper-case name; not Pakistan Data Atlas’s district_key"
     },
     {
      "name": "district_2023",
@@ -4332,7 +4332,7 @@
    "licence": {
     "reuse": "open",
     "label": "Open",
-    "note": "COD-AB names, p-codes and polygons are OCHA’s (CC BY-IGO); the PBS codes are PBS’s; the matching is Data Darbar’s.",
+    "note": "COD-AB names, p-codes and polygons are OCHA’s (CC BY-IGO); the PBS codes are PBS’s; the matching is Pakistan Data Atlas’s.",
     "terms": [
      {
       "key": "cc-by-igo",
@@ -4385,7 +4385,7 @@
     {
      "name": "cod_district_key",
      "type": "VARCHAR",
-     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Data Darbar’s district_key"
+     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Pakistan Data Atlas’s district_key"
     },
     {
      "name": "province",
@@ -4472,7 +4472,7 @@
    "file": "district_indicators.parquet",
    "bytes": 167345,
    "rows": 45835,
-   "description": "Every district-level indicator in Data Darbar, one row per district × indicator × year.",
+   "description": "Every district-level indicator in Pakistan Data Atlas, one row per district × indicator × year.",
    "notes": "Long format so heterogeneous sources share one table. Filter `kind = 'indicator'` for the measures themselves; kind='quality' rows carry the sample size and small-n flag for the same prefix, and kind='provenance' rows record borrowed estimates. Survey groups suppress cells with n<30 upstream, so an absent row can mean 'suppressed' as well as 'not collected'. DOUBLE-COUNTING TRAP: where a district was split after Census 2017 (see the *_boundary_change provenance rows) both halves carry the SAME 2017 figure for the combined pre-split area, so summing a 2017 count across all districts overstates the total. Filter those rows out, or sum the 2023 year instead. Census education source corrections dated 2026-09-25 use original PBS Table 15 (2017) and Table 13 (2023); see the website methodology. Missing source counts are unavailable, not zero.",
    "unit": null,
    "source": "PBS Census 2017 & 2023, Economic Census 2023, PSLM 2019-20, LFS 2020-21/2024-25, HIES 2024-25; PDHS 2017-18 (NIPS and ICF); MICS district rounds (Punjab 2017-18, Sindh 2018-19, Khyber Pakhtunkhwa 2019, Balochistan 2019-20, Gilgit-Baltistan 2016-17, Azad Jammu & Kashmir 2020-21; the provincial and regional bureaus of statistics and planning departments, with UNICEF)",
@@ -4480,7 +4480,7 @@
     {
      "name": "district_key",
      "type": "VARCHAR",
-     "description": "normalised join key used across Data Darbar"
+     "description": "normalised join key used across Pakistan Data Atlas"
     },
     {
      "name": "district",
@@ -4566,7 +4566,7 @@
    "provenance": {
     "type": "mixed",
     "label": "Includes derived",
-    "note": "Some figures are read as published; most are Data Darbar’s: ratios computed from census counts, and estimates from PSLM, HIES, LFS, DHS and MICS microdata. place_indicator_index.derived says which.",
+    "note": "Some figures are read as published; most are Pakistan Data Atlas’s: ratios computed from census counts, and estimates from PSLM, HIES, LFS, DHS and MICS microdata. place_indicator_index.derived says which.",
     "derived_columns": []
    },
    "span": {
@@ -4680,7 +4680,7 @@
    "licence": {
     "reuse": "open",
     "label": "Open",
-    "note": "PBS’s printed totals; the comparison across its four tables and the two ratios are Data Darbar’s.",
+    "note": "PBS’s printed totals; the comparison across its four tables and the two ratios are Pakistan Data Atlas’s.",
     "terms": [
      {
       "key": "pbs-open",
@@ -4779,7 +4779,7 @@
    "licence": {
     "reuse": "open",
     "label": "Open",
-    "note": "PBS’s figures, read from its Excel workbooks by Data Darbar.",
+    "note": "PBS’s figures, read from its Excel workbooks by Pakistan Data Atlas.",
     "terms": [
      {
       "key": "pbs-open",
@@ -4863,7 +4863,7 @@
    "licence": {
     "reuse": "open",
     "label": "Open",
-    "note": "PBS’s figures, read from its Excel workbooks by Data Darbar.",
+    "note": "PBS’s figures, read from its Excel workbooks by Pakistan Data Atlas.",
     "terms": [
      {
       "key": "pbs-open",
@@ -4893,7 +4893,7 @@
    "description": "Greenhouse gas emissions released in each district, FY2015-16 to FY2024-25, in CO2-equivalent (AR5): total, per km², and agriculture’s share.",
    "notes": "A research inventory: PakEmis allocates national totals to districts with proxies (livestock, cropland, plants, population), so a district figure is an allocation, not a measurement. Physical view: where the gas is released. Transport, waste and railways are not allocated below the national level in this release, and power only partly, so the districts hold 364 of 445 Mt CO2e in FY2023-24. PakEmis draws districts on 2019 shapes; where one shape holds several of today’s districts (Karachi’s seven, Sujawal with Thatta, Azad Kashmir’s ten and eleven more), each carries the shape’s emissions per km² and agriculture’s share, and ghg_kt_co2e is blank because the total is not divided. Larkana has no shape in this release.",
    "unit": "kt CO2e; t CO2e per km²; %",
-   "source": "PakEmis (Pakistan Air Quality Initiative), release 1.0.0rc68; districts by Data Darbar",
+   "source": "PakEmis (Pakistan Air Quality Initiative), release 1.0.0rc68; districts by Pakistan Data Atlas",
    "columns": [
     {
      "name": "district_code",
@@ -4903,7 +4903,7 @@
     {
      "name": "cod_district_key",
      "type": "VARCHAR",
-     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Data Darbar’s district_key"
+     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Pakistan Data Atlas’s district_key"
     },
     {
      "name": "province",
@@ -4978,7 +4978,7 @@
    "provenance": {
     "type": "derived",
     "label": "Derived",
-    "note": "PakEmis’s district sector table summed to all sectors, carried from geoBoundaries 2019 shapes onto 2023 districts by Data Darbar (etl/issue4/derive.py).",
+    "note": "PakEmis’s district sector table summed to all sectors, carried from geoBoundaries 2019 shapes onto 2023 districts by Pakistan Data Atlas (etl/issue4/derive.py).",
     "derived_columns": []
    },
    "span": {
@@ -5463,7 +5463,7 @@
     {
      "name": "cod_district_key",
      "type": "VARCHAR",
-     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Data Darbar’s district_key"
+     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Pakistan Data Atlas’s district_key"
     },
     {
      "name": "cod_adm2_pcode",
@@ -5581,7 +5581,7 @@
     {
      "name": "cod_district_key",
      "type": "VARCHAR",
-     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Data Darbar’s district_key"
+     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Pakistan Data Atlas’s district_key"
     },
     {
      "name": "cod_adm2_pcode",
@@ -5704,7 +5704,7 @@
     {
      "name": "cod_district_key",
      "type": "VARCHAR",
-     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Data Darbar’s district_key"
+     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Pakistan Data Atlas’s district_key"
     },
     {
      "name": "cod_adm2_pcode",
@@ -5857,7 +5857,7 @@
     {
      "name": "cod_district_key",
      "type": "VARCHAR",
-     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Data Darbar’s district_key"
+     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Pakistan Data Atlas’s district_key"
     },
     {
      "name": "cod_adm2_pcode",
@@ -5995,7 +5995,7 @@
     {
      "name": "cod_district_key",
      "type": "VARCHAR",
-     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Data Darbar’s district_key"
+     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Pakistan Data Atlas’s district_key"
     },
     {
      "name": "province",
@@ -6113,7 +6113,7 @@
     {
      "name": "cod_district_key",
      "type": "VARCHAR",
-     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Data Darbar’s district_key"
+     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Pakistan Data Atlas’s district_key"
     },
     {
      "name": "province",
@@ -6695,7 +6695,7 @@
   {
    "name": "geography_keys",
    "file": "geography_keys.parquet",
-   "bytes": 3305,
+   "bytes": 3684,
    "rows": 7,
    "description": "Which identifier names a Pakistani place, and which of them can safely be joined on.",
    "notes": "Six identifiers name places in this warehouse and they are not interchangeable; unique_per_place is the column that decides whether a join is safe. dd_id is the trap: 591 census sub-districts share 471 of them, so joining on it and keeping one row per polygon returns a plausible answer with units missing. Every count here is measured from the boundary files rather than asserted.",
@@ -6742,7 +6742,7 @@
    "licence": {
     "reuse": "open",
     "label": "Open",
-    "note": "Data Darbar’s measurements of the PBS layers.",
+    "note": "Pakistan Data Atlas’s measurements of the PBS layers.",
     "terms": [
      {
       "key": "cc-by-4.0",
@@ -6778,7 +6778,7 @@
     {
      "name": "cod_district_key",
      "type": "VARCHAR",
-     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Data Darbar’s district_key"
+     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Pakistan Data Atlas’s district_key"
     },
     {
      "name": "cod_adm2_pcode",
@@ -7067,12 +7067,12 @@
    "description": "Travel time to the nearest health facility by district (147): population-weighted medians and means and shares of people beyond 30, 60 and 120 minutes, motorised and walking.",
    "notes": "Travel time is MODELLED: the cost of crossing each 1 km cell on the friction surface, summed along the least-cost path to the nearest mapped health facility. The facility set behind the surfaces is OpenStreetMap and Google Maps hospitals and clinics, public and private together, with no information on staffing, opening hours or quality — so this measures geographic access to a mapped point, not to a working service. Motorised assumes a vehicle is available; walking-only assumes none. Population weights are WorldPop 2020, which puts Gilgit-Baltistan at about 1.1 million against 1.7 million in the 2023 census, so the north's headcounts are understated. Thresholds are strictly greater than 30, 60 or 120 minutes. *_popw_median is the population-weighted median (the piece's headline measure: 22 minutes motorised, 128 walking nationally); *_median the unweighted median of cells. Shares were fractions in the piece's file and are per cent here. Join mpi_districts on district_key for the poverty gradient (Spearman 0.76 between MPI and motorised time; the poorest MPI quintile is 47 minutes from care motorised against 5 for the least poor). The seven ex-FATA merged districts are Khyber Pakhtunkhwa and carry merged_district = 1.",
    "unit": "minutes; per cent",
-   "source": "Malaria Atlas Project accessibility surfaces (Weiss et al. 2020, Nature Medicine 26: motorised 2019, walking-only 2020), clipped to Pakistan; WorldPop 2020 UN-adjusted 1 km population; Data Darbar boundaries. Built for Adaad's September 2026 issue.",
+   "source": "Malaria Atlas Project accessibility surfaces (Weiss et al. 2020, Nature Medicine 26: motorised 2019, walking-only 2020), clipped to Pakistan; WorldPop 2020 UN-adjusted 1 km population; Pakistan Data Atlas boundaries. Built for Adaad's September 2026 issue.",
    "columns": [
     {
      "name": "district_key",
      "type": "VARCHAR",
-     "description": "Data Darbar district key — joins district_indicators, mpi_districts, school_access_district"
+     "description": "Pakistan Data Atlas district key — joins district_indicators, mpi_districts, school_access_district"
     },
     {
      "name": "district",
@@ -7209,7 +7209,7 @@
    "description": "Travel time to the nearest health facility by tehsil (553 ADM3 polygons): population-weighted means and shares of people beyond 30, 60 and 120 minutes, motorised and walking.",
    "notes": "Travel time is MODELLED: the cost of crossing each 1 km cell on the friction surface, summed along the least-cost path to the nearest mapped health facility. The facility set behind the surfaces is OpenStreetMap and Google Maps hospitals and clinics, public and private together, with no information on staffing, opening hours or quality — so this measures geographic access to a mapped point, not to a working service. Motorised assumes a vehicle is available; walking-only assumes none. Population weights are WorldPop 2020, which puts Gilgit-Baltistan at about 1.1 million against 1.7 million in the 2023 census, so the north's headcounts are understated. Thresholds are strictly greater than 30, 60 or 120 minutes. mot_/wal_ = motorised / walking-only surface; *_mean is the unweighted mean of valid cells, *_popw_mean the population-weighted mean; *_pct_pop_gtN the share of people more than N minutes away. Manora Cantonment has no valid cells: its blanks are missing estimates, not zero. The tehsil grid holds 1,175,119 cells and 219.6 million people, 4,671 cells fewer than the district build because the two boundary files rasterise differently, so tehsil rows do not recombine exactly to health_access_district (22.10 v 22.13 minutes nationally). The seven ex-FATA merged districts are Khyber Pakhtunkhwa and carry merged_district = 1. This is the table the map's Health → Travel Time to Care (tehsil) layer draws.",
    "unit": "minutes; per cent",
-   "source": "Malaria Atlas Project accessibility surfaces (Weiss et al. 2020, Nature Medicine 26: motorised 2019, walking-only 2020), clipped to Pakistan; WorldPop 2020 UN-adjusted 1 km population; Data Darbar boundaries. Built for Adaad's September 2026 issue.",
+   "source": "Malaria Atlas Project accessibility surfaces (Weiss et al. 2020, Nature Medicine 26: motorised 2019, walking-only 2020), clipped to Pakistan; WorldPop 2020 UN-adjusted 1 km population; Pakistan Data Atlas boundaries. Built for Adaad's September 2026 issue.",
    "columns": [
     {
      "name": "dd_id",
@@ -7224,7 +7224,7 @@
     {
      "name": "district_key",
      "type": "VARCHAR",
-     "description": "Data Darbar district key"
+     "description": "Pakistan Data Atlas district key"
     },
     {
      "name": "province",
@@ -7461,7 +7461,7 @@
     {
      "name": "district_key",
      "type": "VARCHAR",
-     "description": "Data Darbar’s 147-district key of the polygon the point falls in; joins district_indicators, mpi_districts, health_access_district",
+     "description": "Pakistan Data Atlas’s 147-district key of the polygon the point falls in; joins district_indicators, mpi_districts, health_access_district",
      "derived": true
     },
     {
@@ -7492,7 +7492,7 @@
    "provenance": {
     "type": "mixed",
     "label": "Includes derived",
-    "note": "Facilities as published; the care grouping and the 2023 district (point in polygon) are assigned by Data Darbar.",
+    "note": "Facilities as published; the care grouping and the 2023 district (point in polygon) are assigned by Pakistan Data Atlas.",
     "derived_columns": [
      "care_group",
      "in_care_layer",
@@ -7635,7 +7635,7 @@
     {
      "name": "district_key",
      "type": "VARCHAR",
-     "description": "Data Darbar’s 147-district key of the polygon the point falls in; joins district_indicators, mpi_districts, health_access_district",
+     "description": "Pakistan Data Atlas’s 147-district key of the polygon the point falls in; joins district_indicators, mpi_districts, health_access_district",
      "derived": true
     },
     {
@@ -7697,7 +7697,7 @@
     {
      "name": "cod_district_key",
      "type": "VARCHAR",
-     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Data Darbar’s district_key"
+     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Pakistan Data Atlas’s district_key"
     },
     {
      "name": "cod_adm2_pcode",
@@ -7881,7 +7881,7 @@
    "provenance": {
     "type": "mixed",
     "label": "Includes derived",
-    "note": "The IMF’s figures; which are projections is set by Data Darbar from the edition date.",
+    "note": "The IMF’s figures; which are projections is set by Pakistan Data Atlas from the edition date.",
     "derived_columns": [
      "is_projection"
     ]
@@ -7911,7 +7911,7 @@
     {
      "name": "cod_district_key",
      "type": "VARCHAR",
-     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Data Darbar’s district_key"
+     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Pakistan Data Atlas’s district_key"
     },
     {
      "name": "province",
@@ -8199,7 +8199,7 @@
     {
      "name": "cod_district_key",
      "type": "VARCHAR",
-     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Data Darbar’s district_key"
+     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Pakistan Data Atlas’s district_key"
     },
     {
      "name": "province",
@@ -9320,7 +9320,7 @@
    "file": "mouza_crosswalk.parquet",
    "bytes": 17991,
    "rows": 595,
-   "description": "Maps each PBS tehsil to the ADM3 polygon Data Darbar maps it on.",
+   "description": "Maps each PBS tehsil to the ADM3 polygon Pakistan Data Atlas maps it on.",
    "notes": "MANY-TO-ONE by design: PBS enumerates 595 tehsils against the boundary file's 553, because it carries sub-tehsils created after the polygons were drawn. Since every Mouza Census figure is a count of mouzas, summing several PBS tehsils into one polygon is the correct operation — group by tehsil_id and sum before taking any share. match records how each row was resolved: exact_name, variant (same place spelled differently), contained, fuzzy, only_tehsil_in_district, parent (a sub-tehsil folded into the unit it was carved from), and approx (no polygon exists for the area, so it was placed in a neighbour — treat those tehsils' placement as a judgement call). All 48,738 mouzas are assigned. The 10 unresolved rows all have zero mouzas.",
    "unit": null,
    "source": "PBS Mouza Census 2020 frame × geoBoundaries PAK ADM3 (Runfola et al. 2020, PLoS ONE 15(4); CC BY 4.0)",
@@ -9404,7 +9404,7 @@
    "provenance": {
     "type": "derived",
     "label": "Derived",
-    "note": "Data Darbar’s match of PBS tehsils to boundary polygons.",
+    "note": "Pakistan Data Atlas’s match of PBS tehsils to boundary polygons.",
     "derived_columns": []
    },
    "keys": [
@@ -10698,7 +10698,7 @@
    "licence": {
     "reuse": "open",
     "label": "Open",
-    "note": "Computed by Data Darbar from PBS PSLM/HIES microdata.",
+    "note": "Computed by Pakistan Data Atlas from PBS PSLM/HIES microdata.",
     "terms": [
      {
       "key": "pbs-open",
@@ -11059,7 +11059,7 @@
    "provenance": {
     "type": "mixed",
     "label": "Includes derived",
-    "note": "A register compiled from every report: spellings, first and last years are Data Darbar’s.",
+    "note": "A register compiled from every report: spellings, first and last years are Pakistan Data Atlas’s.",
     "derived_columns": [
      "name_variants",
      "first_fy",
@@ -11244,7 +11244,7 @@
   {
    "name": "place_indicator_index",
    "file": "place_indicator_index.parquet",
-   "bytes": 119793,
+   "bytes": 119790,
    "rows": 5417,
    "description": "One row per indicator Places can draw, curated and census alike.",
    "notes": "The picker reads this and nothing else: 296 curated indicators beside 37,971 census series, with the words a reader sees and the number of shapes behind each. source says where the values are — place_indicators, or a census panel — which is what lets one list cover both without copying 17 MB of census into a table it does not fit. shapes counts shapes and units counts census units; they differ wherever a unit is drawn across its successors.",
@@ -11402,7 +11402,7 @@
    "provenance": {
     "type": "derived",
     "label": "Derived",
-    "note": "Metadata about the indicators, built by Data Darbar.",
+    "note": "Metadata about the indicators, built by Pakistan Data Atlas.",
     "derived_columns": []
    },
    "keys": []
@@ -11498,7 +11498,7 @@
    "provenance": {
     "type": "mixed",
     "label": "Includes derived",
-    "note": "Values are the source’s or Data Darbar’s by indicator — place_indicator_index.derived says which. A value drawn on a later-split unit is repeated on each successor shape.",
+    "note": "Values are the source’s or Pakistan Data Atlas’s by indicator — place_indicator_index.derived says which. A value drawn on a later-split unit is repeated on each successor shape.",
     "derived_columns": []
    },
    "span": {
@@ -11528,7 +11528,7 @@
     {
      "name": "cod_district_key",
      "type": "VARCHAR",
-     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Data Darbar’s district_key"
+     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Pakistan Data Atlas’s district_key"
     },
     {
      "name": "cod_adm2_pcode",
@@ -12677,7 +12677,7 @@
     {
      "name": "district_key",
      "type": "VARCHAR",
-     "description": "Data Darbar district key"
+     "description": "Pakistan Data Atlas district key"
     },
     {
      "name": "district",
@@ -12899,7 +12899,7 @@
    "licence": {
     "reuse": "open",
     "label": "Open",
-    "note": "Derived by Data Darbar from schools_pk, WorldPop and the Malaria Atlas friction surface.",
+    "note": "Derived by Pakistan Data Atlas from schools_pk, WorldPop and the Malaria Atlas friction surface.",
     "terms": [
      {
       "key": "cc-by-4.0",
@@ -12934,7 +12934,7 @@
    "description": "Distance to the nearest government school by sex and level, and school counts, one row per tehsil (498 of 553 ADM3 polygons).",
    "notes": "The tehsil version of school_access_district, by the same method: population-weighted median straight-line km (Lambert conformal conic, 1 km WorldPop 2020 cells) to the nearest school of that sex and level in the cell's own REGION network — a tehsil's residents can use the next tehsil's schools, so its distance is not a function of its own school count. gap_*_km = girls − boys (positive = girls further). *_over5km_pct is the population share more than 5 km away. *_schools count schools whose point falls in the polygon. coverage_pct is the share of the polygon's population that lay inside the analysed region; rows under 50% (slivers of the merged districts and of AJK's other districts inside a neighbouring district polygon) are dropped, so 498 tehsils carry data and 55 do not. The 553 polygons are the Mouza Census ADM3 frame (mouza_crosswalk.dd_id) rather than PBS's 2023 tehsils. Read coord_tier before comparing across provinces: Punjab's positions are geocoded (half at settlement precision, the rest at markaz or tehsil centroids), so Punjab tehsil values are a district-scale picture, not a local one. Sindh networks are by name designation; the designated gap is an upper bound (see school_access_district's mixed and attendance columns). This is the table the map's Education → Distance to School layer draws.",
    "unit": "km, per cent",
-   "source": "Adaad school layer (schools_pk) × WorldPop 2020 × Data Darbar ADM3 polygons",
+   "source": "Adaad school layer (schools_pk) × WorldPop 2020 × Pakistan Data Atlas ADM3 polygons",
    "columns": [
     {
      "name": "dd_id",
@@ -12949,7 +12949,7 @@
     {
      "name": "district_key",
      "type": "VARCHAR",
-     "description": "Data Darbar district key"
+     "description": "Pakistan Data Atlas district key"
     },
     {
      "name": "region",
@@ -13071,7 +13071,7 @@
    "licence": {
     "reuse": "open",
     "label": "Open",
-    "note": "Derived by Data Darbar from schools_pk and WorldPop.",
+    "note": "Derived by Pakistan Data Atlas from schools_pk and WorldPop.",
     "terms": [
      {
       "key": "cc-by-4.0",
@@ -13115,7 +13115,7 @@
     {
      "name": "district_key",
      "type": "VARCHAR",
-     "description": "Data Darbar key for district rows"
+     "description": "Pakistan Data Atlas key for district rows"
     },
     {
      "name": "sex",
@@ -13182,7 +13182,7 @@
    "licence": {
     "reuse": "open",
     "label": "Open",
-    "note": "Derived by Data Darbar from schools_pk and WorldPop.",
+    "note": "Derived by Pakistan Data Atlas from schools_pk and WorldPop.",
     "terms": [
      {
       "key": "cc-by-4.0",
@@ -13287,7 +13287,7 @@
    "licence": {
     "reuse": "open",
     "label": "Open",
-    "note": "Data Darbar’s ledger of the school layer.",
+    "note": "Pakistan Data Atlas’s ledger of the school layer.",
     "terms": [
      {
       "key": "cc-by-4.0",
@@ -13300,7 +13300,7 @@
    "provenance": {
     "type": "derived",
     "label": "Derived",
-    "note": "Data Darbar’s coverage ledger.",
+    "note": "Pakistan Data Atlas’s coverage ledger.",
     "derived_columns": []
    },
    "keys": []
@@ -13323,7 +13323,7 @@
     {
      "name": "district_key",
      "type": "VARCHAR",
-     "description": "Data Darbar key"
+     "description": "Pakistan Data Atlas key"
     },
     {
      "name": "mouza_district",
@@ -13780,7 +13780,7 @@
    "provenance": {
     "type": "derived",
     "label": "Derived",
-    "note": "Rank correlations computed by Data Darbar.",
+    "note": "Rank correlations computed by Pakistan Data Atlas.",
     "derived_columns": []
    },
    "keys": []
@@ -13803,7 +13803,7 @@
     {
      "name": "district_key",
      "type": "VARCHAR",
-     "description": "Data Darbar key"
+     "description": "Pakistan Data Atlas key"
     },
     {
      "name": "tehsil_key",
@@ -14014,12 +14014,12 @@
     {
      "name": "district_key",
      "type": "VARCHAR",
-     "description": "Data Darbar district key of the source district (successors folded into parents) — joins district_indicators, mpi_districts, school_access_district"
+     "description": "Pakistan Data Atlas district key of the source district (successors folded into parents) — joins district_indicators, mpi_districts, school_access_district"
     },
     {
      "name": "district_key_boundary",
      "type": "VARCHAR",
-     "description": "Data Darbar district whose polygon contains the point; NULL when no position or outside every polygon (coast, border)",
+     "description": "Pakistan Data Atlas district whose polygon contains the point; NULL when no position or outside every polygon (coast, border)",
      "derived": true
     },
     {
@@ -14199,7 +14199,7 @@
     {
      "name": "analysis_district_key_boundary",
      "type": "VARCHAR",
-     "description": "Frozen September 2026 analysis snapshot: Data Darbar district whose polygon contains the point; NULL when no position or outside every polygon (coast, border)",
+     "description": "Frozen September 2026 analysis snapshot: Pakistan Data Atlas district whose polygon contains the point; NULL when no position or outside every polygon (coast, border)",
      "derived": true
     },
     {
@@ -14296,7 +14296,7 @@
    "provenance": {
     "type": "mixed",
     "label": "Includes derived",
-    "note": "Schools as the registers list them. Standardised levels, the gender read from the name, the district by polygon and the analysis fields are Data Darbar’s; so are the positions themselves where coord_method is not gps_at_source (multilaterated or geocoded).",
+    "note": "Schools as the registers list them. Standardised levels, the gender read from the name, the district by polygon and the analysis fields are Pakistan Data Atlas’s; so are the positions themselves where coord_method is not gps_at_source (multilaterated or geocoded).",
     "derived_columns": [
      "level_std",
      "primary_plus",
@@ -14738,7 +14738,7 @@
    "licence": {
     "reuse": "open",
     "label": "Open",
-    "note": "The crosswalk is Data Darbar’s work.",
+    "note": "The crosswalk is Pakistan Data Atlas’s work.",
     "terms": [
      {
       "key": "pbs-open",
@@ -14780,7 +14780,7 @@
     {
      "name": "cod_district_key",
      "type": "VARCHAR",
-     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Data Darbar’s district_key"
+     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Pakistan Data Atlas’s district_key"
     },
     {
      "name": "province",
@@ -15088,7 +15088,7 @@
    "bytes": 1319956,
    "rows": 79941,
    "description": "Imports and exports by trading partner, fiscal year and period, January 2003 onwards.",
-   "notes": "253 partners, from PBS’s rebuilt trade portal (Pakistan Trade Pulse), one month at a time. Quarters (Q1–Q4) and years (FY_from_quarters) are the months added by Data Darbar, and partner rows add up to the totals exactly in every month. 2002-03 is January–June 2003 only and in rupees; dollars run from July 2003. The rebuilt portal also corrects the earlier pull: July–September 2025 had been doubled, as had 2007-08 exports and January–June 2012 imports, and imports that the old portal left unattributed before 2011-12 are now the UAE’s. Imports from 2020-21 are revised up, by 10.5 per cent in 2024-25, without an explanation from PBS. This is aggregate trade and does not replace trade_hs8, which has the 8-digit product detail.",
+   "notes": "253 partners, from PBS’s rebuilt trade portal (Pakistan Trade Pulse), one month at a time. Quarters (Q1–Q4) and years (FY_from_quarters) are the months added by Pakistan Data Atlas, and partner rows add up to the totals exactly in every month. 2002-03 is January–June 2003 only and in rupees; dollars run from July 2003. The rebuilt portal also corrects the earlier pull: July–September 2025 had been doubled, as had 2007-08 exports and January–June 2012 imports, and imports that the old portal left unattributed before 2011-12 are now the UAE’s. Imports from 2020-21 are revised up, by 10.5 per cent in 2024-25, without an explanation from PBS. This is aggregate trade and does not replace trade_hs8, which has the 8-digit product detail.",
    "unit": "rupees and US dollars",
    "source": "PBS Pakistan Trade Pulse (trade.data.gov.pk), pull of 2026-10-24",
    "columns": [
@@ -15165,7 +15165,7 @@
    "provenance": {
     "type": "mixed",
     "label": "Includes derived",
-    "note": "Monthly rows are as published; Q1–Q4 and FY_from_quarters are the months summed by Data Darbar.",
+    "note": "Monthly rows are as published; Q1–Q4 and FY_from_quarters are the months summed by Pakistan Data Atlas.",
     "derived_columns": []
    },
    "span": {
@@ -15552,7 +15552,7 @@
    "provenance": {
     "type": "derived",
     "label": "Derived",
-    "note": "A comparison of PBS’s totals computed by Data Darbar.",
+    "note": "A comparison of PBS’s totals computed by Pakistan Data Atlas.",
     "derived_columns": []
    },
    "span": {
@@ -15580,7 +15580,7 @@
     {
      "name": "cod_district_key",
      "type": "VARCHAR",
-     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Data Darbar’s district_key"
+     "description": "the district’s key on the 160-district COD frame, an upper-case name; not Pakistan Data Atlas’s district_key"
     },
     {
      "name": "province",

@@ -39,7 +39,7 @@
   if (dict) dict.addEventListener('click', function () {
     catalog().then(function (cat) {
       if (!window.DD_EXPORT) return;
-      var md = DD_EXPORT.readme(cat, cat.tables, { title: 'Data Darbar warehouse — data dictionary' });
+      var md = DD_EXPORT.readme(cat, cat.tables, { title: 'Pakistan Data Atlas warehouse — data dictionary' });
       var a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown;charset=utf-8' }));
       a.download = 'data-darbar-data-dictionary.md';

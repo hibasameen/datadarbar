@@ -5,7 +5,7 @@ The two tables here are the data behind Adaad's *The unequal road to care*
 modelled travel time from every populated 1 km cell in Pakistan to the nearest
 mapped health facility, on the Malaria Atlas Project's motorised (2019) and
 walking-only (2020) accessibility surfaces (Weiss et al., *Nature Medicine* 26,
-2020), weighted by WorldPop 2020, aggregated to Data Darbar's 147 districts and
+2020), weighted by WorldPop 2020, aggregated to Pakistan Data Atlas's 147 districts and
 553 tehsils. `build_web_warehouse.py` reads them into the public warehouse as
 `health_access_district` and `health_access_tehsil`; `build_map_payload.py`
 writes them into `window.DD_POV` (`health_districts`, `health_tehsils`) in

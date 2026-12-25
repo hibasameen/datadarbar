@@ -1,6 +1,6 @@
 """PSLM 2019-20 education indicators split by sex, at district level.
 
-Data Darbar already carries `pslm_net_enrolment_rate` and
+Pakistan Data Atlas already carries `pslm_net_enrolment_rate` and
 `pslm_pct_never_attended` as district totals (built in build_dataset.py,
 `load_pslm`).  Neither is disaggregated by sex, so the warehouse cannot
 answer "how many girls are in school here?" — the only sex-split education
@@ -59,7 +59,7 @@ SEXES = {1: "male", 2: "female"}
 
 
 def district_key_map(pslm_dir: Path) -> dict[int, str]:
-    """PSLM district code -> Data Darbar district_key, exactly as load_pslm does."""
+    """PSLM district code -> Pakistan Data Atlas district_key, exactly as load_pslm does."""
     with pd.io.stata.StataReader(str(pslm_dir / "roster.dta")) as reader:
         labels = reader.value_labels().get("district", {})
     out = {}
@@ -144,7 +144,7 @@ def verify(pslm_dir: Path, districts_json: Path) -> pd.DataFrame:
 
     If the pooled (both-sex) figures computed here match the published
     `pslm_net_enrolment_rate` and `pslm_pct_never_attended`, then the sex
-    split is a decomposition of what Data Darbar already ships, not a
+    split is a decomposition of what Pakistan Data Atlas already ships, not a
     parallel estimate on a different basis.
     """
     edu = load(pslm_dir)

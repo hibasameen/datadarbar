@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Build the *web* warehouse: the Parquet files + catalog that app/query.html
-loads into DuckDB-WASM so anyone can run SQL against Data Darbar in their browser.
+loads into DuckDB-WASM so anyone can run SQL against Pakistan Data Atlas in their browser.
 
 Design note
 -----------
@@ -41,7 +41,7 @@ OUT = APP / "data" / "warehouse"
 
 DEFAULT_SRC = Path(
     os.path.expanduser(
-        "~/Library/Mobile Documents/com~apple~CloudDocs/Data Darbar/data_darbar_warehouse"
+        "~/Library/Mobile Documents/com~apple~CloudDocs/Pakistan Data Atlas/data_darbar_warehouse"
     )
 )
 
@@ -51,7 +51,7 @@ DEFAULT_SRC = Path(
 # fetch a few MB when the browser can do HTTP range requests.
 PQ = "(FORMAT PARQUET, COMPRESSION ZSTD, COMPRESSION_LEVEL 12, ROW_GROUP_SIZE 122880)"
 # An absolute path into a local checkout, up to and including the project folder.
-LOCAL_PATH = r'/Users/[^"]*?/Data Darbar/'
+LOCAL_PATH = r'/Users/[^"]*?/Pakistan Data Atlas/'
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -374,7 +374,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
     con.register("df_district", _to_arrow(rows))
     register(
         "district_indicators",
-        "Every district-level indicator in Data Darbar, one row per district × indicator × year.",
+        "Every district-level indicator in Pakistan Data Atlas, one row per district × indicator × year.",
         "Long format so heterogeneous sources share one table. Filter `kind = 'indicator'` "
         "for the measures themselves; kind='quality' rows carry the sample size and small-n "
         "flag for the same prefix, and kind='provenance' rows record borrowed estimates. "
@@ -387,7 +387,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
         "use original PBS Table 15 (2017) and Table 13 (2023); see the website methodology. "
         "Missing source counts are unavailable, not zero.",
         {
-            "district_key": "normalised join key used across Data Darbar",
+            "district_key": "normalised join key used across Pakistan Data Atlas",
             "district": "display name",
             "province": "province / territory",
             "dataset": "source dataset (Census 2017/23, PSLM 2019-20, LFS, HIES, PDHS…)",
@@ -586,7 +586,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
 
     register(
         "mouza_crosswalk",
-        "Maps each PBS tehsil to the ADM3 polygon Data Darbar maps it on.",
+        "Maps each PBS tehsil to the ADM3 polygon Pakistan Data Atlas maps it on.",
         "MANY-TO-ONE by design: PBS enumerates 595 tehsils against the boundary file's 553, "
         "because it carries sub-tehsils created after the polygons were drawn. Since every "
         "Mouza Census figure is a count of mouzas, summing several PBS tehsils into one polygon "
@@ -654,7 +654,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
         "where geocoded points cross a boundary. Distances depend on the whole network, not the district's own "
         "schools, so a district with few schools can still be close to the next district's.",
         {
-            "region": "analysis region", "district_key": "Data Darbar district key", "district": "display name",
+            "region": "analysis region", "district_key": "Pakistan Data Atlas district key", "district": "display name",
             "all_km": "median km to nearest school, either sex", "boys_km": "median km to nearest boys' school",
             "girls_km": "median km to nearest girls' school", "gap_km": "girls_km − boys_km",
             "all_min": "median walking minutes, any school", "boys_min": "median walking minutes, boys' school",
@@ -705,7 +705,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
         "the designated gap is an upper bound (see school_access_district's mixed and attendance columns). "
         "This is the table the map's Education → Distance to School layer draws.",
         {
-            "dd_id": "ADM3 identifier — joins mouza_crosswalk.dd_id, tehsil_satellite.tehsil_id", "tehsil": "tehsil name in the ADM3 frame", "district_key": "Data Darbar district key",
+            "dd_id": "ADM3 identifier — joins mouza_crosswalk.dd_id, tehsil_satellite.tehsil_id", "tehsil": "tehsil name in the ADM3 frame", "district_key": "Pakistan Data Atlas district key",
             "region": "analysis region", "coord_tier": "coverage grade of the region's positions (A to C)",
             "pop": "population of the analysed cells (WorldPop 2020)", "coverage_pct": "share of the polygon's population analysed",
             "girls_primary_km": "median km to nearest girls' school, any level", "boys_primary_km": "as girls_, boys", "gap_primary_km": "girls − boys, any level",
@@ -717,7 +717,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
             "girls_high_schools": "girls' high-plus schools inside the polygon", "boys_high_schools": "as girls_, boys",
             "girls_share_middle_pct": "girls' share of middle-plus schools inside the polygon, %", "release": "release tag",
         },
-        "Adaad school layer (schools_pk) × WorldPop 2020 × Data Darbar ADM3 polygons",
+        "Adaad school layer (schools_pk) × WorldPop 2020 × Pakistan Data Atlas ADM3 polygons",
         f"SELECT * FROM read_csv_auto('{(sc_dir / 'school_access_tehsil.csv').as_posix()}') ORDER BY region, district_key, dd_id",
         unit="km, per cent",
     )
@@ -733,7 +733,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
         "are in school_access_district. tier and sector repeat the coverage ledger's grade and the 'government "
         "schools only' scope.",
         {
-            "region": "analysis region", "geography_type": "region | district", "district_key": "Data Darbar key for district rows",
+            "region": "analysis region", "geography_type": "region | district", "district_key": "Pakistan Data Atlas key for district rows",
             "sex": "girls | boys", "level": "primary (any school) | middle (middle-plus) | high (high-plus)",
             "network_schools": "schools in the region's network for this sex and level", "pop": "population of the geography (WorldPop 2020 sum)",
             "mean_km": "population-weighted mean km", "median_km": "population-weighted median km",
@@ -783,7 +783,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
         "sector. Run on the released table (in_analysis rows), so these figures describe schools_pk, not the "
         "raw registers.",
         {
-            "region": "region", "district_key": "Data Darbar key", "mouza_district": "district(s) as PBS names them (successors joined with +)",
+            "region": "region", "district_key": "Pakistan Data Atlas key", "mouza_district": "district(s) as PBS names them (successors joined with +)",
             "layer_district": "district name in the layer", "status": "matched | absent from harvest | harvest only (no mouza rows: the layer has schools but PBS enumerated no rural mouza there, e.g. Karachi's urban districts)", "rural_mouzas": "rural mouzas in the district",
             "flag": "test outcomes: boys/girls middle-plus or primary under half; girls undercounted relative to boys",
             "release": "release tag",
@@ -811,7 +811,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
         "sub-divisions do not exist in the SELD roster. Sindh matches 104 of its 110 rural talukas. Read flags "
         "with the same caveats as school_validation_district, and with min_m = 5 mouzas rather than 10.",
         {
-            "region": "region", "district_key": "Data Darbar key", "tehsil_key": "normalised tehsil name used to match",
+            "region": "region", "district_key": "Pakistan Data Atlas key", "tehsil_key": "normalised tehsil name used to match",
             "mouza_tehsil": "tehsil as PBS names it", "layer_tehsil": "tehsil as the register names it",
             "status": "matched | absent from harvest", "rural_mouzas": "rural mouzas", "flag": "test outcomes", "release": "release tag",
         } | {f"mouzas_with_{x}_{l}": f"mouzas reporting a {'boys' if x=='B' else 'girls'}' {l} institution" for x in 'BG' for l in ('primary', 'middle', 'high')}
@@ -852,7 +852,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
         "same frame as school_access_district; 130 rows. *_in_school_pct = enrolled ÷ population aged 5–16. "
         "*_never and *_out_of_school follow PBS's definitions (never attended; never attended plus dropped out). "
         "This is the age-matched outcome the piece uses; Table 12's all-ages complement runs about 0.7 points higher.",
-        {"district": "district (parent frame)", "constituents": "census districts summed into the row", "district_key": "Data Darbar key",
+        {"district": "district (parent frame)", "constituents": "census districts summed into the row", "district_key": "Pakistan Data Atlas key",
          "enrol_gap_pp": "boys_in_school_pct − girls_in_school_pct", "release": "release tag"}
         | {f"{s}{a}_{m}_5_16": f"{s}{' ' + a.strip('_') if a else ''} {m.replace('_', ' ')}, ages 5–16" for s in ('girls', 'boys') for a in ('', '_rural', '_urban') for m in ('pop', 'enrolled', 'never', 'out_of_school')}
         | {f"{s}{a}_in_school_pct": f"{s}{' ' + a.strip('_') if a else ''} enrolled ÷ population 5–16, %" for s in ('girls', 'boys') for a in ('', '_rural', '_urban')},
@@ -866,7 +866,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
     print("health access…")
     ha_dir = REPO / "etl" / "health_access"
     HA_SOURCE = ("Malaria Atlas Project accessibility surfaces (Weiss et al. 2020, Nature Medicine 26: motorised 2019, "
-                 "walking-only 2020), clipped to Pakistan; WorldPop 2020 UN-adjusted 1 km population; Data Darbar boundaries. "
+                 "walking-only 2020), clipped to Pakistan; WorldPop 2020 UN-adjusted 1 km population; Pakistan Data Atlas boundaries. "
                  "Built for Adaad's September 2026 issue.")
     HA_NOTE = ("Travel time is MODELLED: the cost of crossing each 1 km cell on the friction surface, summed along the "
                "least-cost path to the nearest mapped health facility. The facility set behind the surfaces is OpenStreetMap "
@@ -887,7 +887,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
         "to Care (tehsil) layer draws.",
         {
             "dd_id": "ADM3 identifier — joins mouza_crosswalk.dd_id, tehsil_satellite.tehsil_id, school_access_tehsil.dd_id",
-            "tehsil": "tehsil name", "district_key": "Data Darbar district key", "province": "province or territory",
+            "tehsil": "tehsil name", "district_key": "Pakistan Data Atlas district key", "province": "province or territory",
             "merged_district": "1 for the seven ex-FATA merged districts", "n_px": "valid 1 km cells", "pop_2020": "WorldPop 2020 population on those cells",
             "mot_mean": "motorised minutes, unweighted mean of cells", "mot_popw_mean": "motorised minutes, population-weighted mean",
             "wal_mean": "walking minutes, unweighted mean of cells", "wal_popw_mean": "walking minutes, population-weighted mean",
@@ -908,7 +908,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
         "poorest MPI quintile is 47 minutes from care motorised against 5 for the least poor). The seven ex-FATA merged "
         "districts are Khyber Pakhtunkhwa and carry merged_district = 1.",
         {
-            "district_key": "Data Darbar district key — joins district_indicators, mpi_districts, school_access_district", "district": "district name",
+            "district_key": "Pakistan Data Atlas district key — joins district_indicators, mpi_districts, school_access_district", "district": "district name",
             "province": "province or territory", "merged_district": "1 for the seven ex-FATA merged districts", "n_px": "valid 1 km cells",
             "pop_2020": "WorldPop 2020 population on those cells",
             "mot_mean": "motorised minutes, unweighted mean of cells", "mot_median": "motorised minutes, unweighted median of cells",
@@ -1435,7 +1435,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
             "including 'EDUCATOINAL ATTAINMENT'.",
             {**CENSUS_SHARED,
              **_MAP_DOCS,
-             "dds_id": "Data Darbar sub-district identifier, present on every row",
+             "dds_id": "Pakistan Data Atlas sub-district identifier, present on every row",
              "dd_id": "identifier used by the site's tehsil geometry; NULL on district rows",
              "adm3_pcode": "COD-AB ADM3 code; NULL on district rows and on units without a match",
              "is_rate": "the value is a rate or percentage and must not be summed",
@@ -1782,7 +1782,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
             "climate, fire, forest and flood tables \u2014 name their districts by an "
             "upper-case district_key on a 160-district frame: the 136 census districts "
             "rebuilt from COD tehsils, plus Azad Jammu & Kashmir and Gilgit-Baltistan as "
-            "COD draws them. That key, cod_district_key here, is not Data Darbar\u2019s "
+            "COD draws them. That key, cod_district_key here, is not Pakistan Data Atlas\u2019s "
             "district_key, and nothing on the map joins to it; district_code does. 127 districts are matched "
             "through their COD tehsil codes, which PBS\u2019s tehsil layer carries; 29 by "
             "name, because no COD tehsil code survives there (all of AJK and GB, and "
@@ -1798,7 +1798,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
             "cod_adm2_pcode, except for COD\u2019s Lehri (PK218): its two tehsils went "
             "to Kachhi and Sibi, so it has no single home.",
             {"cod_district_key": "the district_key of tables drawn on the COD frame, an "
-                                 "upper-case name; not Data Darbar\u2019s district_key",
+                                 "upper-case name; not Pakistan Data Atlas\u2019s district_key",
              "district_2023": "the frame\u2019s district name",
              "cod_adm2_pcode": "COD-AB district p-code; Surab carries PK233, COD\u2019s "
                                "Shaheed Sikandarabad renamed; blank for Keamari, built "
@@ -1817,7 +1817,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
                               "polygon",
              "note": "where the two layers disagree, or the frame has a known flaw"},
             "OCHA COD-AB Pakistan v01 (HDX, World Food Programme SDI) and PBS Digital "
-            "Census 2023 boundaries; matched by Data Darbar",
+            "Census 2023 boundaries; matched by Pakistan Data Atlas",
             f"SELECT * FROM read_csv('{(GEO / 'district_crosswalk_cod_2023.csv').as_posix()}', "
             f"{CSV_OPTS}, types={{'district_code': 'VARCHAR'}})",
             unit="districts",
@@ -2296,7 +2296,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
         "January 2003 onwards.",
         "253 partners, from PBS\u2019s rebuilt trade portal (Pakistan Trade Pulse), "
         "one month at a time. Quarters (Q1\u2013Q4) and years (FY_from_quarters) are "
-        "the months added by Data Darbar, and partner rows add up to the totals "
+        "the months added by Pakistan Data Atlas, and partner rows add up to the totals "
         "exactly in every month. 2002-03 is January\u2013June 2003 only and in rupees; "
         "dollars run from July 2003. The rebuilt portal also corrects the earlier "
         "pull: July\u2013September 2025 had been doubled, as had 2007-08 exports and "
@@ -2422,7 +2422,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
             "Census 2023\u2019s count of enumerated structures \u2014 24 kinds, from schools "
             "and hospitals to factories, mosques and police stations \u2014 by district "
             "and tehsil.",
-            "The only table here that covers the whole frame Data Darbar draws: 156 "
+            "The only table here that covers the whole frame Pakistan Data Atlas draws: 156 "
             "districts and 649 tehsils, every district of Azad Jammu & Kashmir and "
             "Gilgit-Baltistan included. Neither census panel has a row for either, so "
             "for those 58 tehsils these are the only values on the site. Two "
@@ -2454,7 +2454,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
             "1981\u201382 to 2024\u201325.",
             "108 crops over 122 districts and 44 fiscal years. Every district "
             "code joins the PBS 2023 layer exactly, but the frame is older than "
-            "that layer: 34 of the 156 districts Data Darbar draws have no crop "
+            "that layer: 34 of the 156 districts Pakistan Data Atlas draws have no crop "
             "rows at all \u2014 every district of Azad Jammu & Kashmir and "
             "Gilgit-Baltistan, which have their own agricultural authorities, six "
             "of Karachi\u2019s seven, the most recently created districts "
@@ -2630,10 +2630,10 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
 
     # ── catalog ──────────────────────────────────────────────────────────────
     catalog = {
-        "name": "Data Darbar",
+        "name": "Pakistan Data Atlas",
         "version": 1,
         "generated": _today(),
-        "license": "Data Darbar\u2019s derived data CC BY 4.0 unless a table states other "
+        "license": "Pakistan Data Atlas\u2019s derived data CC BY 4.0 unless a table states other "
                    "terms (each table\u2019s licence field) · code MIT",
         "kinds": [{"key": k, "label": l, "about": a} for k, l, a in KINDS],
         "tables": sorted(tables, key=lambda t: t["name"]),
@@ -2696,7 +2696,7 @@ def register_agri_census(register):
             "review of 24 July 2025 recommended further analysis of Sindh\u2019s "
             "farm-size distribution (section 17.3). In Sindh, use farm areas and the "
             "province figures; do not rank or compare districts on farm counts, average "
-            "farm size or any per-farm rate. The check is Data Darbar\u2019s, on "
+            "farm size or any per-farm rate. The check is Pakistan Data Atlas\u2019s, on "
             "Table 1.1 as published (1 November 2026). "
             "The geography is "
             "PBS\u2019s 2023 district frame, joining the geography layer on district_code; "
@@ -2897,7 +2897,7 @@ def register_agri_census_2010(register):
              "first_pdf_page": "page of the source PDF where the table starts",
              "source_pdf": "the PDF file", "col_index": "PBS\u2019s printed column number",
              "header_guess": "header text assigned to the column by position; a guess"},
-            "PBS Agricultural Census 2010 tabulation PDFs, saved 2026-11-01; headers placed by Data Darbar",
+            "PBS Agricultural Census 2010 tabulation PDFs, saved 2026-11-01; headers placed by Pakistan Data Atlas",
             f"SELECT * FROM '{f.as_posix()}'",
         )
 

@@ -23,7 +23,7 @@ PLACE = {
     'district_code': 'PBS Census 2023 district code of the polygon the point falls in; joins place_indicators and the census panels',
     'district_2023': 'that district’s name on the PBS 2023 layer',
     'province_2023': 'its province or territory on the PBS 2023 layer',
-    'district_key': 'Data Darbar’s 147-district key of the polygon the point falls in; joins district_indicators, mpi_districts, health_access_district',
+    'district_key': 'Pakistan Data Atlas’s 147-district key of the polygon the point falls in; joins district_indicators, mpi_districts, health_access_district',
     'release': 'the source’s own date', 'source': 'source and licence',
 }
 

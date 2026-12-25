@@ -37,7 +37,7 @@ ALIAS = {'kambershahdadkot':'kambar','kamberatshahdadkot':'kambar','kambarshahda
  'nausheroferoze':'naushahroferoze','naushehroferoze':'naushahroferoze','kashmoreatkandhkot':'kashmore','dikhan':'deraismailkhan',
  'lehri':'sibi','hattianbala':'hattian','sudhnutti':'sudhnoti'}
 
-# Mouza-side district keys -> Data Darbar district keys (spaces removed), which is
+# Mouza-side district keys -> Pakistan Data Atlas district keys (spaces removed), which is
 # what schools_pk.district_key and national_distance_stats.geography carry.
 MK = {'qilaabdullah':'killaabdullah','qilasaifullah':'killasaifullah','kambar':'kambarshahdadkot',
       'naushahroferoze':'naushehroferoze','astore':'astor','ghanche':'ghanchi','hunza':'hunzanagar','nagar':'hunzanagar',

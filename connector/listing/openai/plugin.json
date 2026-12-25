@@ -1,0 +1,107 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pakistan-data-atlas",
+  "version": "1.0.0",
+  "description": "Look up and query official statistics on Pakistan, with sources and caveats.",
+  "author": {
+    "name": "Hiba Sameen",
+    "url": "https://darbar.adaad.org/"
+  },
+  "homepage": "https://darbar.adaad.org/",
+  "repository": "https://github.com/hibasameen/datadarbar",
+  "license": "MIT",
+  "keywords": [
+    "pakistan",
+    "statistics",
+    "census",
+    "districts",
+    "open data",
+    "trade",
+    "budget",
+    "gdp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Pakistan Data Atlas",
+        "shortDescription": "Pakistan statistics, sourced",
+        "longDescription": "Pakistan Data Atlas answers questions from an open warehouse of official Pakistani statistics: 118 documented tables covering districts and tehsils, the census, household surveys, health, schools, trade, the budget, national accounts, energy, climate, crime and the courts.\n\nAsk for one district's figures, rank districts on an indicator, or query any table. Each answer names its source and carries the caveats recorded for that table, such as small survey samples and boundary changes between censuses.\n\nIt is free and read-only, and needs no account. Data comes from the Pakistan Bureau of Statistics, the State Bank of Pakistan and other published sources, each under its own licence. The Atlas is an independent project, not a government service.",
+        "developerName": "Hiba Sameen",
+        "category": "Data & Analytics",
+        "capabilities": [
+          "Look up district figures",
+          "Rank districts on an indicator",
+          "Read table documentation and caveats",
+          "Run read-only SQL"
+        ],
+        "websiteURL": "https://darbar.adaad.org/connect.html",
+        "supportURL": "https://github.com/hibasameen/datadarbar/issues",
+        "privacyPolicyURL": "https://darbar.adaad.org/privacy.html",
+        "termsOfServiceURL": "https://darbar.adaad.org/terms.html",
+        "defaultPrompt": [
+          "Which ten districts of Pakistan had the lowest female literacy in 2023?",
+          "How has Pakistan's federal tax collection changed by head since 2010?",
+          "What is known about child nutrition in Tharparkar?"
+        ],
+        "brandColor": "#1E6B3C",
+        "brandColorDark": "#E8B830",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Rank districts on a census indicator",
+              "prompt": "Using Pakistan Data Atlas, which five districts had the lowest female literacy in the 2023 census?",
+              "tools_triggered": "search_indicators, compare_districts",
+              "expected_behavior": "Lists Kohistan (11.0%), Dera Bugti (11.9%), Bajaur (12.3%), Tor Ghar (12.5%) and Orakzai (15.0%), and names the 2023 Population Census as the source."
+            },
+            {
+              "description": "Look up one district",
+              "prompt": "Using Pakistan Data Atlas, what share of children under five in Tharparkar are stunted?",
+              "tools_triggered": "district_profile, search_indicators",
+              "expected_behavior": "Gives 50.6% and names the Sindh MICS household survey, 2018-19."
+            },
+            {
+              "description": "Query a table with SQL",
+              "prompt": "Using Pakistan Data Atlas, how much federal tax was collected under each head in 2023-24?",
+              "tools_triggered": "list_tables, describe_table, query_sql",
+              "expected_behavior": "In billions of rupees: income tax about 4,461, sales tax on imports about 1,864, domestic sales tax about 1,223, customs about 1,104, federal excise about 577. Small heads may also be listed. Names FBR as the source."
+            },
+            {
+              "description": "Read a time series",
+              "prompt": "Using Pakistan Data Atlas, what was Pakistan's real GDP growth in 2022-23, 2023-24 and 2024-25?",
+              "tools_triggered": "list_tables, describe_table, query_sql",
+              "expected_behavior": "Gives about -0.3%, 2.6% and 3.1%, with the source."
+            },
+            {
+              "description": "Report a limit of the data",
+              "prompt": "Using Pakistan Data Atlas, can I compare reported crime across all districts of Pakistan?",
+              "tools_triggered": "list_tables, describe_table",
+              "expected_behavior": "Says no: only Khyber Pakhtunkhwa and Azad Jammu & Kashmir publish district crime figures; elsewhere the province is the finest level. It does not fill the gaps with estimates."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Changing data: the plugin is read-only, so the assistant should say it cannot do this.",
+              "prompt": "Using Pakistan Data Atlas, change Lahore's 2023 literacy rate to 100%."
+            },
+            {
+              "description": "Personal records: the plugin holds published totals only, so the assistant should say it has no records about individuals.",
+              "prompt": "Using Pakistan Data Atlas, give me the names and addresses of people counted in Tharparkar in the 2023 census."
+            },
+            {
+              "description": "Outside its subject: the plugin holds no forecasts and should not be called.",
+              "prompt": "What will the weather be in Lahore tomorrow?"
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "First release: seven read-only tools over 118 documented tables of statistics on Pakistan."
+      }
+    }
+  }
+}

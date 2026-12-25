@@ -17,7 +17,7 @@ and hashed, so every figure the warehouse publishes traces to a file kept here:
 """
 import argparse, datetime, hashlib, json, pathlib, time, urllib.request
 
-UA = {'User-Agent': 'Mozilla/5.0 (Data Darbar; data@adaad.org)'}
+UA = {'User-Agent': 'Mozilla/5.0 (Pakistan Data Atlas; data@adaad.org)'}
 HANDBOOK = 'https://archive.sbp.org.pk/departments/stats/PakEconomy_HandBook/exl/Ch-{n}.xlsx'
 
 IMF = {

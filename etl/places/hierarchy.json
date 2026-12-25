@@ -310,7 +310,7 @@
    "Check duplicate-looking crop labels against source crop IDs; retain separately",
    "Unresolved source label; retain original selectable entry",
    "Weighted sample estimate (PBS Agricultural Census 2024); 15% design margin at district level",
-   "Data Darbar estimate from PSLM 2019-20 microdata (Section G), rural households, PSU weights; districts with fewer than 30 sampled rural households (or 30 owners, for holding size) are not drawn",
+   "Pakistan Data Atlas estimate from PSLM 2019-20 microdata (Section G), rural households, PSU weights; districts with fewer than 30 sampled rural households (or 30 owners, for holding size) are not drawn",
    "State Bank of Pakistan district returns, full fiscal years (July-June), nominal rupees. Bank lending only: microfinance is reported by province and is not in the district figures. SBP does not say how banks assign a loan to a district; large loans appear under the cities where lenders and corporate borrowers have their offices, not where the land is. Totals are summed from the holding classes, not taken from SBP’s printed total columns. 2022-23 was not published"
   ],
   "note": [

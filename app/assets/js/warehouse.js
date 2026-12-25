@@ -5,7 +5,7 @@
    described by a catalog.json. There is no backend: the "database" is a set of
    ordinary static assets on the CDN, and every query runs in the user's tab.
 
-   Deliberately free of any Data Darbar specifics so a sister site (e.g.
+   Deliberately free of any Pakistan Data Atlas specifics so a sister site (e.g.
    Aiwan-e-Jamhoor) can drop this in and only supply its own catalog:
 
      const wh = DDWarehouse.create({ base: 'data/warehouse/' });

@@ -3370,7 +3370,7 @@
                    GDP[fyEndOf(y)] ? (GDP[fyEndOf(y)] / 1000).toFixed(1) : '']);
       });
     });
-    var head = ['# Data Darbar - the federal budget, ' + bSide + ', grouped; budget estimates, not outturn',
+    var head = ['# Pakistan Data Atlas - the federal budget, ' + bSide + ', grouped; budget estimates, not outturn',
                 '# gdp_mp_pkr_bn is GDP at current market prices for the budget year (PBS), derived', '#'];
     var csv = head.concat(rows.map(function (r) { return r.map(csvCell).join(','); })).join('\n');
     save(csv, 'data_darbar_budget_' + bSide + '.csv');
@@ -3386,7 +3386,7 @@
         return p ? p[1] : '';
       }));
     });
-    var csv = ['# Data Darbar - ' + (current.chart === 'debt' ? 'gross public debt' : 'public finances')
+    var csv = ['# Pakistan Data Atlas - ' + (current.chart === 'debt' ? 'gross public debt' : 'public finances')
                + ', % of GDP; IMF Public Finances in Modern History (Dec 2025)'
                + (current.chart === 'debt' ? '' : '; SBP Handbook 2020 table 3.7'), '#',
                ['year'].concat(keys).join(',')]

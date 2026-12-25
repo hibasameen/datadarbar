@@ -1,6 +1,6 @@
 # LJCP judicial statistics pipeline
 
-Tier 1 judicial-data source for Data Darbar. This pipeline archives LJCP's annual and half-year PDFs, extracts case flows and judicial strength, retains the reported sessions geography, and builds a separate map feed using the existing census dataset.
+Tier 1 judicial-data source for Pakistan Data Atlas. This pipeline archives LJCP's annual and half-year PDFs, extracts case flows and judicial strength, retains the reported sessions geography, and builds a separate map feed using the existing census dataset.
 
 The release contains **2,043 annual case records** for 2020–2025, **72 half-year provincial records** through June 2025, **6,996 case-category records** (family, narcotics, murder, bail, rent, appeals, revisions, seven-years-plus, hudood) for 2020 and 2022–2025, and **74 national-overview rows** (every superior court and provincial district judiciary, 2020 and 2022–2025). It does not fill missing years with zero or treat half-year counts as annual counts.
 
@@ -24,7 +24,7 @@ The recovered 2014 edition and an alternate 2024 edition are retained as optiona
 
 ## Rebuild
 
-From the Data Darbar workspace root, with Python 3.11 and the dependencies in `requirements.txt`:
+From the Pakistan Data Atlas workspace root, with Python 3.11 and the dependencies in `requirements.txt`:
 
 ```sh
 python datadarbar/etl/ljcp/run.py        # extract.py → categories.py → build.py

@@ -4,7 +4,7 @@ Census 2023 enumerated every building it met and recorded what it was: 24 kinds,
 from schools and hospitals to factories, mosques, police stations and cattle
 sheds. PBS serves the counts by area through its economic portal.
 
-This is the only dataset here that covers the whole frame Data Darbar draws -
+This is the only dataset here that covers the whole frame Pakistan Data Atlas draws -
 156 districts and 649 tehsils, every district of Azad Jammu & Kashmir and
 Gilgit-Baltistan included. Neither census panel has a row for either, and no
 survey reaches them, so these are the first values those shapes carry.

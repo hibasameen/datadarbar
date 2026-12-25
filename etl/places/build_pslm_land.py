@@ -36,7 +36,7 @@ IND = {
 }
 SUBTOPIC = 'Land ownership'
 SUM_OK = {}
-HREVIEW = ('Data Darbar estimate from PSLM 2019-20 microdata (Section G), rural households, PSU weights; '
+HREVIEW = ('Pakistan Data Atlas estimate from PSLM 2019-20 microdata (Section G), rural households, PSU weights; '
            'districts with fewer than 30 sampled rural households (or 30 owners, for holding size) are not drawn')
 SE_NOTE_FROM = 5.0   # percentage points: say so when the landlessness estimate is this loose
 
@@ -65,7 +65,7 @@ def vocab():
     return [{
         'group_key': GROUP, 'topic': 'agriculture', 'topic_label': 'Agriculture',
         'group_label': 'Land ownership — PSLM 2019-20 (rural households)',
-        'dataset': 'PSLM 2019-20 microdata, Section G, rural households (Data Darbar estimates)',
+        'dataset': 'PSLM 2019-20 microdata, Section G, rural households (Pakistan Data Atlas estimates)',
         'dp': {k: v[2] for k, v in IND.items()},
         'indicators': {k: v[0] for k, v in IND.items()},
     }]

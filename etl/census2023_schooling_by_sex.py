@@ -1,6 +1,6 @@
 """Census 2023 Table 12: schooling by district and sex.
 
-Data Darbar already carried three fields from this table — `t12_2023_ever_attended`,
+Pakistan Data Atlas already carried three fields from this table — `t12_2023_ever_attended`,
 `t12_2023_never_school_all` and `t12_2023_out_of_school_5_16` — as totals with no
 sex split, and as orphans: no app.js group, so no label, no dataset and no place
 on the district map. This module adds the sex splits and the accompanying group.
@@ -92,7 +92,7 @@ def load_long(census_dir: Path) -> pd.DataFrame:
     dist = d[d.geo.str.contains(r" (?:DISTRICT|PROTECTED AREA)$", na=False)
              & d.indicator.isin(INDICATORS)].copy()
     dist["name"] = dist.geo.str.replace(r" (?:DISTRICT|PROTECTED AREA)$", "", regex=True).str.title()
-    # Reuse Data Darbar's own crosswalk so these keys match every other layer.
+    # Reuse Pakistan Data Atlas's own crosswalk so these keys match every other layer.
     dist["district_key"] = dist["name"].map(lambda s: apply_crosswalk(norm(s.lower())))
     # The sex columns must be numeric for the summing pivot below; a text cell
     # ("1,234", a blank) would otherwise make pandas drop the whole column.

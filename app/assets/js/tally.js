@@ -5,7 +5,7 @@
 
 	window.goatcounter = window.goatcounter || {}
 
-	// Data Darbar: pageviews go through the first-party relay at s.adaad.org, which
+	// Pakistan Data Atlas: pageviews go through the first-party relay at s.adaad.org, which
 	// forwards them to GoatCounter's count API with the visitor's IP and
 	// User-Agent so sessions and country are computed as for a direct hit.
 	// Source and deploy notes: Adaad/site/analytics-relay (outside the repo).
@@ -127,7 +127,7 @@
 			return 'localfile'
 		if (localStorage && localStorage.getItem('skipgc') === 't')
 			return 'disabled with #toggle-goatcounter'
-		// Data Darbar: honour Global Privacy Control, and only count the live site
+		// Pakistan Data Atlas: honour Global Privacy Control, and only count the live site
 		// (previews and local builds have other hostnames).
 		if (navigator.globalPrivacyControl)
 			return 'globalPrivacyControl'

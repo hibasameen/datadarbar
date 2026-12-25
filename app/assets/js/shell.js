@@ -1,5 +1,5 @@
 /*
-   Data Darbar — the shell's behaviour.
+   Pakistan Data Atlas — the shell's behaviour.
    -----------------------------------
    The header and footer markup is written by etl/apply_shell.py and styled by
    assets/css/shell.css; this is the third part of the same thing, and it owns

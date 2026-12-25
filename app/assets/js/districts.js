@@ -1,4 +1,4 @@
-/* Data Darbar - district profiles: find an indicator on the page.
+/* Pakistan Data Atlas - district profiles: find an indicator on the page.
 
    A profile carries about 180 rows in ten tables, and a reader who came for
    one of them - stunting, internet use, the walk to a clinic - should not

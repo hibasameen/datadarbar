@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Parse PBS industry statistics (QIM / LSM / CMI) into warehouse + app JSON.
 
-Inputs (<Data Darbar>/raw_data/industry_statistics/; release files set in
+Inputs (<Pakistan Data Atlas>/raw_data/industry_statistics/; release files set in
 TREND_FILE / SECTOR_XLSX below -- bump those when PBS posts a new month):
   qim/Trend-Sheet-1.xlsx         monthly overall QIM Jul-2016 -> Sep-2026
   qim/Table-3-2024-25.xlsx       monthly sector indices FY2024-25
@@ -12,13 +12,13 @@ TREND_FILE / SECTOR_XLSX below -- bump those when PBS posts a new month):
   reports/CMI_2015-16_report.pdf summary tables 3.2/3.3/3.5/3.13
 
 Outputs (paths fixed, independent of cwd):
-  <Data Darbar>/data_darbar_warehouse/lsm_qim.parquet, lsm_sector_indices.parquet
-  <Data Darbar>/data_darbar_warehouse/econ_data/industry.json (app bundle input;
+  <Pakistan Data Atlas>/data_darbar_warehouse/lsm_qim.parquet, lsm_sector_indices.parquet
+  <Pakistan Data Atlas>/data_darbar_warehouse/econ_data/industry.json (app bundle input;
   spliced into app/assets/js/econ_data.js by etl/splice_econ_industry.py)
 
 This file exists in two identical copies: datadarbar/etl/build_industry.py
 (canonical, version-controlled) and data_darbar_warehouse/build/build_industry.py.
-Both sit two levels below <Data Darbar>, so the paths below resolve the same.
+Both sit two levels below <Pakistan Data Atlas>, so the paths below resolve the same.
 
 Notes: PDF numbers may contain stray spaces ("1, 093, 235", "84. 9").
 Sector rows are matched against canonical sector names taken from the xlsx.
@@ -29,7 +29,7 @@ from pathlib import Path
 import openpyxl
 import pandas as pd
 
-BASE = Path(__file__).resolve().parents[2]          # <Data Darbar>
+BASE = Path(__file__).resolve().parents[2]          # <Pakistan Data Atlas>
 ROOT = BASE / 'raw_data' / 'industry_statistics'
 OUT_WH = BASE / 'data_darbar_warehouse'
 OUT_JSON = OUT_WH / 'econ_data'

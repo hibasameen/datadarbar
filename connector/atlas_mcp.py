@@ -517,7 +517,7 @@ def build_server(atlas: Atlas, host: str = "127.0.0.1", port: int = 8000, gate=N
         server = Server(NAME, instructions=INSTRUCTIONS, host=host, port=port)
     from mcp.types import ToolAnnotations
 
-    ro = ToolAnnotations(readOnlyHint=True, openWorldHint=False)
+    ro = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False)
 
     def guard(fn, *a, **k):
         try:

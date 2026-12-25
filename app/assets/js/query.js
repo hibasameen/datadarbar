@@ -1,7 +1,7 @@
 /*
    query.js — the SQL console's interface.
    Pairs with warehouse.js (the engine) and catalog.json (the dictionary).
-   Nothing here names a Data Darbar table, so a sister site can reuse the file
+   Nothing here names a Pakistan Data Atlas table, so a sister site can reuse the file
    and swap only DD_QUERY_CONFIG and its catalogue.
 
    The rail finds things: tables grouped by the catalogue's kinds, searchable
@@ -331,7 +331,7 @@
   function csv() {
     if (!last) return;
     deliver(delimited(last, sorted(), ','), 'data-darbar-query', wh.tablesIn(last.sql),
-            { sql: last.sql, title: 'Data Darbar query result', rows: last.rows.length });
+            { sql: last.sql, title: 'Pakistan Data Atlas query result', rows: last.rows.length });
     track('csv-download');
   }
   function tsv() {

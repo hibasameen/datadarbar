@@ -5,7 +5,7 @@ Adaad/data/pk-*/, each with its own README-adaad.md. They are published here
 from that folder as Adaad left them, with one addition for every district
 table: PBS's district_code, from district_crosswalk_cod_2023, beside the COD
 frame's own key (renamed cod_district_key so the catalogue never offers it as
-Data Darbar's district_key).
+Pakistan Data Atlas's district_key).
 
 One list, read by three things: pipeline.py (which writes the Parquet into the
 desktop warehouse), register.py (which publishes it) and catalog_meta.py (which
@@ -26,7 +26,7 @@ DISTRICT = {
                      'rows share one where COD draws a Gilgit-Baltistan district PBS '
                      'does not (sum counts across them, weight means by area)',
     'cod_district_key': 'the district’s key on the 160-district COD frame, an '
-                        'upper-case name; not Data Darbar’s district_key',
+                        'upper-case name; not Pakistan Data Atlas’s district_key',
     'cod_adm2_pcode': 'COD-AB district p-code; blank for Keamari and Surab',
     'province': 'province or area, as the COD frame names it',
     'year': 'calendar year',
@@ -488,7 +488,7 @@ TABLES = [
          licence_note='FAO Data in Emergencies (DIEM) household surveys, rounds 2–6, FAM microdata. '
                       'Aggregates only; the household records are not redistributed.',
          provenance=('derived', 'Weighted shares of households per surveyed district, computed by '
-                     'Data Darbar from FAO’s DIEM microdata (etl/issue4/derive.py).'),
+                     'Pakistan Data Atlas from FAO’s DIEM microdata (etl/issue4/derive.py).'),
          title='Pakistan DIEM household surveys by district, 2021–2024',
          desc='Shocks, income, hunger, diet and coping among rural households in the districts FAO '
               'surveyed, five rounds from 2021 to 2024: weighted shares by district and round.',
@@ -501,7 +501,7 @@ TABLES = [
                'are withheld where fewer than 30 did. Usta Muhammad’s round 6 sample sits under '
                'Jaffarabad, which the 2023 census counts it within.',
          source='FAO, Data in Emergencies (DIEM) Pakistan household surveys, rounds 2–6 (FAM microdata); '
-                'district shares by Data Darbar',
+                'district shares by Pakistan Data Atlas',
          unit='% of households',
          cols={**DISTRICT, 'survey_round': 'DIEM round', 'survey_year': 'year of fieldwork',
                'round_label': 'year and round, as the map labels it',
@@ -524,7 +524,7 @@ TABLES = [
          district=True, codes=None, kind='places', licences=['cc-by-4.0'],
          licence_note='PakEmis release 1.0.0rc68 (data CC BY 4.0); ODbL components excluded.',
          provenance=('derived', 'PakEmis’s district sector table summed to all sectors, carried from '
-                     'geoBoundaries 2019 shapes onto 2023 districts by Data Darbar (etl/issue4/derive.py).'),
+                     'geoBoundaries 2019 shapes onto 2023 districts by Pakistan Data Atlas (etl/issue4/derive.py).'),
          title='Pakistan greenhouse gas emissions by district since FY2015-16',
          desc='Greenhouse gas emissions released in each district, FY2015-16 to FY2024-25, in CO2-equivalent '
               '(AR5): total, per km², and agriculture’s share.',
@@ -537,7 +537,7 @@ TABLES = [
                'Azad Kashmir’s ten and eleven more), each carries the shape’s emissions per km² and '
                'agriculture’s share, and ghg_kt_co2e is blank because the total is not divided. Larkana '
                'has no shape in this release.',
-         source='PakEmis (Pakistan Air Quality Initiative), release 1.0.0rc68; districts by Data Darbar',
+         source='PakEmis (Pakistan Air Quality Initiative), release 1.0.0rc68; districts by Pakistan Data Atlas',
          unit='kt CO2e; t CO2e per km²; %',
          cols={**DISTRICT, 'fy': 'fiscal year, July to June',
                'pakemis_shape_id': 'the geoBoundaries 2019 shape PakEmis allocates to',

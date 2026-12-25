@@ -73,8 +73,8 @@ def header(here, root=''):
         f'{BEGIN_H}\n'
         '<header class="site-header">\n'
         f'  <a class="header-brand" href="{root}index.html">'
-        f'<img src="{root}assets/img/logo.svg" class="header-logo" alt=""/>'
-        '<span class="header-text"><span class="header-title">Data Darbar</span>'
+        f'<img src="{root}assets/img/logo-mark.svg" class="header-logo" alt="" width="32" height="32"/>'
+        '<span class="header-text"><span class="header-title">Pakistan Data Atlas</span>'
         '<span class="header-tagline">Pakistan in numbers</span></span></a>\n'
         f'  <nav class="header-nav" aria-label="Sections">{nav}</nav>\n'
         f'  <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Menu" '
@@ -96,7 +96,8 @@ def footer(root=''):
     return (
         f'{BEGIN_F}\n'
         '<footer class="site-footer">\n'
-        '  <span>&copy; 2026 Hiba Sameen</span>' + sep +
+        '  <span>&copy; 2026 Hiba Sameen &middot; Pakistan Data Atlas, '
+        'formerly Data Darbar</span>' + sep +
         '<span>Data: <a href="https://www.pbs.gov.pk/" target="_blank" '
         'rel="noopener">Pakistan Bureau of Statistics</a>, <a href="https://www.sbp.org.pk/" '
         'target="_blank" rel="noopener">State Bank of Pakistan</a> and the sources '
