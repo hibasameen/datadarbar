@@ -20,7 +20,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 ARCHIVE = "https://www.pbs.gov.pk/censusarchive/"
 HOST = "https://www.pbs.gov.pk"
-UA = {"User-Agent": "DataDarbar/1.0 (research; https://darbar.adaad.org)"}
+UA = {"User-Agent": "DataDarbar/1.0 (research; https://atlas.adaad.org)"}
 
 
 def get(url, timeout=300):

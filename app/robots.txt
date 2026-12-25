@@ -49,4 +49,4 @@ User-agent: *
 Disallow: /data/
 Allow: /
 
-Sitemap: https://darbar.adaad.org/sitemap.xml
+Sitemap: https://atlas.adaad.org/sitemap.xml

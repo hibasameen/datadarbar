@@ -87,7 +87,7 @@ def header(here, root=''):
 def footer(root=''):
     """The live site's bar, text for text.
 
-    Measured off darbar.adaad.org rather than rewritten: one centred row, the
+    Measured off atlas.adaad.org rather than rewritten: one centred row, the
     licence first and the outbound links after, separated by middots. The only
     change is that it is fixed to the bottom of the viewport, which is what
     the design asks for.

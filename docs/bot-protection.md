@@ -74,7 +74,7 @@ Action: Block, for 10 seconds
   run a query — the query engine fetches Parquet files from a worker, and
   must still load.
 - Download a CSV and a Parquet file from a dataset page.
-- `curl -I https://darbar.adaad.org/data/places_index.js` should now return a
+- `curl -I https://atlas.adaad.org/data/places_index.js` should now return a
   challenge (403) rather than the file.
 
 If the Query page breaks, change the custom rule's action to **Log** for a day

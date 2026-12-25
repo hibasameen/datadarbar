@@ -1,6 +1,6 @@
 # Data Darbar: simpler navigation with the full indicator collection
 
-Design notes prepared 29 September 2026, following a comparison of the local update at http://localhost:8793/ with https://darbar.adaad.org/.
+Design notes prepared 29 September 2026, following a comparison of the local update at http://localhost:8793/ with https://atlas.adaad.org/.
 
 **Objective:** keep the breadth of Data Darbar's indicators while making it easy to find, understand and change a measure. A reader should get a useful map or chart immediately, then reveal the detail they need. Every existing valid indicator should retain an accessible route.
 
@@ -20,7 +20,7 @@ The live site benefits from recognisable destinations, shorter indicator lists a
 | Economy replaces visible topic links with a dropdown, then adds a dataset selector and chart list above the year and sector controls. | Readers cannot scan the available subjects, and useful controls move down the sidebar. | Restore visible topic navigation; place controls beside the chart they affect. |
 | State displays a disabled dataset selector containing `fbr_tax_collection`, repeated beneath chart choices. | Implementation names occupy space without helping most readers choose. | Show readable source information with the selected chart; make exact table identifiers available in details. |
 
-References: [live map](https://darbar.adaad.org/map.html), [live GDP and budget page](https://darbar.adaad.org/finance.html), [live Trade Atlas](https://darbar.adaad.org/trade.html), [local Places](http://localhost:8793/places.html), [local Economy](http://localhost:8793/finance.html), [local State](http://localhost:8793/state.html).
+References: [live map](https://atlas.adaad.org/map.html), [live GDP and budget page](https://atlas.adaad.org/finance.html), [live Trade Atlas](https://atlas.adaad.org/trade.html), [local Places](http://localhost:8793/places.html), [local Economy](http://localhost:8793/finance.html), [local State](http://localhost:8793/state.html).
 
 ## 2. What “keeping the indicators” must mean
 

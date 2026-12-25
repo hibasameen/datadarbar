@@ -14,8 +14,8 @@ Needs a paid Claude plan. Add the connector to your own Claude and try each tool
 | Name | Pakistan Data Atlas |
 | One-liner | Look up and query official statistics on Pakistan, with sources and caveats. |
 | Description | `longDescription` in [openai/plugin.json](openai/plugin.json) |
-| Documentation | https://darbar.adaad.org/connect.html |
-| Privacy policy | https://darbar.adaad.org/privacy.html |
+| Documentation | https://atlas.adaad.org/connect.html |
+| Privacy policy | https://atlas.adaad.org/privacy.html |
 | Support | https://github.com/hibasameen/datadarbar/issues |
 | Icon | [openai/assets/logo.png](openai/assets/logo.png) |
 | URL slug | `pakistan-data-atlas` (permanent once published) |

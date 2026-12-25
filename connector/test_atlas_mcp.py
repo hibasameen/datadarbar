@@ -33,7 +33,7 @@ def test_catalogue_examples_run(atlas):
     "SET memory_limit='10GB'",
     "CREATE TABLE t AS SELECT 1",
     "SELECT * FROM read_csv('/etc/passwd')",
-    "SELECT * FROM read_parquet('https://darbar.adaad.org/x.parquet')",
+    "SELECT * FROM read_parquet('https://atlas.adaad.org/x.parquet')",
     "INSTALL httpfs",
     "ATTACH '/tmp/x.db'",
 ])

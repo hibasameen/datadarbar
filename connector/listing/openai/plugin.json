@@ -5,9 +5,9 @@
   "description": "Look up and query official statistics on Pakistan, with sources and caveats.",
   "author": {
     "name": "Hiba Sameen",
-    "url": "https://darbar.adaad.org/"
+    "url": "https://atlas.adaad.org/"
   },
-  "homepage": "https://darbar.adaad.org/",
+  "homepage": "https://atlas.adaad.org/",
   "repository": "https://github.com/hibasameen/datadarbar",
   "license": "MIT",
   "keywords": [
@@ -34,10 +34,10 @@
           "Read table documentation and caveats",
           "Run read-only SQL"
         ],
-        "websiteURL": "https://darbar.adaad.org/connect.html",
+        "websiteURL": "https://atlas.adaad.org/connect.html",
         "supportURL": "https://github.com/hibasameen/datadarbar/issues",
-        "privacyPolicyURL": "https://darbar.adaad.org/privacy.html",
-        "termsOfServiceURL": "https://darbar.adaad.org/terms.html",
+        "privacyPolicyURL": "https://atlas.adaad.org/privacy.html",
+        "termsOfServiceURL": "https://atlas.adaad.org/terms.html",
         "defaultPrompt": [
           "Which ten districts of Pakistan had the lowest female literacy in 2023?",
           "How has Pakistan's federal tax collection changed by head since 2010?",

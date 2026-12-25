@@ -5,7 +5,7 @@
    GoatCounter skips localhost / file:// automatically, so local dev is not counted. */
 (function () {
   // Exclude local previews, staging and old hosts from production reporting.
-  if (location.hostname !== 'darbar.adaad.org') return;
+  if (location.hostname !== 'atlas.adaad.org') return;
   // Pageviews go through the first-party relay at s.adaad.org, which forwards
   // them to GoatCounter's count API with the visitor's IP and User-Agent.
   // Tracker blocklists match gc.zgo.at and goatcounter.com, so the counter

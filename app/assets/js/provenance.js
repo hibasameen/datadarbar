@@ -93,7 +93,7 @@
     L.push(['# source table', r.table || 'none - no warehouse source']);
     if (r.vintage) L.push(['# warehouse release', r.vintage]);
     L.push(['# retrieved', new Date().toISOString().slice(0, 10)],
-           ['# terms', 'Derived data CC BY 4.0 - darbar.adaad.org']);
+           ['# terms', 'Derived data CC BY 4.0 - atlas.adaad.org']);
     return L;
   }
 

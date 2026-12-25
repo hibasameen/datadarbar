@@ -14,7 +14,7 @@ TABLES = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13",
           "13a", "13b", "14", "15", "16", "17", "18", "19", "20", "21", "22",
           "23", "24", "25", "26"]
 REGIONS = ["kp", "punjab", "sindh", "balochistan"]
-UA = {"User-Agent": "DataDarbar/1.0 (research; https://darbar.adaad.org)"}
+UA = {"User-Agent": "DataDarbar/1.0 (research; https://atlas.adaad.org)"}
 
 # PBS filenames are irregular: Islamabad drops the _districts suffix, and a few
 # tables carry a typo. Overrides are keyed (table, region).

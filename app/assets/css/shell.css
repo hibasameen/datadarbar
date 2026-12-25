@@ -65,7 +65,7 @@ a{color:var(--green-800)}
    Three explorers, then the analysts' shelf behind a divider. The old "Data ▾"
    dropdown held six products as peers; these are not peers, and the structure
    should say so. */
-/* Measured off darbar.adaad.org, value for value: 56px tall, a 3px gold rule
+/* Measured off atlas.adaad.org, value for value: 56px tall, a 3px gold rule
    under it, 20px side padding, a 16px gap, a 32px logo 9px from a two-line
    wordmark of 20/800/-0.2px gold over 11px/0.66px uppercase white at 55%. */
 .site-header{height:var(--header-h);background:var(--green-900);
