@@ -12,7 +12,7 @@ swap_size_mb = 512         # room for a brief spike before the machine runs out 
   ATLAS_PROXY_HOPS = "2"   # Fly ends X-Forwarded-For with the app's own address; the caller is just before it
   ATLAS_MB_PER_DAY = "1000"
   # Browsers that open the connector's address go here. Change to /connect.html once that page is live.
-  ATLAS_HELP_URL = "https://darbar.adaad.org/"
+  ATLAS_HELP_URL = "https://darbar.adaad.org/connect.html"
 
 [http_service]
   internal_port = 8080
