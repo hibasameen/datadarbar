@@ -517,7 +517,9 @@ def build_server(atlas: Atlas, host: str = "127.0.0.1", port: int = 8000, gate=N
         server = Server(NAME, instructions=INSTRUCTIONS, host=host, port=port)
     from mcp.types import ToolAnnotations
 
-    ro = ToolAnnotations(readOnlyHint=True, destructiveHint=False, openWorldHint=False)
+    def tool(title):  # Claude's directory reads the title from the annotations; other clients read it from the tool
+        ro = ToolAnnotations(title=title, readOnlyHint=True, destructiveHint=False, openWorldHint=False)
+        return server.tool(title=title, annotations=ro)
 
     def guard(fn, *a, **k):
         try:
@@ -526,33 +528,33 @@ def build_server(atlas: Atlas, host: str = "127.0.0.1", port: int = 8000, gate=N
         except AtlasError as e:
             return {"error": str(e)}
 
-    @server.tool(title="List tables", annotations=ro)
+    @tool("List tables")
     def list_tables(kind: str | None = None, search: str | None = None) -> dict:
         """List the warehouse tables with a one-line description each.
         kind filters by section: geography, census, places, economy, state, reference.
         search filters by keywords found in the table name, description, source or column names."""
         return guard(atlas.list_tables, kind, search)
 
-    @server.tool(title="Describe a table", annotations=ro)
+    @tool("Describe a table")
     def describe_table(table: str, sample_rows: int = 3) -> dict:
         """Full documentation for one table: columns, units, source, join keys, licence, a citation, sample rows,
-        and `notes`. Read the notes before aggregating: they record double-counting traps, suppression and unit quirks."""
+        and `notes`, which record double-counting traps, suppression and unit quirks that affect totals."""
         return guard(atlas.describe_table, table, sample_rows)
 
-    @server.tool(title="Search district indicators", annotations=ro)
+    @tool("Search district indicators")
     def search_indicators(query: str, limit: int = 25) -> dict:
         """Find district-level indicators by keyword (all keywords must match), e.g. 'female literacy', 'unemployment',
         'piped water'. Returns group_key and indicator keys for compare_districts, plus other tables that match."""
         return guard(atlas.search_indicators, query, limit)
 
-    @server.tool(title="District profile", annotations=ro)
+    @tool("District profile")
     def district_profile(district: str, topic: str | None = None, limit: int = 80) -> dict:
         """Indicators for one district. Without topic, lists the indicator groups available for it.
         With topic keywords (e.g. 'literacy', 'labour force', 'housing'), returns the values with their year,
         source dataset, sample size (n_obs) and small-sample flag (low_n)."""
         return guard(atlas.district_profile, district, topic, limit)
 
-    @server.tool(title="Compare districts", annotations=ro)
+    @tool("Compare districts")
     def compare_districts(group_key: str, indicator: str, year: str | None = None, province: str | None = None,
                           order: str = "desc", limit: int = 20) -> dict:
         """Rank districts on one indicator (keys from search_indicators). year defaults to the latest available;
@@ -560,14 +562,14 @@ def build_server(atlas: Atlas, host: str = "127.0.0.1", port: int = 8000, gate=N
         the source is a survey."""
         return guard(atlas.compare_districts, group_key, indicator, year, province, order, limit)
 
-    @server.tool(title="Run SQL", annotations=ro)
+    @tool("Run SQL")
     def query_sql(sql: str, max_rows: int = 100) -> dict:
-        """Run one read-only DuckDB SELECT over the warehouse tables (names from list_tables). Call describe_table
-        first for columns and caveats. max_rows defaults to 100, at most 1000; queries stop after 20 seconds.
-        The column `group` is named group_key. Prefer aggregates over pulling raw rows."""
+        """Run one read-only DuckDB SELECT over the warehouse tables (names from list_tables, columns and
+        caveats from describe_table). max_rows defaults to 100, at most 1000; queries stop after 20 seconds.
+        The column `group` is named group_key."""
         return guard(atlas.query_sql, sql, max_rows)
 
-    @server.tool(title="Example queries", annotations=ro)
+    @tool("Example queries")
     def example_queries() -> dict:
         """Worked SQL examples from the site's query console, useful as patterns for query_sql."""
         return guard(atlas.example_queries)
