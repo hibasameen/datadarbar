@@ -13,6 +13,8 @@ The tools and the data are exactly those of atlas_mcp.py. This file adds:
   - a daily allowance of data sent, so nobody can run up a bandwidth bill
   - small request bodies only, and no long-lived streams (every call is one POST and one reply)
   - no request log: neither questions nor addresses are written anywhere
+  - daily totals at /stats: connections by assistant, calls by tool, refusals. Counts only, kept in
+    memory; scripts/archive_connector_stats.py saves them, because a restart clears them
 
 Settings (environment): PORT, ATLAS_HOST, ATLAS_WAREHOUSE, ATLAS_MEMORY_LIMIT, ATLAS_MAX_QUERIES,
 ATLAS_CLIENT_PER_MIN, ATLAS_TOTAL_PER_MIN, ATLAS_MB_PER_DAY, ATLAS_PROXY_HOPS, ATLAS_SHARED_NETS,
@@ -25,6 +27,7 @@ import contextlib
 import ipaddress
 import json
 import os
+import re
 import threading
 import time
 from collections import OrderedDict
@@ -106,12 +109,45 @@ class DailyBytes:
         return self.sent >= self.limit
 
 
+class DailyCounts:
+    """How often things happened each UTC day. Counts only: no questions, no arguments, no addresses.
+
+    Keys come from short fixed lists, except the name an assistant gives for itself when it connects
+    (its software's name, such as "claude-ai"), which is cut down to plain characters. A day holds at
+    most `max_keys` keys, so nobody can fill memory by inventing names; the surplus is counted as "other"."""
+
+    def __init__(self, keep_days: int = 40, max_keys: int = 120, clock=time.time):
+        self.keep, self.max_keys, self.clock = keep_days, max_keys, clock
+        self.days: dict[str, dict[str, int]] = {}
+        self.started = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(clock()))
+
+    def add(self, key: str, n: int = 1):
+        day = time.strftime("%Y-%m-%d", time.gmtime(self.clock()))
+        counts = self.days.setdefault(day, {})
+        if key not in counts and len(counts) >= self.max_keys:
+            key = key.split(":")[0] + ":other"
+        counts[key] = counts.get(key, 0) + n
+        for old in sorted(self.days)[:-self.keep]:
+            del self.days[old]
+
+    def snapshot(self) -> dict:
+        return {"started": self.started, "days": {d: dict(sorted(c.items())) for d, c in sorted(self.days.items())}}
+
+
+def client_name(raw) -> str:
+    """An assistant's own name for itself, reduced to a short plain label."""
+    name = re.sub(r"[^a-z0-9._-]+", "-", str(raw or "").lower()).strip("-")[:40]
+    return name or "unnamed"
+
+
 class Front:
     """ASGI wrapper: routes, limits, then the MCP app."""
 
     def __init__(self, app, client_per_min: int, total_per_min: int, proxy_hops: int = 0,
-                 shared_nets: str = SHARED_NETS, mb_per_day: int = 1000, info: dict | None = None):
+                 shared_nets: str = SHARED_NETS, mb_per_day: int = 1000, info: dict | None = None,
+                 tools: tuple[str, ...] = ()):
         self.app, self.hops, self.info = app, proxy_hops, info or {}
+        self.counts, self.tools = DailyCounts(), frozenset(tools)
         self.per_client, self.total = RateLimit(client_per_min), RateLimit(total_per_min, max_keys=1)
         self.bytes = DailyBytes(mb_per_day * 1_000_000)
         folder = m.icon_folder()
@@ -137,6 +173,29 @@ class Front:
             return None
         # One IPv6 customer holds a whole /64.
         return str(ip) if ip.version == 4 else str(ipaddress.ip_network((ip, 64), strict=False))
+
+    def tally(self, body: bytes):
+        """Count what an accepted request asked for: which assistant connected, which tool was called.
+        Only the method, the assistant's name and the tool's name are read; arguments are never looked at."""
+        try:
+            parsed = json.loads(body)
+        except ValueError:
+            return self.counts.add("requests:unreadable")
+        for msg in (parsed if isinstance(parsed, list) else [parsed])[:20]:
+            if not isinstance(msg, dict):
+                continue
+            method, params = msg.get("method"), msg.get("params")
+            params = params if isinstance(params, dict) else {}
+            if method == "initialize":
+                info = params.get("clientInfo")
+                self.counts.add("connections:" + client_name(info.get("name") if isinstance(info, dict) else None))
+            elif method == "tools/call":
+                name = params.get("name")
+                self.counts.add("calls:" + (name if name in self.tools else "unknown"))
+            elif method == "tools/list":
+                self.counts.add("requests:tools-list")
+            elif isinstance(method, str):
+                self.counts.add("requests:other")
 
     @staticmethod
     async def read(receive) -> bytes | None:
@@ -179,6 +238,12 @@ class Front:
                                     [(b"location", self.info["help"].encode()), (b"cache-control", b"no-store")])
         if path in ("/", "/health") and method in ("GET", "HEAD"):
             return await self.reply(send, 200, self.info)
+        if path == "/stats" and method in ("GET", "HEAD"):
+            return await self.reply(send, 200, {
+                "about": "Daily totals for this connector, in UTC. connections: an assistant opened a session, by the "
+                         "name it gave. calls: a tool was used. refused: a request was turned away. Counts only; no "
+                         "questions or addresses are kept. Totals restart when the server does (see started).",
+                **self.counts.snapshot()}, [(b"cache-control", b"no-store")])
         if path in self.icons and method in ("GET", "HEAD") and not self.bytes.spent():
             data, kind = self.icons[path]
             data = b"" if method == "HEAD" else data
@@ -201,10 +266,13 @@ class Front:
         key = self.client(scope)
         # Per-client first, so one noisy client cannot use up everyone's allowance.
         if (key is not None and not self.per_client.allow(key)) or not self.total.allow("all"):
+            self.counts.add("refused:rate")
             return await self.reply(send, 429, {"error": "Too many requests. Try again in a minute."}, [(b"retry-after", b"30")])
         if self.bytes.spent():
+            self.counts.add("refused:daily-data")
             return await self.reply(send, 429, {"error": "The Atlas server has reached its limit for today. Try again after "
                                                          f"midnight UTC, or use {m.SITE}."}, [(b"retry-after", b"3600")])
+        self.tally(body)
 
         given = False
 
@@ -239,7 +307,8 @@ def make_app(atlas: m.Atlas | None = None, **over):
             "proxy_hops": env("ATLAS_PROXY_HOPS", 0), "shared_nets": os.environ.get("ATLAS_SHARED_NETS", SHARED_NETS), **over}
     info = {"name": m.NAME, "connector": "/mcp", "data_built": atlas.generated, "tables": len(atlas.tables),
             "site": m.SITE, "help": os.environ.get("ATLAS_HELP_URL") or m.SITE + "/connect.html"}
-    return Front(inner, info=info, **opts)
+    tools = tuple(t.name for t in asyncio.run(server.list_tools()))
+    return Front(inner, info=info, tools=tools, **opts)
 
 
 def main() -> None:

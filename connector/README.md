@@ -191,3 +191,14 @@ The last line of the check matters most after a first deploy: it fails if `ATLAS
 `mcp.adaad.org` is a CNAME at Squarespace to `8lxd33n.pakistan-data-atlas.fly.dev`, and Fly renews its certificate.
 Give people only that address: it can move to another host, while `pakistan-data-atlas.fly.dev` (which also works) cannot.
 Fly has no spending cap, only alert emails; set one on its billing page. `fly scale count 0` switches the connector off.
+
+### Usage totals
+
+The hosted server counts, per UTC day, how often each assistant connected (by the name it gives for itself), how
+often each tool was called, and how many requests a limit turned away. It keeps counts only, in memory, and shows
+them at `https://mcp.adaad.org/stats`. `.github/workflows/connector-stats.yml` saves them every three hours to the
+`connector-stats` branch (`daily.csv`, `runs.csv`), because a restart clears them.
+
+A connection is a session, not a person or an install: an assistant connects when it is added and again in later
+chats, and Claude's and ChatGPT's users all arrive from their providers' servers. Read it alongside the
+`connect-<assistant>-open` and `connect-<assistant>-copy` click events from the site's connect page.

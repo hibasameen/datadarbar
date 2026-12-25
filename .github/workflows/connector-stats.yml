@@ -1,0 +1,52 @@
+name: Archive connector stats
+
+# The hosted connector (mcp.adaad.org) counts connections and tool calls in
+# memory and shows them at /stats; a restart clears them. This saves them
+# every three hours to the connector-stats branch, so the figures build into
+# a long series without adding commits to main or redeploying the site.
+# The address is public, so no secret is needed.
+
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: connector-stats
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Open the connector-stats branch
+        run: |
+          if git ls-remote --exit-code --heads origin connector-stats >/dev/null; then
+            git fetch --depth 1 origin connector-stats
+            git worktree add connector-stats FETCH_HEAD
+            git -C connector-stats switch -c connector-stats
+          else
+            git worktree add --detach connector-stats
+            git -C connector-stats switch --orphan connector-stats
+          fi
+
+      - name: Fetch and merge the totals
+        run: python3 scripts/archive_connector_stats.py connector-stats
+
+      - name: Save
+        working-directory: connector-stats
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No change"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Connector stats $(date -u +%FT%H:%MZ)"
+          git push origin connector-stats
