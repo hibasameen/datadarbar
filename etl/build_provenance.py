@@ -172,6 +172,15 @@ CHARTS = {
  'sec-food': dict(table='sbp_observations', publication='CPI components, 2015-16 base',
     selection='components by urban and rural', calc='year-on-year percentage change',
     note='Core is non-food non-energy (NFNE).'),
+ 'sec-cityprices': dict(table='city_prices_monthly',
+    publication='Monthly Review on Price Indices, average monthly prices of SPI items by city',
+    selection='the 51 items of the 2015-16 basket in 17 cities, monthly from January 2020',
+    note='Nominal unless Real is chosen; Real deflates each month by the GDP '
+         'deflator. 2019 is in the table but not drawn, because PBS changed the '
+         'items and package sizes in January 2020. PBS later revised some '
+         'national averages; these are as first published. June 2025 was '
+         'recovered from a search index of PBS’s file, which is no longer '
+         'available.'),
  'sec-policy': dict(table='sbp_observations', publication='Structure of interest rates',
     selection='the policy (target) rate',
     note='The policy rate proper begins in May 2015; before that the reverse '
@@ -193,6 +202,12 @@ CHARTS = {
          'month-end deflated by the GDP deflator, interpolated between '
          'fiscal-year midpoints, into the rupees of the latest complete fiscal '
          'year.'),
+ 'sec-agricredit': dict(table='agri_credit_district',
+    publication='Agriculture Credit Data, district-wise',
+    selection='bank credit disbursed in full fiscal years, 2007-08 to 2023-24, summed over districts',
+    note='Nominal unless Real is chosen; Real uses the GDP deflator. SBP did not '
+         'publish 2022-23 by district. Microfinance is not included. Holding '
+         'sizes (subsistence, economic, above economic) are SBP’s classes.'),
  'sec-npl': dict(table='sbp_observations', publication='Segment-wise advances and non-performing loans',
     selection='NPLs as a share of gross advances',
     note='The series ends June 2025.'),
@@ -624,6 +639,8 @@ PUBLISHER = {
     'diaspora_remittances_monthly': 'Pakistan Bureau of Statistics',
     'mineral_extraction': 'Pakistan Bureau of Statistics, via the Finance Division',
     'crop_prices_wholesale': 'Ministry of National Food Security and Research',
+    'city_prices_monthly': 'Pakistan Bureau of Statistics',
+    'agri_credit_district': 'State Bank of Pakistan',
     'emissions_national_sector': 'PakEmis (Pakistan Air Quality Initiative)',
 }
 
