@@ -19,7 +19,7 @@ APP = ROOT / "app"
 import sys
 sys.path.insert(0, str(ROOT / "etl"))
 import apply_shell as _shell
-ORIGIN = "https://darbar.adaad.org"
+ORIGIN = "https://atlas.adaad.org"
 ESC = html.escape
 LICENSE = "https://creativecommons.org/licenses/by/4.0/"
 SITE_NAME = "Pakistan Data Atlas"

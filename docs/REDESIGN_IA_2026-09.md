@@ -287,7 +287,7 @@ come to ~220 KB decoded; the WASM module is instantiated inside a Worker, so it 
 the page's resource timing and was not measured here. That is the number to check before shipping.
 
 **Byte ranges work on the live host.** A `Range: bytes=0-99` on
-`darbar.adaad.org/data/warehouse/trade_hs8.parquet` returns **206** with `content-length: 100`, so
+`atlas.adaad.org/data/warehouse/trade_hs8.parquet` returns **206** with `content-length: 100`, so
 the 8 and 9 MB census panels are never fetched whole in production — only the row groups a query
 touches. Locally they *are* fetched whole, because `python3 -m http.server` answers a range request
 with `HTTP/1.0 200` and the full length; `probeRanges()` sees that and correctly falls back. Any

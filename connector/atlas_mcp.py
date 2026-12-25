@@ -44,7 +44,7 @@ from typing import Any
 
 import duckdb
 
-SITE = "https://darbar.adaad.org"
+SITE = "https://atlas.adaad.org"
 WAREHOUSE_URL = os.environ.get("ATLAS_URL") or SITE + "/data/warehouse"
 NAME = "Pakistan Data Atlas"
 MAX_ROWS_HARD = 1000

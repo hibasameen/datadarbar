@@ -131,8 +131,8 @@
 		// (previews and local builds have other hostnames).
 		if (navigator.globalPrivacyControl)
 			return 'globalPrivacyControl'
-		if (!goatcounter.allow_local && location.hostname !== 'darbar.adaad.org')
-			return 'not darbar.adaad.org'
+		if (!goatcounter.allow_local && location.hostname !== 'atlas.adaad.org')
+			return 'not atlas.adaad.org'
 		return false
 	}
 

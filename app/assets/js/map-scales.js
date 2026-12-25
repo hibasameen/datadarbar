@@ -7,7 +7,7 @@
    carried no signal about what kind of thing you were looking at, and moving
    between indicators felt like nothing had changed.
 
-   These are the 38 scales darbar.adaad.org already uses, taken from it rather
+   These are the 38 scales atlas.adaad.org already uses, taken from it rather
    than reinvented, plus a fallback by topic so the groups that arrived since
    - census tables, crops, Mouza, entities - get a hue that belongs to their
    subject instead of falling back to green.

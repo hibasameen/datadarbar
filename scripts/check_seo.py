@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if (ROOT / 'astro.config.mjs').exists():
     OUTPUT, ORIGIN = ROOT / 'dist', 'https://adaad.org'
 elif (ROOT / 'app').is_dir():
-    OUTPUT, ORIGIN = ROOT / 'app', 'https://darbar.adaad.org'
+    OUTPUT, ORIGIN = ROOT / 'app', 'https://atlas.adaad.org'
 else:
     OUTPUT, ORIGIN = ROOT, 'https://aiwan.adaad.org'
 

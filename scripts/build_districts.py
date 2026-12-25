@@ -635,7 +635,7 @@ def sources_html(d, I, S):
             f'<p class="dp-cite">Cite as: Hiba Sameen / Pakistan Data Atlas, “{E(d["name"])} district profile”, {ORIGIN}/districts/{d["slug"]}/. Derived data CC BY 4.0; cite the original sources named above. <a href="/methods.html">Methods</a>.</p></section>')
 
 
-ORIGIN = "https://darbar.adaad.org"
+ORIGIN = "https://atlas.adaad.org"
 
 
 def write_csv(path, d, I):

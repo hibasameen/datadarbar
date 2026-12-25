@@ -4,7 +4,7 @@ An open explorer of Pakistan's official statistics — the population census, 8-
 
 ## Live demo
 
-<https://darbar.adaad.org>
+<https://atlas.adaad.org>
 
 ## The four products
 
@@ -171,4 +171,4 @@ The **Trade Atlas** aggregates PBS 8-digit external-trade records (~1.1M rows, 2
 
 ## License
 
-Source data is from the Pakistan Bureau of Statistics and other public agencies. The **code** is licensed under the [MIT License](LICENSE); **derived data** published in this repo is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), except OpenStreetMap-derived rows (the `healthsites_osm_2019` table and the Islamabad rows of `schools_pk`), which stay under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Each source keeps its own terms; full credits are on the site's [About page](https://darbar.adaad.org/about.html#acknowledgements).
+Source data is from the Pakistan Bureau of Statistics and other public agencies. The **code** is licensed under the [MIT License](LICENSE); **derived data** published in this repo is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), except OpenStreetMap-derived rows (the `healthsites_osm_2019` table and the Islamabad rows of `schools_pk`), which stay under the [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Each source keeps its own terms; full credits are on the site's [About page](https://atlas.adaad.org/about.html#acknowledgements).

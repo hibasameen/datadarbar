@@ -6,7 +6,7 @@ XLSX = "https://www.pbs.gov.pk/wp-content/uploads/2020/07"
 PDF = "https://www.pbs.gov.pk/wp-content/uploads/census_tables/tables"
 TABLES = ["31", "32", "33", "34", "35"]
 REGIONS = ["kp", "punjab", "sindh", "balochistan", "islamabad"]
-UA = {"User-Agent": "DataDarbar/1.0 (research; https://darbar.adaad.org)"}
+UA = {"User-Agent": "DataDarbar/1.0 (research; https://atlas.adaad.org)"}
 
 
 def names(t, reg):
