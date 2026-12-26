@@ -854,7 +854,7 @@
    "provenance": {
     "type": "mixed",
     "label": "Includes derived",
-    "note": "Counts are PBS’s weighted estimates; every share and rate is computed from them. Washuk’s farm count and area come from the hectare table, which PBS published, where the acre table omits it.",
+    "note": "Counts are PBS’s weighted estimates; every share and rate is computed from them.",
     "derived_columns": [
      "avg_farm_size_ac",
      "share_farms_under_2_5ac",
@@ -12553,7 +12553,7 @@
    "bytes": 1212290,
    "rows": 350268,
    "description": "The macro time-series panel: every observation of every SBP series held here.",
-   "notes": "One row per series × date. UNITS ARE PER-SERIES — join to sbp_series_catalog and read `unit` before summing anything, because this table mixes rupees, dollars, percentages and index levels in one `value` column. value IS NULL where SBP suppressed or has not published the figure and `status` says which ('Normal', 'Missing value', …) — a NULL is not a zero. Frequencies are mixed, so filter on the catalogue's `frequency` before resampling or averaging across series. DOUBLE-COUNTING TRAP (country-wise remittances, TS_GP_BOP_WR_M): the country series are hierarchical, so summing them all overstates the total by ~42% (FY2024-25: 54,384 vs the published 38,299 Mn USD). 'U.A.E.' already contains Dubai, Abu Dhabi, Sharjah and 'Other four U.A.E.'s States'; 'Other GCC Countries excluding Saudi Arabia & U.A.E.' already contains Bahrain, Kuwait, Oman and Qatar; 'ten European Countries' already contains Belgium, Denmark, France, Germany, Greece, Ireland, Italy, Netherland, Spain and Sweden — Norway and Switzerland are reported separately. The partition that reconciles exactly to the published total is: Saudi Arabia, U.A.E., U.K., U.S.A., Other GCC, ten European Countries, Norway, Switzerland, Australia, Canada, Japan, Malaysia, South Africa, South Korea, Other Countries. The same shape applies to province-wise banking (TS_GP_BAM_ADVDEP_HY), where 'all Pakistan' is the total of the regional series.",
+   "notes": "One row per series × date. UNITS ARE PER-SERIES — join to sbp_series_catalog and read `unit` and `unit_scale` before summing anything, because this table mixes rupees, dollars, percentages and index levels in one `value` column. value IS NULL where SBP suppressed or has not published the figure and `status` says which ('Normal', 'Missing value', …) — a NULL is not a zero. Frequencies are mixed, so filter on the catalogue's `frequency` before resampling or averaging across series. DOUBLE-COUNTING TRAP (country-wise remittances, TS_GP_BOP_WR_M): the country series are hierarchical, so summing them all overstates the total by ~42% (FY2024-25: 54,384 vs the published 38,299 Mn USD). 'U.A.E.' already contains Dubai, Abu Dhabi, Sharjah and 'Other four U.A.E.'s States'; 'Other GCC Countries excluding Saudi Arabia & U.A.E.' already contains Bahrain, Kuwait, Oman and Qatar; 'ten European Countries' already contains Belgium, Denmark, France, Germany, Greece, Ireland, Italy, Netherland, Spain and Sweden — Norway and Switzerland are reported separately. The partition that reconciles exactly to the published total is: Saudi Arabia, U.A.E., U.K., U.S.A., Other GCC, ten European Countries, Norway, Switzerland, Australia, Canada, Japan, Malaysia, South Africa, South Korea, Other Countries. The same shape applies to province-wise banking (TS_GP_BAM_ADVDEP_HY), where 'all Pakistan' is the total of the regional series.",
    "unit": null,
    "source": "State Bank of Pakistan, EasyData API (easydata.sbp.org.pk)",
    "columns": [
@@ -12618,10 +12618,10 @@
   {
    "name": "sbp_series_catalog",
    "file": "sbp_series_catalog.parquet",
-   "bytes": 285055,
+   "bytes": 285587,
    "rows": 22974,
    "description": "Every SBP EasyData series held here: name, unit, frequency, coverage, method note.",
-   "notes": "One row per series — browse this first, then join to sbp_observations on series_key. DATE CONVENTION: observations are stamped on the LAST day of their period, and annual series on the last day of the FISCAL year, so FY2023-24 appears as 2024-06-30. Not every annual series is fiscal though — population and literacy are calendar years. `available_upto` is SBP's own claim and several datasets are stale (province-wise banking stops at Jun-2023), so check it before presenting a series as current.",
+   "notes": "SCALE: SBP's unit names a currency and not a scale, and the scale differs between datasets (debt in billions of rupees, monetary surveys in millions, trade by commodity in thousands of dollars). Use `unit_scale` before comparing across datasets; where it is empty the scale has not been checked. One row per series — browse this first, then join to sbp_observations on series_key. DATE CONVENTION: observations are stamped on the LAST day of their period, and annual series on the last day of the FISCAL year, so FY2023-24 appears as 2024-06-30. Not every annual series is fiscal though — population and literacy are calendar years. `available_upto` is SBP's own claim and several datasets are stale (province-wise banking stops at Jun-2023), so check it before presenting a series as current.",
    "unit": null,
    "source": "State Bank of Pakistan, EasyData API (easydata.sbp.org.pk)",
    "columns": [
@@ -12689,6 +12689,12 @@
      "name": "description",
      "type": "VARCHAR",
      "description": "SBP's own methodological note"
+    },
+    {
+     "name": "unit_scale",
+     "type": "VARCHAR",
+     "description": "for PKR and USD series, what one unit of value is worth: billion, million, thousand or one. Worked out by Pakistan Data Atlas, not given by SBP; empty where not checked",
+     "derived": true
     }
    ],
    "datasets": [
@@ -12988,10 +12994,12 @@
     ]
    },
    "provenance": {
-    "type": "published",
-    "label": "As published",
-    "note": "",
-    "derived_columns": []
+    "type": "mixed",
+    "label": "Includes derived",
+    "note": "SBP’s own catalogue; unit_scale is Pakistan Data Atlas’s.",
+    "derived_columns": [
+     "unit_scale"
+    ]
    },
    "keys": []
   },

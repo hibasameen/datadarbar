@@ -399,7 +399,7 @@ PROVENANCE = {
         'gva_by_activity_quarterly', 'ljcp_judges_province', 'lsm_qim',
         'lsm_sector_indices', 'mouza_tehsil', 'national_accounts', 'nepra_disco_annual',
         'nepra_plant_years', 'police_crime_annual', 'police_crime_district',
-        'sbp_handbook_series', 'sbp_observations', 'sbp_series_catalog',
+        'sbp_handbook_series', 'sbp_observations',
         'sindh_crime_annual', 'sindh_fir_daily', 'trade_by_group', 'trade_hs8',
         'trade_monthly_totals', 'wdi_comparators']},
     'agri_credit_long': ('published', 'Every cell of SBP\u2019s district releases, read from its Excel files '
@@ -437,11 +437,12 @@ PROVENANCE = {
                                    'cropping_intensity_pct']),
     'agri_census_2010_tables': ('mixed', 'Titles and notes are PBS\u2019s; header_guess is assigned by '
                                 'position and is not PBS\u2019s layout.', ['header_guess']),
+    'sbp_series_catalog': ('mixed', 'SBP\u2019s own catalogue; unit_scale is Pakistan Data Atlas\u2019s.',
+                           ['unit_scale']),
     'agri_census_2024_long': ('published', 'Every cell of PBS\u2019s 357 published tables, as published, '
                               'including the fractional weighted estimates.', []),
     'agri_census_2024_district': ('mixed', 'Counts are PBS\u2019s weighted estimates; every share and rate '
-                                  'is computed from them. Washuk\u2019s farm count and area come from the '
-                                  'hectare table, which PBS published, where the acre table omits it.',
+                                  'is computed from them.',
                                   ['avg_farm_size_ac', 'share_farms_under_2_5ac', 'share_area_25ac_plus',
                                    'share_farms_tenant', 'share_farms_owner', 'share_farms_female',
                                    'share_farms_fragmented', 'share_cultivated', 'share_irrigated',

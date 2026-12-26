@@ -1026,6 +1026,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
     sbp_obs = src / "sbp_observations.parquet"
     if sbp_cat.exists() and sbp_obs.exists():
         print("sbp…")
+        import sbp_units
         # Two tables rather than one denormalised view on purpose: the observation
         # table is long and the series names/descriptions are verbatim SBP prose, so
         # repeating them per observation would multiply the download for no
@@ -1033,7 +1034,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
         register(
             "sbp_series_catalog",
             "Every SBP EasyData series held here: name, unit, frequency, coverage, method note.",
-            "One row per series — browse this first, then join to sbp_observations on "
+            sbp_units.NOTE + "One row per series — browse this first, then join to sbp_observations on "
             "series_key. DATE CONVENTION: observations are stamped on the LAST day of their "
             "period, and annual series on the last day of the FISCAL year, so FY2023-24 "
             "appears as 2024-06-30. Not every annual series is fiscal though — population "
@@ -1050,6 +1051,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
                 "series_short_name": "abbreviated title",
                 "frequency": "Daily | Weekly | Monthly | Quarterly | Half-yearly | Annual | As-Needed",
                 "unit": "unit as published (PKR, USD, Percent, Index…)",
+                "unit_scale": sbp_units.DESCRIPTION,
                 "variable_type": "Flow | Stock (level) Variable | ratio",
                 "available_since": "first observation date claimed by SBP",
                 "available_upto": "last observation date claimed by SBP",
@@ -1057,7 +1059,8 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
                 "description": "SBP's own methodological note",
             },
             "State Bank of Pakistan, EasyData API (easydata.sbp.org.pk)",
-            f"SELECT * FROM '{sbp_cat.as_posix()}' ORDER BY subject_area, dataset_code, series_key",
+            f"SELECT c.*, {sbp_units.scale_sql()} FROM '{sbp_cat.as_posix()}' c "
+            "ORDER BY subject_area, dataset_code, series_key",
         )
         # The data dictionary lists which SBP datasets actually carry observations
         # (the catalogue inventories all 226; only the fetched ones have data).
@@ -1075,7 +1078,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
             "sbp_observations",
             "The macro time-series panel: every observation of every SBP series held here.",
             "One row per series × date. UNITS ARE PER-SERIES — join to sbp_series_catalog and "
-            "read `unit` before summing anything, because this table mixes rupees, dollars, "
+            "read `unit` and `unit_scale` before summing anything, because this table mixes rupees, dollars, "
             "percentages and index levels in one `value` column. value IS NULL where SBP "
             "suppressed or has not published the figure and `status` says which ('Normal', "
             "'Missing value', …) — a NULL is not a zero. Frequencies are mixed, so filter on "
