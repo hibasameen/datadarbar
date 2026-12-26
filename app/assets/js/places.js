@@ -1820,6 +1820,12 @@
     return !!(m && m.relation === 'implausible');
   }
 
+  /* Ranked, but on a figure the warehouse says to read with caution. */
+  function doubtful(k) {
+    var m = (state.meta || {})[k];
+    return !!(m && m.relation === 'caution');
+  }
+
   function renderRanks() {
     var box = $('ranks');
     if (state.row == null || !state.values) { box.hidden = true; return; }
@@ -1847,7 +1853,7 @@
       if (state.values[k] == null) return;
       (members[fp.of(k)] = members[fp.of(k)] || []).push(k);
     });
-    var seen = {}, rows = [], left = 0;
+    var seen = {}, rows = [], left = 0, doubt = 0;
     Object.keys(state.values).forEach(function (k) {
       var v = state.values[k];
       if (v == null) return;
@@ -1873,11 +1879,16 @@
       }
       if (seen[name]) return;
       seen[name] = 1;
+      if (doubtful(k)) { doubt++; name += ' \u00a7'; }
       rows.push({ k: k, name: name, v: v });
     });
-    $('rankNote').hidden = !left;
-    $('rankNote').textContent = left + ' ' + g.noun + (left === 1 ? ' is' : 's are')
-      + ' not ranked: the published figure is implausible.';
+    $('rankNote').hidden = !left && !doubt;
+    $('rankNote').textContent = [
+      doubt ? '\u00a7 Read with caution: the published figure is unreliable. Choose the '
+        + g.noun + ' to see why.' : '',
+      left ? left + ' ' + g.noun + (left === 1 ? ' is' : 's are')
+        + ' not ranked: the published figure is implausible.' : '',
+    ].filter(Boolean).join(' ');
     if (rows.length < 4) { box.hidden = true; return; }
     rows.sort(function (a, b) { return b.v - a.v; });
     box.hidden = false;
@@ -2108,7 +2119,7 @@
       last = p;
       var e = entries[p];
       out += '<div class="rank-row' + (p === pos ? ' here' : '') + '">'
-           + '<span>' + (p + 1) + ' · ' + esc(nameFor(e.k)) + '</span>'
+           + '<span>' + (p + 1) + ' · ' + esc(nameFor(e.k)) + (doubtful(e.k) ? ' \u00a7' : '') + '</span>'
            + '<b>' + fmt(e.v, dp) + '</b></div>';
     });
     return out;
@@ -2773,6 +2784,8 @@
       var unitName = u.u ? String(u.u).split('\u001f')[1] || '' : '';
       var shares = u.keys ? u.keys.length : 1;
       var quality = state.ambiguous ? 'source rows for this series conflict'
+                  : unranked(k) ? 'implausible as published; not ranked'
+                  : doubtful(k) ? 'unreliable as published; read with caution'
                   : shares > 1 ? 'figure published for a larger source unit'
                   : '';
       rows.push([g.name(f.properties), g.prov(f.properties), k, v,
