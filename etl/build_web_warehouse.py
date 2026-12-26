@@ -2712,8 +2712,10 @@ def register_agri_census(register):
             "vegetables and orchards; in Ziarat, Chaman and Killa Abdullah PBS\u2019s "
             "orchard table reports more farms with orchards than farms, so that share "
             "exceeds 100 per cent as published. PBS omits rows that "
-            "would be zero, so a missing figure is usually a zero; Washuk\u2019s row is "
-            "missing from the acre table alone and is filled from the hectare table. "
+            "would be zero, so a missing figure is usually a zero. "
+            "Until 26 December 2026 this table counted Washuk\u2019s farms and farm area under "
+            "Kharan as well (Kharan showed 22,374 farms; PBS gives 14,470) and Upper Dir\u2019s "
+            "orchards under Swat; both are corrected. "
             "Areas are in acres as PBS gives them.",
             {"district_code": "PBS 2023 district code, joining to geography_keys; empty for "
                               "Cholistan Area and Malakand Protected Area",
@@ -2721,7 +2723,6 @@ def register_agri_census(register):
              "unit_level": "country, province, division, district or other",
              "source_file": "which PBS workbook the row comes from",
              "farms_implausible": "farms below 5,000 or above 1.5 times rural households: per-farm rates unreliable",
-             "farms_filled_from_hectare_table": "Washuk: farms and area taken from Table 1.2",
              "farms": "number of farms, weighted estimate",
              "farm_area_ac": "farm area, acres", "cultivated_area_ac": "cultivated area, acres",
              "avg_farm_size_ac": "farm area divided by farms",

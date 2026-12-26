@@ -448,7 +448,7 @@ PROVENANCE = {
                                    'share_irrig_tubewell_only', 'share_wheat_of_cropped',
                                    'cattle_buffalo_per_farm', 'tractors_per_1000_farms',
                                    'cultivated_ac_per_tractor', 'share_tubewells_solar',
-                                   'farms_implausible', 'farms_filled_from_hectare_table']),
+                                   'farms_implausible']),
     'crops_district_fy': ('published', 'Figures as PBS published them, less 402 rows that '
                           'are not figures: Sujawal’s rice, which repeats the Sindh total, '
                           'and Balochistan’s Kinno and 2013-14 sugar beet, which double from '

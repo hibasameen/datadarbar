@@ -383,10 +383,10 @@
   {
    "name": "agri_census_2024_district",
    "file": "agri_census_2024_district.parquet",
-   "bytes": 154000,
+   "bytes": 110192,
    "rows": 172,
    "description": "Farms, land, tenure, irrigation, crops, livestock and machinery by district from the Agricultural Census 2024, with derived shares and rates.",
-   "notes": "The 7th Agricultural Census (fieldwork September 2024 to February 2025) is a weighted sample, not a count: PBS drew 11,083 mouzas and urban blocks, listed every household in them, took holdings of 100 acres or 50 cattle at 100 per cent and sub-sampled the rest, and raised the result to the frame. Every count is therefore a fraction, the design aims at a 15 per cent margin of error at district level, and no sampling errors are published. Treat shares and per-farm rates as the usable figures and the counts as approximate. Where the farm count is below 5,000 (farms_implausible), the weighting has plainly gone wrong — Umerkot at 2,098 farms on 210,000 acres, Kech, Nushki, Awaran, Duki, Chagai, Hyderabad and the Karachi districts — and per-farm rates should not be used; Khyber, Harnai and Mohmand, with more farms than one and a half times their rural households in the 2023 census (Khyber 756,000 farms averaging 0.4 acres), are the same problem in the other direction and carry the same flag. rural_hh is the Census 2023 denominator used for the test. Sindh’s district farm counts are unreliable well beyond that flag. In Table 1.1 a size class’s farm area divided by its farms has to fall inside the class: a farm in the 1.0 to 2.5 acre class cannot average 26 acres, as Umerkot’s does (Tando Muhammad Khan 29, Hyderabad 20; Jacobabad 0.3, Korangi 0.01). Where it does not, the counts and the areas were raised with different weights. Of Sindh’s 30 districts, 21 fail in three or more of the nine classes (5 per cent tolerance, classes of fewer than 20 farms not tested). Counts look too low against their areas in Badin, Hyderabad, Karachi West, Mirpur Khas, Sanghar, Sukkur, Tando Allahyar, Tando Muhammad Khan, Thatta and Umerkot, and too high in Jacobabad, Kambar Shahdad Kot, Karachi Central, Karachi East, Karachi South, Kashmore, Korangi, Larkana and Malir; in the 2.5 to 12.5 acre classes Naushahro Feroze’s look too low and Tharparkar’s too high. Dadu, Ghotki, Jamshoro, Keamari, Khairpur, Matiari, Shaheed Benazirabad, Shikarpur and Sujawal pass. The large-farm classes (25 acres and above) pass in 27 of the 30, so the fault is mainly in how the sampled small holdings were raised. Sindh’s province rows are consistent: the district errors offset within the province. PBS’s own Sindh report records inconsistencies in farm numbers against earlier censuses that required revalidation (section 16.1), and its internal review of 24 July 2025 recommended further analysis of Sindh’s farm-size distribution (section 17.3). In Sindh, use farm areas and the province figures; do not rank or compare districts on farm counts, average farm size or any per-farm rate. The check is Pakistan Data Atlas’s, on Table 1.1 as published (1 November 2026). The geography is PBS’s 2023 district frame, joining the geography layer on district_code; Cholistan Area and Malakand Protected Area are published as units of their own and carry no code; Gilgit-Baltistan and Azad Jammu & Kashmir were enumerated but are in none of the published tables, so Pakistan is the four provinces plus Islamabad. Crop areas here are what farmers reported and run well above the Crop Reporting Service series in crops_district_fy (wheat 14.4 against 9.1 million hectares nationally); the two are different instruments and should not be read against each other. The <crop>_farms, <crop>_area_ac and <crop>_irrigated_ac columns are Chapter 6 as published, for wheat, paddy, cotton, maize, sugarcane, potatoes, oilseeds, fodders, vegetables and orchards; in Ziarat, Chaman and Killa Abdullah PBS’s orchard table reports more farms with orchards than farms, so that share exceeds 100 per cent as published. PBS omits rows that would be zero, so a missing figure is usually a zero; Washuk’s row is missing from the acre table alone and is filled from the hectare table. Areas are in acres as PBS gives them.",
+   "notes": "The 7th Agricultural Census (fieldwork September 2024 to February 2025) is a weighted sample, not a count: PBS drew 11,083 mouzas and urban blocks, listed every household in them, took holdings of 100 acres or 50 cattle at 100 per cent and sub-sampled the rest, and raised the result to the frame. Every count is therefore a fraction, the design aims at a 15 per cent margin of error at district level, and no sampling errors are published. Treat shares and per-farm rates as the usable figures and the counts as approximate. Where the farm count is below 5,000 (farms_implausible), the weighting has plainly gone wrong — Umerkot at 2,098 farms on 210,000 acres, Kech, Nushki, Awaran, Duki, Chagai, Hyderabad and the Karachi districts — and per-farm rates should not be used; Khyber, Harnai and Mohmand, with more farms than one and a half times their rural households in the 2023 census (Khyber 756,000 farms averaging 0.4 acres), are the same problem in the other direction and carry the same flag. rural_hh is the Census 2023 denominator used for the test. Sindh’s district farm counts are unreliable well beyond that flag. In Table 1.1 a size class’s farm area divided by its farms has to fall inside the class: a farm in the 1.0 to 2.5 acre class cannot average 26 acres, as Umerkot’s does (Tando Muhammad Khan 29, Hyderabad 20; Jacobabad 0.3, Korangi 0.01). Where it does not, the counts and the areas were raised with different weights. Of Sindh’s 30 districts, 21 fail in three or more of the nine classes (5 per cent tolerance, classes of fewer than 20 farms not tested). Counts look too low against their areas in Badin, Hyderabad, Karachi West, Mirpur Khas, Sanghar, Sukkur, Tando Allahyar, Tando Muhammad Khan, Thatta and Umerkot, and too high in Jacobabad, Kambar Shahdad Kot, Karachi Central, Karachi East, Karachi South, Kashmore, Korangi, Larkana and Malir; in the 2.5 to 12.5 acre classes Naushahro Feroze’s look too low and Tharparkar’s too high. Dadu, Ghotki, Jamshoro, Keamari, Khairpur, Matiari, Shaheed Benazirabad, Shikarpur and Sujawal pass. The large-farm classes (25 acres and above) pass in 27 of the 30, so the fault is mainly in how the sampled small holdings were raised. Sindh’s province rows are consistent: the district errors offset within the province. PBS’s own Sindh report records inconsistencies in farm numbers against earlier censuses that required revalidation (section 16.1), and its internal review of 24 July 2025 recommended further analysis of Sindh’s farm-size distribution (section 17.3). In Sindh, use farm areas and the province figures; do not rank or compare districts on farm counts, average farm size or any per-farm rate. The check is Pakistan Data Atlas’s, on Table 1.1 as published (1 November 2026). The geography is PBS’s 2023 district frame, joining the geography layer on district_code; Cholistan Area and Malakand Protected Area are published as units of their own and carry no code; Gilgit-Baltistan and Azad Jammu & Kashmir were enumerated but are in none of the published tables, so Pakistan is the four provinces plus Islamabad. Crop areas here are what farmers reported and run well above the Crop Reporting Service series in crops_district_fy (wheat 14.4 against 9.1 million hectares nationally); the two are different instruments and should not be read against each other. The <crop>_farms, <crop>_area_ac and <crop>_irrigated_ac columns are Chapter 6 as published, for wheat, paddy, cotton, maize, sugarcane, potatoes, oilseeds, fodders, vegetables and orchards; in Ziarat, Chaman and Killa Abdullah PBS’s orchard table reports more farms with orchards than farms, so that share exceeds 100 per cent as published. PBS omits rows that would be zero, so a missing figure is usually a zero. Until 26 December 2026 this table counted Washuk’s farms and farm area under Kharan as well (Kharan showed 22,374 farms; PBS gives 14,470) and Upper Dir’s orchards under Swat; both are corrected. Areas are in acres as PBS gives them.",
    "unit": "farms, acres, head, machines; shares as fractions, intensity in per cent",
    "source": "PBS Agricultural Census 2024, Excel tables for the national and four provincial volumes, pull of 2026-11-01",
    "columns": [
@@ -414,12 +414,6 @@
      "name": "farms_implausible",
      "type": "BOOLEAN",
      "description": "farms below 5,000 or above 1.5 times rural households: per-farm rates unreliable",
-     "derived": true
-    },
-    {
-     "name": "farms_filled_from_hectare_table",
-     "type": "BOOLEAN",
-     "description": "Washuk: farms and area taken from Table 1.2",
      "derived": true
     },
     {
@@ -877,8 +871,7 @@
      "tractors_per_1000_farms",
      "cultivated_ac_per_tractor",
      "share_tubewells_solar",
-     "farms_implausible",
-     "farms_filled_from_hectare_table"
+     "farms_implausible"
     ]
    },
    "keys": [
@@ -888,8 +881,8 @@
   {
    "name": "agri_census_2024_long",
    "file": "agri_census_2024_long.parquet",
-   "bytes": 4235641,
-   "rows": 992352,
+   "bytes": 4460301,
+   "rows": 992346,
    "description": "Every cell of the Agricultural Census 2024 tables: 71 tables for each province and the country, by administrative unit, size class and column.",
    "notes": "One row per figure in PBS’s 357 published Excel tables (Chapters 1–8: farms and tenure, fragmentation, land use, irrigation, intensities, crops, livestock, machinery). Block tables carry the farm-size, herd-size or tenure class in category and any nested sub-heading in group; flat tables (7.1 livestock, 8.x machinery) have one row per unit and no category. column is PBS’s own header, levels joined with a bar, spellings kept (TANENT, HOPUSEHOLD). The same caveats as agri_census_2024_district: weighted sample estimates, 15 per cent design margin at district level, zero rows omitted, a few districts with implausible farm counts, and Sindh’s district farm counts inconsistent with their own areas in 21 of 30 districts (see that table’s notes; the province rows are sound). The national file repeats the provincial totals, so sum within one source_file. table_id is text (T6.10 is not T6.1).",
    "unit": "as each table states: farms, acres or hectares, head, machines, per cent",
@@ -4813,7 +4806,7 @@
   {
    "name": "district_indicators",
    "file": "district_indicators.parquet",
-   "bytes": 167345,
+   "bytes": 167292,
    "rows": 45835,
    "description": "Every district-level indicator in Pakistan Data Atlas, one row per district × indicator × year.",
    "notes": "Long format so heterogeneous sources share one table. Filter `kind = 'indicator'` for the measures themselves; kind='quality' rows carry the sample size and small-n flag for the same prefix, and kind='provenance' rows record borrowed estimates. Survey groups suppress cells with n<30 upstream, so an absent row can mean 'suppressed' as well as 'not collected'. DOUBLE-COUNTING TRAP: where a district was split after Census 2017 (see the *_boundary_change provenance rows) both halves carry the SAME 2017 figure for the combined pre-split area, so summing a 2017 count across all districts overstates the total. Filter those rows out, or sum the 2023 year instead. Census education source corrections dated 2026-09-25 use original PBS Table 15 (2017) and Table 13 (2023); see the website methodology. Missing source counts are unavailable, not zero.",
@@ -10949,7 +10942,7 @@
   {
    "name": "mpi_districts",
    "file": "mpi_districts.parquet",
-   "bytes": 9876,
+   "bytes": 10095,
    "rows": 141,
    "description": "Alkire-Foster multidimensional poverty index by district, from PSLM 2019-20 microdata.",
    "notes": "M0 = H × A. Censored headcounts c_* are the share of people who are both poor and deprived in that indicator (%). low_n=1 marks districts whose sample is too small to be reliable — filter them out for rankings.",
@@ -11587,7 +11580,7 @@
   {
    "name": "place_indicator_index",
    "file": "place_indicator_index.parquet",
-   "bytes": 119790,
+   "bytes": 119772,
    "rows": 5417,
    "description": "One row per indicator Places can draw, curated and census alike.",
    "notes": "The picker reads this and nothing else: 296 curated indicators beside 37,971 census series, with the words a reader sees and the number of shapes behind each. source says where the values are — place_indicators, or a census panel — which is what lets one list cover both without copying 17 MB of census into a table it does not fit. shapes counts shapes and units counts census units; they differ wherever a unit is drawn across its successors.",
@@ -11753,8 +11746,8 @@
   {
    "name": "place_indicators",
    "file": "place_indicators.parquet",
-   "bytes": 704553,
-   "rows": 241965,
+   "bytes": 704468,
+   "rows": 241970,
    "description": "Every curated district and tehsil indicator, on PBS’s 2023 frame.",
    "notes": "Values only — the words belong to place_indicator_index, because repeating a label 90,000 times is most of what makes a payload large. map_key names the PBS 2023 shape(s) a row is drawn on and follows the same convention as census_unit_map: a unit that was later split names all of its successors, so count units and not shapes when totalling. 73 of the fields here are provenance rather than indicators — dhs_coverage, hies_inherited_from, the *_n_obs and *_low_n flags — which is why they have no index entry.",
    "unit": "indicator values",
@@ -15321,7 +15314,7 @@
   {
    "name": "tehsil_satellite",
    "file": "tehsil_satellite.parquet",
-   "bytes": 23023,
+   "bytes": 25180,
    "rows": 553,
    "description": "Tehsil-level (ADM3) satellite measures: relative wealth, population, night-lights.",
    "notes": "RWI is Meta's Relative Wealth Index — note it USES night-time lights as one of its own inputs, so rwi and the light columns are NOT independent measurements; a correlation between them is partly mechanical. Lights are June VIIRS radiance, population-weighted. The full year-by-year series is in tehsil_nightlights.",

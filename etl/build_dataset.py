@@ -200,12 +200,14 @@ def load_geojson_names():
         gj_path = HERE.parent / "app" / "data" / "pakistan_districts_province_boundries.geojson"
     with open(gj_path) as f:
         gj = json.load(f)
+    import merged_districts
     index = {}
     for feat in gj["features"]:
         p = feat["properties"]
         name = p.get("districts") or p.get("district_agency") or ""
         province = p.get("province_territory", "")
         key = norm(name)
+        name, province = merged_districts.current(key, name, province)
         index[key] = {"display": name, "province": province}
     return index
 

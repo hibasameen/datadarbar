@@ -19,13 +19,15 @@ import glob, os, re, sys, csv, gzip
 import openpyxl
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, "..", "..", "..", "raw_data", "pbs", "agricultural_census_2024"))
-OUT = os.path.join(ROOT, "derived")
+ROOT = os.environ.get("AGRI_ROOT") or os.path.abspath(os.path.join(HERE, "..", "..", "..", "raw_data", "pbs", "agricultural_census_2024"))
+OUT = os.environ.get("AGRI_OUT") or os.path.join(ROOT, "derived")
 os.makedirs(OUT, exist_ok=True)
 
 PROVS = ["national", "punjab", "sindh", "kpk", "balochistan"]
+if os.environ.get("AGRI_PROVS"): PROVS = os.environ["AGRI_PROVS"].split(",")
 UNIT_RE = re.compile(r"(DIVISION|DISTRICT|AREA|TERRITORY|AGENCY|TRIBAL|REGION|^PAKISTAN$|^PUNJAB$|^SINDH$|KHYBER|^K\.?P\.?K?$|BALOCHISTAN|GILGIT|AZAD|KASHMIR|ISLAMABAD|FATA|^ICT$)", re.I)
 PROV_RE = re.compile(r"^(PAKISTAN|PUNJAB|SINDH|KHYBER PAKHTUNKHWA|KHYBER PAKHTUNKHAWA|K\.?P\.?K?|BALOCHISTAN|GILGIT.*|AZAD.*|ISLAMABAD.*|ICT)$", re.I)
+HEADER_UNIT_RE = re.compile(r"(DIVISION|DISTRICT|AGENCY|TERRITORY)\s*$|^(PAKISTAN|PUNJAB|SINDH|KHYBER PAKHTUNKH?A?WA|BALOCHISTAN|CHOLISTAN AREA|MALAKAND PROTECTED AREA)$", re.I)
 NOTE_RE = re.compile(r"^\s*\(.*\)\s*$")
 
 def clean(s):
@@ -119,6 +121,14 @@ def parse_sheet(ws):
             a = texts[0][1]  # label sits in a later column
         if a is None and nums:
             a = pending.pop(0) if pending else "(unlabelled)"
+        # A unit header is a unit name alone on its row. PBS's sheets sometimes leave a stray
+        # cell beside it (an Excel error such as #DIV/0!, or a lone 0), which must not stop
+        # the row being read as a header: otherwise the block is filed under the unit above.
+        stray_text = [t for _, t in texts if not t.startswith("#")]
+        if a and HEADER_UNIT_RE.search(a) and not stray_text and len(nums) <= 1 and ncol >= 4 \
+                and all(v == 0 for _, v in nums):
+            unit, group, layout = a, None, "block"
+            continue
         if a and not nums and all(clean(v) is None for v in rest):
             if UNIT_RE.search(a):
                 unit, group, layout = a, None, "block"
