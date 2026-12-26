@@ -13,5 +13,5 @@ date,started,metric,count
 2026-12-26,2026-12-25T23:03:13Z,connections:catalog-health,2
 2026-12-26,2026-12-25T23:03:13Z,connections:openapps-schema-probe,1
 2026-12-26,2026-12-25T23:03:13Z,connections:pluginfast-mcp-directory,1
-2026-12-26,2026-12-25T23:03:13Z,requests:other,46
-2026-12-26,2026-12-25T23:03:13Z,requests:tools-list,15
+2026-12-26,2026-12-25T23:03:13Z,requests:other,103
+2026-12-26,2026-12-25T23:03:13Z,requests:tools-list,27
