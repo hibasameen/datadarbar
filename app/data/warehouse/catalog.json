@@ -1,7 +1,7 @@
 {
  "name": "Pakistan Data Atlas",
  "version": 1,
- "generated": "2026-12-26",
+ "generated": "2026-12-27",
  "license": "Pakistan Data Atlas’s derived data CC BY 4.0 unless a table states other terms (each table’s licence field) · code MIT",
  "kinds": [
   {
@@ -11746,8 +11746,8 @@
   {
    "name": "place_indicators",
    "file": "place_indicators.parquet",
-   "bytes": 704468,
-   "rows": 241970,
+   "bytes": 704449,
+   "rows": 241958,
    "description": "Every curated district and tehsil indicator, on PBS’s 2023 frame.",
    "notes": "Values only — the words belong to place_indicator_index, because repeating a label 90,000 times is most of what makes a payload large. map_key names the PBS 2023 shape(s) a row is drawn on and follows the same convention as census_unit_map: a unit that was later split names all of its successors, so count units and not shapes when totalling. 73 of the fields here are provenance rather than indicators — dhs_coverage, hies_inherited_from, the *_n_obs and *_low_n flags — which is why they have no index entry.",
    "unit": "indicator values",
@@ -11771,7 +11771,7 @@
     {
      "name": "relation",
      "type": "VARCHAR",
-     "description": "how the unit relates to the 2023 frame: exact, alias, split, or shared"
+     "description": "how the unit relates to the 2023 frame: exact, alias, split, or shared; implausible marks a figure the source got wrong, shown but not to be ranked"
     },
     {
      "name": "note",

@@ -99,7 +99,7 @@ Keamari,166,Sindh,Poverty and living standards,r_owner,Rural households owning t
 Keamari,166,Sindh,Poverty and living standards,r_internet,Rural internet users (%),,48.1,,34,114,27.4,42.2,,Karachi West; Keamari
 Keamari,166,Sindh,Poverty and living standards,r_smartphone,Rural smartphone owners (%),,53.1,,19,114,35.1,38.7,,Karachi West; Keamari
 Keamari,166,Sindh,Poverty and living standards,r_food_insecure,Rural households food insecure (%),,37.5,,14,106,26.6,20.4,,Karachi West; Keamari
-Keamari,166,Sindh,Agriculture,farms,Farms,,410.38636364,,135,135,44478.3297,59404.6376,,
+Keamari,166,Sindh,Agriculture,farms,Farms,,410.38636364,,,118,66101.5321,66528.7538,,
 Keamari,166,Sindh,Agriculture,farm_area,Farm area (acres),,2197.45738636875,,135,135,238446.959,311888.7022,,
 Keamari,166,Sindh,Agriculture,cultivated,Cultivated area (acres),,571.82102272875,,135,135,213120.9967,247068.5595,,
 Keamari,166,Sindh,Agriculture,small_farms,Farms under 2.5 acres (%),,59.998892396433526,,51,135,43.0813,53.8115,,

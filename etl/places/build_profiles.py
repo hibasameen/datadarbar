@@ -11,7 +11,8 @@ with the context a static page needs and the map computes on the fly:
 
   the value       at one fixed year per indicator, so every district's figure
                   is comparable with every other's and the rank means something
-  the rank        1 = the highest value among the districts that have one
+  the rank        1 = the highest value among the districts that have one;
+                  none where the warehouse marks the figure implausible
   the medians     the median district in Pakistan and in the province, so a
                   figure can be read against something without a chart
   the notes       what the warehouse recorded about the shape that published
@@ -372,6 +373,7 @@ def main():
     cell = {}        # (group, indicator, year) -> {code: value}
     footprint = {}   # (group, indicator, year) -> {code: map_key of the shared figure}
     meta = {}        # (group, code) -> note
+    unranked = {}    # (group, indicator, year) -> codes whose figure the source got wrong
     singles = [r for r in rows if ' ' not in r[0]]
     shared = [r for r in rows if ' ' in r[0]]
     for code, g, ind, y, v, rel, note in singles:
@@ -380,6 +382,8 @@ def main():
         cell.setdefault((g, ind, y), {})[code] = v
         if rel != 'exact' and note:
             meta[(g, code)] = note
+        if rel == 'implausible':
+            unranked.setdefault((g, ind, y), set()).add(code)
     for mk, g, ind, y, v, rel, note in shared:
         if v is None:
             continue
@@ -403,11 +407,12 @@ def main():
     values = {c: {} for c in codes}
     notes = {c: {} for c in codes}
 
-    def put(iid, label, fmt, by_code_values, source_group=None, year=None, shared=None):
+    def put(iid, label, fmt, by_code_values, source_group=None, year=None, shared=None, skip=()):
         """Record one indicator for every district that has it. `shared` maps
         a code to the footprint it takes its figure from; the ranking and
         the medians are over footprints, so a figure drawn across three
-        districts is one observation, not three."""
+        districts is one observation, not three. `skip` holds districts whose
+        figure is shown but kept out of the rank, the count and the medians."""
         vals = {c: v for c, v in by_code_values.items() if c in by_code and v is not None}
         if not vals:
             print(f'  no values for {iid}')
@@ -416,7 +421,8 @@ def main():
         unit_of = {c: shared.get(c, c) for c in vals}
         units = {}
         for c, v in vals.items():
-            units.setdefault(unit_of[c], v)
+            if c not in skip:
+                units.setdefault(unit_of[c], v)
         order = sorted(units, key=lambda u: -units[u])
         unit_rank = {u: i + 1 for i, u in enumerate(order)}
         prov_med = {}
@@ -427,7 +433,7 @@ def main():
         indicators[iid] = {'label': label, 'fmt': fmt, 'n': len(units), 'median': median(units.values()),
                            'prov_median': prov_med, 'year': year, 'group': source_group}
         for c, v in vals.items():
-            rec = {'v': v, 'r': unit_rank[unit_of[c]]}
+            rec = {'v': v, 'r': unit_rank.get(unit_of[c])}
             if source_group and low_n.get((source_group, c)):
                 rec['low_n'] = True
             if c in shared:
@@ -437,7 +443,8 @@ def main():
                 notes[c][meta[(source_group, c)]] = True
 
     for iid, g, ind, y, label, fmt in SPEC:
-        put(iid, label, fmt, cell.get((g, ind, y), {}), g, y, footprint.get((g, ind, y)))
+        put(iid, label, fmt, cell.get((g, ind, y), {}), g, y, footprint.get((g, ind, y)),
+            unranked.get((g, ind, y), ()))
         if y == Y_CENSUS and (g, ind, '2017') in cell:
             # the earlier census beside the latest, for the same shape
             prev = cell[(g, ind, '2017')]

@@ -2566,7 +2566,8 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
             "source_key": "the identifier the source table used \u2014 a district slug, a "
                           "dd_id, or a PBS tehsil code",
             "relation": "how the unit relates to the 2023 frame: exact, alias, split, "
-                        "or shared",
+                        "or shared; implausible marks a figure the source got wrong, "
+                        "shown but not to be ranked",
             "note": "the reason, in words, for anything other than a straight match",
             "group_key": "the indicator group, joining to place_indicator_index",
             "indicator": "the indicator id within that group",
