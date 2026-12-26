@@ -1812,6 +1812,14 @@
     writeUrl();
   }
 
+  /* A figure the warehouse marks implausible is drawn, with its note, but not
+     ranked: PBS's weights gave Khyber five farms to every rural household and
+     put it first in the country. */
+  function unranked(k) {
+    var m = (state.meta || {})[k];
+    return !!(m && m.relation === 'implausible');
+  }
+
   function renderRanks() {
     var box = $('ranks');
     if (state.row == null || !state.values) { box.hidden = true; return; }
@@ -1839,7 +1847,7 @@
       if (state.values[k] == null) return;
       (members[fp.of(k)] = members[fp.of(k)] || []).push(k);
     });
-    var seen = {}, rows = [];
+    var seen = {}, rows = [], left = 0;
     Object.keys(state.values).forEach(function (k) {
       var v = state.values[k];
       if (v == null) return;
@@ -1850,6 +1858,7 @@
         var pp = placeProps(k);
         if (!pp || g.prov(pp) !== prov) return;
       }
+      if (unranked(k)) { left++; return; }
       var grp = members[fp.of(k)] || [k];
       if (grp.length > 1 && grp[0] !== k) return;
       var name = nameFor(k);
@@ -1866,6 +1875,9 @@
       seen[name] = 1;
       rows.push({ k: k, name: name, v: v });
     });
+    $('rankNote').hidden = !left;
+    $('rankNote').textContent = left + ' ' + g.noun + (left === 1 ? ' is' : 's are')
+      + ' not ranked: the published figure is implausible.';
     if (rows.length < 4) { box.hidden = true; return; }
     rows.sort(function (a, b) { return b.v - a.v; });
     box.hidden = false;
@@ -1905,7 +1917,7 @@
 
     var entries = Object.keys(state.values || {}).map(function (k) {
       return { k: k, v: state.values[k] };
-    }).filter(function (e) { return e.v != null && !isNaN(e.v); })
+    }).filter(function (e) { return e.v != null && !isNaN(e.v) && !unranked(e.k); })
       .sort(function (a, b) { return b.v - a.v; });
     var pos = entries.findIndex(function (e) { return e.k === key; });
 

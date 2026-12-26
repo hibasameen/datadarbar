@@ -475,7 +475,9 @@ def row_html(iid, rec, I, d, census_cols):
     cells = [f"<th scope=\"row\">{label}</th>", f'<td class="dp-v">{fmt(rec["v"], kind)}{flag}</td>']
     if census_cols:
         cells.append(f'<td class="dp-prev">{fmt(rec.get("prev"), kind) if rec.get("prev") is not None else ""}</td>')
-    cells.append(f'<td class="dp-rank">{rec["r"]} <span>of {ind["n"]}</span></td>')
+    # no rank where the source's own figure is implausible; the notes say why
+    cells.append(f'<td class="dp-rank">{rec["r"]} <span>of {ind["n"]}</span></td>' if rec["r"] is not None
+                 else '<td class="dp-rank"><span title="Not ranked: the published figure is implausible">not ranked</span></td>')
     pm = ind["prov_median"].get(d["province"])
     cells.append(f'<td class="dp-med">{fmt(pm, kind) if pm is not None else "—"}</td>')
     cells.append(f'<td class="dp-med">{fmt(ind["median"], kind)}</td>')
@@ -649,7 +651,7 @@ def write_csv(path, d, I):
                     continue
                 r, ind = d["values"][i], I[i]
                 w.writerow([d["name"], d["code"], d["province"], title, i, ind["label"], ind["year"] or "",
-                            r["v"], r.get("prev", ""), r["r"], ind["n"], ind["prov_median"].get(d["province"], ""),
+                            r["v"], r.get("prev", ""), "" if r["r"] is None else r["r"], ind["n"], ind["prov_median"].get(d["province"], ""),
                             ind["median"], "yes" if r.get("low_n") else "", "; ".join(r.get("fp", []))])
         for t in d["tehsils"]:
             w.writerow([d["name"], d["code"], d["province"], "Tehsils", t["id"], t["name"] + " (" + t["kind"] + ")", "2023",

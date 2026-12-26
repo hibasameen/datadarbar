@@ -19,7 +19,10 @@ are in the table for anyone who wants them.
 FARMS_MIN farms (the Karachi districts, Hyderabad, Umerkot, Nushki, Kech,
 Awaran, Duki, Chagai), or above FARMS_PER_HH_MAX times the district's rural
 households in the 2023 census (Khyber, Harnai, Mohmand), the average farm size and the per-farm livestock and
-tractor rates are not drawn, and the note says why. Shares of area and
+tractor rates and the farms per rural household are not drawn, and the note says
+why. The count itself is drawn as PBS published it but marked `implausible` in the
+relation column, which keeps it out of the rankings on the map and the profile
+pages: Khyber was first in the country. Shares of area and
 per-acre rates stay: the area and the livestock figures for those districts
 look ordinary.
 
@@ -49,7 +52,7 @@ FARMS = {
     'cultivated_area_ac':     ('Cultivated area (acres)', 'h.cultivated_area_ac', 0, False),
     'avg_farm_size_ac':       ('Average farm size (acres)', 'h.farm_area_ac / h.farms', 1, True),
     'farms_per_100_rural_hh': ('Farms per 100 rural households (Census 2023)',
-                               '100 * h.farms / c.rural_hh', 1, False),
+                               '100 * h.farms / c.rural_hh', 1, True),
     'share_farms_under_2_5ac':('Farms under 2.5 acres (%)', '100 * h.share_farms_under_2_5ac', 1, False),
     'share_area_25ac_plus':   ('Farm area in holdings of 25 acres or more (%)',
                                '100 * h.share_area_25ac_plus', 1, False),
@@ -291,15 +294,17 @@ def main():
     for gk, ind in GROUPS.items():
         for k, (label, expr, dp, farm_denom) in ind.items():
             guard = 'CASE WHEN h.farms_implausible THEN NULL ELSE (%s) END' % expr if farm_denom else expr
+            # the count is the figure in doubt, so it is shown but never ranked
+            rel = "CASE WHEN h.farms_implausible THEN 'implausible' ELSE 'exact' END" if k == 'farms' else "'exact'"
             sel.append(f"""SELECT 'district' AS level, h.district_code AS map_key, h.unit AS source_key,
-                'exact' AS relation,
+                {rel} AS relation,
                 CASE WHEN h.farms < {FARMS_MIN} THEN
-                  'PBS''s weighted estimate gives this district only ' || CAST(round(h.farms) AS INTEGER)
-                  || ' farms, which is implausibly few for its area and livestock; per-farm rates are not drawn'
+                  'PBS''s weighted estimate gives this district only ' || format('{{:,}}', CAST(round(h.farms) AS INTEGER))
+                  || ' farms, which is implausibly few for its area and livestock, so it is not ranked on its number of farms and per-farm rates are not drawn'
                      WHEN h.farms_implausible THEN
-                  'PBS''s weighted estimate gives this district ' || CAST(round(h.farms) AS INTEGER)
-                  || ' farms against ' || CAST(round(c.rural_hh) AS INTEGER) || ' rural households in the 2023 census, '
-                  || 'which is implausibly many; per-farm rates are not drawn'
+                  'PBS''s weighted estimate gives this district ' || format('{{:,}}', CAST(round(h.farms) AS INTEGER))
+                  || ' farms against ' || format('{{:,}}', CAST(round(c.rural_hh) AS INTEGER)) || ' rural households in the 2023 census, '
+                  || 'which is implausibly many, so it is not ranked on its number of farms and per-farm rates are not drawn'
                 END AS note,
                 '{gk}' AS group_key, '{k}' AS indicator, NULL AS year,
                 CAST({guard} AS DOUBLE) AS value

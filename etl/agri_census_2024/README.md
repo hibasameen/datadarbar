@@ -63,5 +63,6 @@ Warehouse tables `agri_census_2024_district` (headline + Chapter 6 crop columns 
 and `agri_census_2024_long`; Places groups under Agriculture: `agriFarms`, `agriLivestock`, `agriCrops`
 (farms reporting, share of cropped area, irrigated share, reported area for ten crops, beside the CRS `crops`
 group). `farms_implausible` = farms < 5,000 or > 1.5 × rural households (Census 2023): per-farm rates withheld
-with a note (17 districts). Orchards: PBS's Table 6.3 reports more farms with orchards than farms in Ziarat,
+with a note (17 districts), farms per 100 rural households included. Their farm counts are drawn but
+marked `implausible` in `place_indicators.relation`, which keeps them out of the map and profile rankings. Orchards: PBS's Table 6.3 reports more farms with orchards than farms in Ziarat,
 Chaman and Killa Abdullah; shown as published. `etl/catalog_merge.py agri_census` refreshes catalog.json.
