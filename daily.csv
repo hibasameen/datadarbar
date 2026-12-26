@@ -5,7 +5,9 @@ date,metric,count
 2026-12-25,requests:tools-list,257
 2026-12-26,calls:list_tables,1
 2026-12-26,calls:query_sql,5
+2026-12-26,connections:anthropic,1
 2026-12-26,connections:catalog-health,2
 2026-12-26,connections:openapps-schema-probe,1
-2026-12-26,requests:other,17
-2026-12-26,requests:tools-list,5
+2026-12-26,connections:pluginfast-mcp-directory,1
+2026-12-26,requests:other,46
+2026-12-26,requests:tools-list,15
