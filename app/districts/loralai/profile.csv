@@ -33,22 +33,22 @@ Loralai,111,Balochistan,Education,ner_b,"Net enrolment rate, boys (%)",,67.57,,7
 Loralai,111,Balochistan,Education,pslm_lit,"Literacy rate, survey measure (%)",,42.89,,89,124,43.13,50.8,,Loralai; Duki
 Loralai,111,Balochistan,Education,numeracy,Numeracy rate (%),,58.52,,111,124,82.82,79.585,,Loralai; Duki
 Loralai,111,Balochistan,Education,private_school,Pupils in private schools (%),,25.46,,42,124,7.38,20.775,,Loralai; Duki
-Loralai,111,Balochistan,Work,lfpr,"Labour force participation, ages 10 and over (%)",2023,63.91,27.98,10,130,61.28,52.065,,Loralai; Duki
-Loralai,111,Balochistan,Work,lfpr_f,Female labour force participation (%),2023,51.61,3.24,11,130,45.86,30.405,,Loralai; Duki
-Loralai,111,Balochistan,Work,lfpr_m,Male labour force participation (%),2023,74.97,49.2,25,130,74.18,72.5,,Loralai; Duki
-Loralai,111,Balochistan,Work,unemp,Unemployment rate (%),2023,35.51,23.77,35,130,37.09,26.805,,Loralai; Duki
-Loralai,111,Balochistan,Work,unemp_f,Female unemployment rate (%),2023,46.77,28.0,48,130,47.62,42.51,,Loralai; Duki
-Loralai,111,Balochistan,Work,unemp_m,Male unemployment rate (%),2023,28.53,23.53,37,130,31.52,20.975,,Loralai; Duki
-Loralai,111,Balochistan,Work,employed,People in work,2023,125967.0,54039.0,103,130,70853.0,393310.5,,Loralai; Duki
+Loralai,111,Balochistan,Work,lfs_unemp,"Unemployment rate, Labour Force Survey 2024-25 (%)",,1.69,,114,127,2.78,6.46,,Loralai; Duki
+Loralai,111,Balochistan,Work,lfs_lfpr,"Labour force participation, Labour Force Survey 2024-25 (%)",,50.9,,33,127,38.01,44.11,,Loralai; Duki
+Loralai,111,Balochistan,Work,lfpr,"Labour force participation, Census 2023 (%)",2023,63.91,,10,130,61.28,52.065,,Loralai; Duki
+Loralai,111,Balochistan,Work,lfpr_f,"Female labour force participation, Census 2023 (%)",2023,51.61,,11,130,45.86,30.405,,Loralai; Duki
+Loralai,111,Balochistan,Work,lfpr_m,"Male labour force participation, Census 2023 (%)",2023,74.97,,25,130,74.18,72.5,,Loralai; Duki
+Loralai,111,Balochistan,Work,unemp,"Unemployment rate, Census 2023 (%)",2023,35.51,,35,130,37.09,26.805,,Loralai; Duki
+Loralai,111,Balochistan,Work,unemp_f,"Female unemployment rate, Census 2023 (%)",2023,46.77,,48,130,47.62,42.51,,Loralai; Duki
+Loralai,111,Balochistan,Work,unemp_m,"Male unemployment rate, Census 2023 (%)",2023,28.53,,37,130,31.52,20.975,,Loralai; Duki
+Loralai,111,Balochistan,Work,employed,People in work,2023,125967.0,,103,130,70853.0,393310.5,,Loralai; Duki
 Loralai,111,Balochistan,Work,paid_emp,Workers who are paid employees (%),2023,13.13,,104,130,12.48,24.19,,Loralai; Duki
 Loralai,111,Balochistan,Work,self_emp,Workers who are self-employed (%),2023,45.13,,52,130,42.98,42.45,,Loralai; Duki
 Loralai,111,Balochistan,Work,unpaid_fam,Unpaid family workers (%),2023,41.74,,33,130,43.46,32.075,,Loralai; Duki
-Loralai,111,Balochistan,Work,lfs_lfpr,Labour force participation (%),,51.37,,31,127,38.69,44.55,,Loralai; Duki
-Loralai,111,Balochistan,Work,lfs_unemp,Unemployment rate (%),,2.6,,109,127,4.03,7.56,,Loralai; Duki
 Loralai,111,Balochistan,Work,lfs_agri,Employed in agriculture (%),,59.86,,11,127,33.62,33.52,,Loralai; Duki
-Loralai,111,Balochistan,Work,lfs_manu,Employed in manufacturing (%),,3.39,,116,127,4.46,10.32,,Loralai; Duki
-Loralai,111,Balochistan,Work,lfs_trade,Employed in trade (%),,8.51,,113,127,13.11,14.52,,Loralai; Duki
-Loralai,111,Balochistan,Work,lfs_youth,Youth aged 15–24 in work (%),,57.01,,11,127,30.96,36.33,,Loralai; Duki
+Loralai,111,Balochistan,Work,lfs_manu,Employed in manufacturing (%),,3.39,,116,127,4.34,10.28,,Loralai; Duki
+Loralai,111,Balochistan,Work,lfs_trade,Employed in trade (%),,8.51,,113,127,13.06,14.52,,Loralai; Duki
+Loralai,111,Balochistan,Work,lfs_youth,Youth aged 15–24 in work (%),,57.01,,11,127,30.96,36.34,,Loralai; Duki
 Loralai,111,Balochistan,Work,estab,Business establishments,,13346.0,,96,129,6216.0,39303.0,,Loralai; Duki
 Loralai,111,Balochistan,Work,workforce,People working in establishments,,61185.0,,91,129,26336.0,133410.0,,Loralai; Duki
 Loralai,111,Balochistan,Work,workers_per_est,Workers per establishment,,4.58,,36,129,4.53,3.41,,Loralai; Duki

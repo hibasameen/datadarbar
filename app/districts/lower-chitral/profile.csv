@@ -32,22 +32,22 @@ Lower Chitral,015,Khyber Pakhtunkhwa,Education,ner_b,"Net enrolment rate, boys (
 Lower Chitral,015,Khyber Pakhtunkhwa,Education,pslm_lit,"Literacy rate, survey measure (%)",,61.26,,34,124,47.49,50.8,,Lower Chitral; Upper Chitral
 Lower Chitral,015,Khyber Pakhtunkhwa,Education,numeracy,Numeracy rate (%),,74.96,,76,124,74.875,79.585,,Lower Chitral; Upper Chitral
 Lower Chitral,015,Khyber Pakhtunkhwa,Education,private_school,Pupils in private schools (%),,19.61,,65,124,20.18,20.775,,Lower Chitral; Upper Chitral
-Lower Chitral,015,Khyber Pakhtunkhwa,Work,lfpr,"Labour force participation, ages 10 and over (%)",2023,46.36,30.07,93,130,42.495,52.065,,Lower Chitral; Upper Chitral
-Lower Chitral,015,Khyber Pakhtunkhwa,Work,lfpr_f,Female labour force participation (%),2023,28.88,9.88,70,130,21.67,30.405,,Lower Chitral; Upper Chitral
-Lower Chitral,015,Khyber Pakhtunkhwa,Work,lfpr_m,Male labour force participation (%),2023,62.86,50.16,118,130,63.85,72.5,,Lower Chitral; Upper Chitral
-Lower Chitral,015,Khyber Pakhtunkhwa,Work,unemp,Unemployment rate (%),2023,38.35,19.6,21,130,34.41,26.805,,Lower Chitral; Upper Chitral
-Lower Chitral,015,Khyber Pakhtunkhwa,Work,unemp_f,Female unemployment rate (%),2023,50.64,31.37,22,130,50.62,42.51,,Lower Chitral; Upper Chitral
-Lower Chitral,015,Khyber Pakhtunkhwa,Work,unemp_m,Male unemployment rate (%),2023,33.02,17.29,20,130,27.605,20.975,,Lower Chitral; Upper Chitral
-Lower Chitral,015,Khyber Pakhtunkhwa,Work,employed,People in work,2023,109073.0,80080.0,106,130,196666.0,393310.5,,Lower Chitral; Upper Chitral
+Lower Chitral,015,Khyber Pakhtunkhwa,Work,lfs_unemp,"Unemployment rate, Labour Force Survey 2024-25 (%)",,11.69,,19,127,9.4,6.46,,Lower Chitral; Upper Chitral
+Lower Chitral,015,Khyber Pakhtunkhwa,Work,lfs_lfpr,"Labour force participation, Labour Force Survey 2024-25 (%)",,44.76,,62,127,41.72,44.11,,Lower Chitral; Upper Chitral
+Lower Chitral,015,Khyber Pakhtunkhwa,Work,lfpr,"Labour force participation, Census 2023 (%)",2023,46.36,,93,130,42.495,52.065,,Lower Chitral; Upper Chitral
+Lower Chitral,015,Khyber Pakhtunkhwa,Work,lfpr_f,"Female labour force participation, Census 2023 (%)",2023,28.88,,70,130,21.67,30.405,,Lower Chitral; Upper Chitral
+Lower Chitral,015,Khyber Pakhtunkhwa,Work,lfpr_m,"Male labour force participation, Census 2023 (%)",2023,62.86,,118,130,63.85,72.5,,Lower Chitral; Upper Chitral
+Lower Chitral,015,Khyber Pakhtunkhwa,Work,unemp,"Unemployment rate, Census 2023 (%)",2023,38.35,,21,130,34.41,26.805,,Lower Chitral; Upper Chitral
+Lower Chitral,015,Khyber Pakhtunkhwa,Work,unemp_f,"Female unemployment rate, Census 2023 (%)",2023,50.64,,22,130,50.62,42.51,,Lower Chitral; Upper Chitral
+Lower Chitral,015,Khyber Pakhtunkhwa,Work,unemp_m,"Male unemployment rate, Census 2023 (%)",2023,33.02,,20,130,27.605,20.975,,Lower Chitral; Upper Chitral
+Lower Chitral,015,Khyber Pakhtunkhwa,Work,employed,People in work,2023,109073.0,,106,130,196666.0,393310.5,,Lower Chitral; Upper Chitral
 Lower Chitral,015,Khyber Pakhtunkhwa,Work,paid_emp,Workers who are paid employees (%),2023,45.7,,16,130,32.645,24.19,,Lower Chitral; Upper Chitral
 Lower Chitral,015,Khyber Pakhtunkhwa,Work,self_emp,Workers who are self-employed (%),2023,23.86,,123,130,34.435,42.45,,Lower Chitral; Upper Chitral
 Lower Chitral,015,Khyber Pakhtunkhwa,Work,unpaid_fam,Unpaid family workers (%),2023,30.43,,72,130,31.635,32.075,,Lower Chitral; Upper Chitral
-Lower Chitral,015,Khyber Pakhtunkhwa,Work,lfs_lfpr,Labour force participation (%),,44.59,,63,127,41.725,44.55,,Lower Chitral; Upper Chitral
-Lower Chitral,015,Khyber Pakhtunkhwa,Work,lfs_unemp,Unemployment rate (%),,11.36,,23,127,9.775,7.56,,Lower Chitral; Upper Chitral
-Lower Chitral,015,Khyber Pakhtunkhwa,Work,lfs_agri,Employed in agriculture (%),,24.4,,96,127,24.73,33.52,,Lower Chitral; Upper Chitral
-Lower Chitral,015,Khyber Pakhtunkhwa,Work,lfs_manu,Employed in manufacturing (%),,7.37,,87,127,10.985,10.32,,Lower Chitral; Upper Chitral
+Lower Chitral,015,Khyber Pakhtunkhwa,Work,lfs_agri,Employed in agriculture (%),,24.4,,96,127,24.7,33.52,,Lower Chitral; Upper Chitral
+Lower Chitral,015,Khyber Pakhtunkhwa,Work,lfs_manu,Employed in manufacturing (%),,7.37,,87,127,10.985,10.28,,Lower Chitral; Upper Chitral
 Lower Chitral,015,Khyber Pakhtunkhwa,Work,lfs_trade,Employed in trade (%),,13.73,,71,127,15.49,14.52,,Lower Chitral; Upper Chitral
-Lower Chitral,015,Khyber Pakhtunkhwa,Work,lfs_youth,Youth aged 15–24 in work (%),,33.03,,83,127,32.985,36.33,,Lower Chitral; Upper Chitral
+Lower Chitral,015,Khyber Pakhtunkhwa,Work,lfs_youth,Youth aged 15–24 in work (%),,33.03,,83,127,32.985,36.34,,Lower Chitral; Upper Chitral
 Lower Chitral,015,Khyber Pakhtunkhwa,Work,estab,Business establishments,,38483.0,,66,129,25390.5,39303.0,,Lower Chitral; Upper Chitral
 Lower Chitral,015,Khyber Pakhtunkhwa,Work,workforce,People working in establishments,,76552.0,,83,129,92991.5,133410.0,,Lower Chitral; Upper Chitral
 Lower Chitral,015,Khyber Pakhtunkhwa,Work,workers_per_est,Workers per establishment,,1.99,,129,129,4.075,3.41,,Lower Chitral; Upper Chitral

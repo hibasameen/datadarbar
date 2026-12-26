@@ -486,6 +486,11 @@ def main():
                     hv['note'][hmap[keys[i]][8]])
                  if keys[i] in hmap else blank_for(r))
             for i, r in enumerate(rows)]
+    sys.path.insert(0, str(HERE_PLACES.parent))
+    from comparability import NO_CHANGE, NOTE as NOT_COMPARABLE
+    _nt = names.index('h_note')
+    rows = [r[:_nt] + (' '.join(x for x in (r[_nt], NOT_COMPARABLE) if x),) + r[_nt + 1:]
+            if r[_ind] in NO_CHANGE.get(r[_gk], ()) else r for r in rows]
 
     # "Total Population" against the population is 100% everywhere, and per
     # 1,000 people it is 1,000. build_hierarchy.py's WHOLE_POP pattern catches
@@ -566,6 +571,8 @@ def main():
     # hectare, and a temperature or a share of land is about the ground, not
     # the people on it, so weighting by census population would describe no one.
     import issue4_groups
+    # census figures whose two years were not counted alike: no change is offered
+    P['no_change'] = [f'{g}|{i}' for g, names_ in NO_CHANGE.items() for i in names_]
     P['plain_average'] = ['crops'] + issue4_groups.PLAIN_AVERAGE
     # Groups that cover only the districts a survey chose: their average is of
     # those districts, and the readout must not call it Pakistan's.

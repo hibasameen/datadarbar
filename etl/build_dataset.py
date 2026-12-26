@@ -1532,6 +1532,66 @@ LFS_DISTRICT_CROSSWALK = {
     "mardan": "mardan",  # fix duplicate "Mardan" / "MARDAN"
 }
 
+def _lfs_status(df):
+    """(employed, unemployed) by PBS's definition, for either round.
+
+    Employed: worked, helped in a family business, or was absent from a job they have.
+    Unemployed: not employed and either looked for work and could start within two weeks,
+    or could start and already has a job or business lined up. The questions carry the same
+    numbers in both rounds from S9C1 on; "could start" is S9C6, whose codes 1 and 2 are
+    this week and next in 2020-21, and 1 is yes in 2024-25.
+    """
+    def is_(col, *codes):
+        return df[col].isin(codes)
+    employed = is_("S5C1", 1) | is_("S5C2", 1) | is_("S5C3", 1)
+    if "S5C4" in df:                      # 2024-25 splits help in a family business from absence
+        employed |= is_("S5C4", 1)
+        can_start = is_("S9C6", 1)
+    else:
+        can_start = is_("S9C6", 1, 2)
+    unemployed = ~employed & can_start & (is_("S9C1", 1) | is_("S9C5", 1))
+    return employed, unemployed
+
+
+def _lfs_division(codes):
+    """ISIC division (first two of four digits) from an industry column, leading zero or not."""
+    import pandas as pd
+    return pd.to_numeric(codes, errors="coerce").floordiv(100)
+
+
+# What PBS published, on survey weights, ages 10 and over. LFS 2020-21 report, Table 3.3 and
+# key findings; 2024-25 on the 13th ICLS basis, the one comparable with 2020-21.
+LFS_PUBLISHED = {
+    "2020-21": {"unemployment": 6.3, "unemployment, men": 5.5, "unemployment, women": 8.9,
+                "agriculture": 37.4, "manufacturing": 14.9},
+    "2024-25": {"unemployment": 6.9, "agriculture": 33.1},
+}
+
+
+def _check_lfs_national(df, rnd):
+    """Stop the build if the microdata no longer gives PBS's national figures.
+
+    Until December 2026 the 2020-21 round read the wrong questions: 0.6 per cent unemployment
+    against PBS's 6.3, and employment status where the industry code should have been. Nothing
+    failed, because no total was compared with a published one. SystemExit, because the caller
+    turns ordinary exceptions into a warning.
+    """
+    d = df[df["S4C6"] >= 10]
+    w, emp, un = d["Weights"], d["employed"], d["unemployed"]
+    def rate(m):
+        return 100 * w[un & m].sum() / w[(emp | un) & m].sum()
+    def share(lo, hi):
+        known = emp & d["division"].notna()
+        return 100 * w[known & d["division"].between(lo, hi)].sum() / w[known].sum()
+    got = {"unemployment": rate(emp | un), "unemployment, men": rate(d["S4C5"] == 1),
+           "unemployment, women": rate(d["S4C5"] == 2),
+           "agriculture": share(1, 3), "manufacturing": share(10, 33)}
+    for name, want in LFS_PUBLISHED[rnd].items():
+        print(f"    {name}: {got[name]:.2f} (PBS {want})")
+        if abs(got[name] - want) > 0.15:
+            raise SystemExit(f"LFS {rnd}: {name} is {got[name]:.2f}, PBS published {want}")
+
+
 def load_lfs_2021(lfs_dir, census_pop=None):
     """Aggregate LFS 2020-21 microdata to district-level labour indicators.
 
@@ -1555,7 +1615,7 @@ def load_lfs_2021(lfs_dir, census_pop=None):
         return {}
 
     columns = ["District", "Province", "Weights", "S4C5", "S4C6",
-               "S5C1", "S5C2", "S5C3", "S5C7"]
+               "S5C1", "S5C2", "S5C3", "S5C9", "S9C1", "S9C5", "S9C6"]
 
     print("  Reading LFS 2020-21 in chunks…")
     chunks = []
@@ -1571,6 +1631,9 @@ def load_lfs_2021(lfs_dir, census_pop=None):
         chunks.append(chunk)
 
     df = pd.concat(chunks, ignore_index=True)
+    df["employed"], df["unemployed"] = _lfs_status(df)
+    df["division"] = _lfs_division(df["S5C9"])      # S5C7 is employment status, not industry
+    _check_lfs_national(df, "2020-21")
     print(f"    {len(df):,} rows, {df['dk'].nunique()} mapped districts")
 
     n_poststrat = 0
@@ -1600,13 +1663,9 @@ def load_lfs_2021(lfs_dir, census_pop=None):
         if w10 <= 0:
             continue
 
-        # Employed = S5C1==1 OR (S5C1==2 AND S5C2==1)  (ILO broad)
-        employed = g10[(g10["S5C1"] == 1) | ((g10["S5C1"] == 2) & (g10["S5C2"] == 1))]
+        employed = g10[g10["employed"]]
         w_emp = employed[wt_col].sum()
-
-        # Looking for work = S5C1==2, S5C2==2, S5C3==1
-        looking = g10[(g10["S5C1"] == 2) & (g10["S5C2"] == 2) & (g10["S5C3"] == 1)]
-        w_look = looking[wt_col].sum()
+        w_look = g10.loc[g10["unemployed"], wt_col].sum()
         w_lf = w_emp + w_look
 
         d[f"{prefix}employment_ratio"] = round(w_emp / w10 * 100, 2)
@@ -1618,8 +1677,8 @@ def load_lfs_2021(lfs_dir, census_pop=None):
             gs = g10[g10["S4C5"] == code]
             ws = gs[wt_col].sum()
             if ws > 0:
-                emp_s = gs[(gs["S5C1"] == 1) | ((gs["S5C1"] == 2) & (gs["S5C2"] == 1))][wt_col].sum()
-                look_s = gs[(gs["S5C1"] == 2) & (gs["S5C2"] == 2) & (gs["S5C3"] == 1)][wt_col].sum()
+                emp_s = gs.loc[gs["employed"], wt_col].sum()
+                look_s = gs.loc[gs["unemployed"], wt_col].sum()
                 lf_s = emp_s + look_s
                 d[f"{prefix}employment_ratio_{label}"] = round(emp_s / ws * 100, 2)
                 d[f"{prefix}lfpr_{label}"] = round(lf_s / ws * 100, 2)
@@ -1628,18 +1687,15 @@ def load_lfs_2021(lfs_dir, census_pop=None):
         gy = g10[(g10["S4C6"] >= 15) & (g10["S4C6"] <= 24)]
         wy = gy[wt_col].sum()
         if wy > 0:
-            emp_y_mask = (gy["S5C1"] == 1) | ((gy["S5C1"] == 2) & (gy["S5C2"] == 1))
-            emp_y = gy.loc[emp_y_mask, wt_col].sum()
+            emp_y = gy.loc[gy["employed"], wt_col].sum()
             d[f"{prefix}youth_employment_ratio"] = round(emp_y / wy * 100, 2)
 
-        # Industry composition (S5C7: 1=agri, 3=manuf, 6=trade, rest=services)
+        # ── Industry composition (ISIC Rev 4 division) ──
         if w_emp > 0:
-            agri = employed[employed["S5C7"] == 1][wt_col].sum()
-            manuf = employed[employed["S5C7"] == 3][wt_col].sum()
-            trade = employed[employed["S5C7"] == 6][wt_col].sum()
-            d[f"{prefix}pct_agriculture"] = round(agri / w_emp * 100, 2)
-            d[f"{prefix}pct_manufacturing"] = round(manuf / w_emp * 100, 2)
-            d[f"{prefix}pct_trade"] = round(trade / w_emp * 100, 2)
+            div = employed["division"]
+            for name, lo, hi in (("agriculture", 1, 3), ("manufacturing", 10, 33), ("trade", 45, 47)):
+                w_ind = employed.loc[div.between(lo, hi), wt_col].sum()
+                d[f"{prefix}pct_{name}"] = round(w_ind / w_emp * 100, 2)
 
         # ── Sample-size filter ──
         _suppress_low_n(d, prefix, n_obs)
@@ -1754,10 +1810,7 @@ def _build_lfs25_crosswalk(lfs_dir):
 def load_lfs_2025(lfs_dir, census_pop=None):
     """Aggregate LFS 2024-25 microdata to district-level labour indicators.
 
-    Employment (ILO broad): S5C1==1 OR S5C2==1 OR S5C3==1
-      These are skip-pattern questions — S5C2 only asked if S5C1!=1,
-      S5C3 only if S5C2!=1 — so NaN means the person was already captured
-      by an earlier question.
+    Employment and unemployment: see _lfs_status(), the same for both rounds.
 
     Industry (ISIC Rev 4, column S5C13): division 01-03 = Agriculture,
       10-33 = Manufacturing, 45-47 = Wholesale & Retail Trade.
@@ -1782,13 +1835,16 @@ def load_lfs_2025(lfs_dir, census_pop=None):
     pd3_xwalk, eb_xwalk = _build_lfs25_crosswalk(lfs_dir)
 
     columns = ["PCode", "EBCode", "Province", "Weights", "S4C5", "S4C6",
-               "S5C1", "S5C2", "S5C3", "S9C1", "S5C13"]
+               "S5C1", "S5C2", "S5C3", "S5C4", "S9C1", "S9C5", "S9C6", "S5C13"]
 
     print("  Reading LFS 2024-25 in chunks…")
-    chunks = []
+    chunks, everyone = [], []
     for chunk in pd.read_stata(str(fpath), convert_categoricals=False,
                                chunksize=100000, columns=columns):
         chunk = chunk.copy()
+        chunk["employed"], chunk["unemployed"] = _lfs_status(chunk)
+        chunk["division"] = _lfs_division(chunk["S5C13"])
+        everyone.append(chunk[["Weights", "S4C5", "S4C6", "employed", "unemployed", "division"]])
         chunk["pd3"] = chunk["PCode"].astype(str).str[:3]
         is_div = chunk["pd3"].str.endswith("0")
 
@@ -1809,6 +1865,8 @@ def load_lfs_2025(lfs_dir, census_pop=None):
         chunk = chunk[chunk["dk"].notna()]
         chunks.append(chunk)
 
+    # before the rows without a district go, which PBS's totals include
+    _check_lfs_national(pd.concat(everyone, ignore_index=True), "2024-25")
     df = pd.concat(chunks, ignore_index=True)
     print(f"    {len(df):,} rows, {df['dk'].nunique()} mapped districts")
 
@@ -1840,21 +1898,9 @@ def load_lfs_2025(lfs_dir, census_pop=None):
         if w10 <= 0:
             continue
 
-        # ── Employment (ILO broad) ──
-        # S5C1/2/3 are skip-pattern: NaN means "not asked because already
-        # captured by prior question", so treat NaN as False (not matching 1).
-        employed = (
-            (g10["S5C1"] == 1) |
-            (g10["S5C2"] == 1) |
-            (g10["S5C3"] == 1)
-        ).fillna(False)
-
-        emp_rows = g10[employed]
-        w_emp = emp_rows[wt_col].sum()
-
-        # Looking for work: S9C1==1  (asked only to non-employed in LFS 2024-25)
-        looking = (~employed & (g10["S9C1"] == 1)).fillna(False)
-        w_look = g10.loc[looking, wt_col].sum()
+        employed = g10[g10["employed"]]
+        w_emp = employed[wt_col].sum()
+        w_look = g10.loc[g10["unemployed"], wt_col].sum()
         w_lf = w_emp + w_look
 
         d[f"{prefix}employment_ratio"] = round(w_emp / w10 * 100, 2)
@@ -1866,9 +1912,8 @@ def load_lfs_2025(lfs_dir, census_pop=None):
             gs = g10[g10["S4C5"] == code]
             ws = gs[wt_col].sum()
             if ws > 0:
-                emp_mask_s = ((gs["S5C1"] == 1) | (gs["S5C2"] == 1) | (gs["S5C3"] == 1)).fillna(False)
-                emp_s = gs[emp_mask_s][wt_col].sum()
-                look_s = gs[~emp_mask_s & (gs["S9C1"] == 1).fillna(False)][wt_col].sum()
+                emp_s = gs.loc[gs["employed"], wt_col].sum()
+                look_s = gs.loc[gs["unemployed"], wt_col].sum()
                 lf_s = emp_s + look_s
                 d[f"{prefix}employment_ratio_{label}"] = round(emp_s / ws * 100, 2)
                 d[f"{prefix}lfpr_{label}"] = round(lf_s / ws * 100, 2)
@@ -1877,24 +1922,15 @@ def load_lfs_2025(lfs_dir, census_pop=None):
         gy = g10[(g10["S4C6"] >= 15) & (g10["S4C6"] <= 24)]
         wy = gy[wt_col].sum()
         if wy > 0:
-            emp_y_mask = ((gy["S5C1"] == 1) | (gy["S5C2"] == 1) | (gy["S5C3"] == 1)).fillna(False)
-            emp_y = gy.loc[emp_y_mask, wt_col].sum()
+            emp_y = gy.loc[gy["employed"], wt_col].sum()
             d[f"{prefix}youth_employment_ratio"] = round(emp_y / wy * 100, 2)
 
-        # ── Industry composition (S5C13 = ISIC Rev 4, stored without leading zero)
-        # Codes like 111 = ISIC 0111 (agriculture), 4520 = ISIC 4520 (trade)
-        # Zero-pad to 4 digits, then take first 2 as ISIC division.
+        # ── Industry composition (ISIC Rev 4 division) ──
         if w_emp > 0:
-            isic = emp_rows["S5C13"].dropna().astype(int)
-            div_series = isic.apply(lambda x: int(str(x).zfill(4)[:2]))
-
-            w_isic = emp_rows.loc[isic.index, wt_col]
-            agri = w_isic[div_series.between(1, 3)].sum()
-            manuf = w_isic[div_series.between(10, 33)].sum()
-            trade = w_isic[div_series.between(45, 47)].sum()
-            d[f"{prefix}pct_agriculture"] = round(agri / w_emp * 100, 2)
-            d[f"{prefix}pct_manufacturing"] = round(manuf / w_emp * 100, 2)
-            d[f"{prefix}pct_trade"] = round(trade / w_emp * 100, 2)
+            div = employed["division"]
+            for name, lo, hi in (("agriculture", 1, 3), ("manufacturing", 10, 33), ("trade", 45, 47)):
+                w_ind = employed.loc[div.between(lo, hi), wt_col].sum()
+                d[f"{prefix}pct_{name}"] = round(w_ind / w_emp * 100, 2)
 
         # ── Sample-size filter ──
         _suppress_low_n(d, prefix, n_obs)
@@ -3412,6 +3448,10 @@ def main():
     # combined area; must run after compute_diffs, which would otherwise leave
     # the boundary change showing as real change.
     _fix_boundary_change_pairs(data)
+
+    # Work and unemployment were not counted alike in 2017 and 2023.
+    from comparability import drop_changes
+    drop_changes(data)
 
     # Preserve reviewed original-PDF corrections across legacy-source rebuilds.
     # Also recomputes dependent education rates and the shared Karachi change.

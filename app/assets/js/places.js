@@ -875,6 +875,8 @@
   function changeYearsOf(i) {
     var src = col('source', i);
     if (src !== 'census' && src !== 'place') return [];
+    // the two censuses did not count these alike, so there is no change to take
+    if ((IX.no_change || []).indexOf(col('group_key', i) + '|' + col('indicator', i)) >= 0) return [];
     var plain = list('years', i).filter(function (y) { return /^\d{4}$/.test(y); });
     return plain.length >= 2 ? plain : [];
   }

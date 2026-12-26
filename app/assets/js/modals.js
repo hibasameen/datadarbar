@@ -284,6 +284,18 @@
       factor for HIES households). These improve plausibility but do not remove the limits of provincial
       surveys at fine geographies — district survey estimates should be read as approximate.</p>
 
+    <h3>Unemployment: the census and the Labour Force Survey</h3>
+    <p>The 2023 census puts unemployment at 22% of the labour force and the 2017 census at 9%. The Labour
+      Force Survey puts it at 6.3% in 2020-21 and 6.9% in 2024-25. The two censuses did not count work and
+      unemployment the same way, so the site shows each year but no change between them. The survey is the
+      better guide to the rate. District rates here use PBS's definition for both survey rounds: not
+      working, and either looked for work and could start within two weeks, or could start and already had a
+      job lined up. The build stops if the national figures differ from those PBS published.</p>
+    <p><strong>Correction, 27 December 2026.</strong> The 2020-21 survey figures for unemployment, labour
+      force participation and the shares working in agriculture, manufacturing and trade were wrong: they
+      were read from the wrong survey questions. Unemployment for 2024-25 was also slightly too high
+      (7.6% nationally on our count, now 6.9%). Both rounds are corrected.</p>
+
     <h4>Why HIES 2024-25 figures are labelled "rural only"</h4>
     <p>This is the single most important caveat on the household panels, so it is worth stating plainly.
       HIES 2024-25 <strong>does not record which district an urban household lives in</strong>. In PBS's

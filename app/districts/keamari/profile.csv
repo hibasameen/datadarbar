@@ -32,22 +32,22 @@ Keamari,166,Sindh,Education,ner_b,"Net enrolment rate, boys (%)",,72.25,,63,124,
 Keamari,166,Sindh,Education,pslm_lit,"Literacy rate, survey measure (%)",,66.51,,23,124,47.49,50.8,,Karachi West; Keamari
 Keamari,166,Sindh,Education,numeracy,Numeracy rate (%),,79.17,,65,124,87.59,79.585,,Karachi West; Keamari
 Keamari,166,Sindh,Education,private_school,Pupils in private schools (%),,59.35,,5,124,14.6,20.775,,Karachi West; Keamari
-Keamari,166,Sindh,Work,lfpr,"Labour force participation, ages 10 and over (%)",2023,45.54,33.49,101,130,55.16,52.065,,
-Keamari,166,Sindh,Work,lfpr_f,Female labour force participation (%),2023,15.66,5.35,122,130,35.725,30.405,,
-Keamari,166,Sindh,Work,lfpr_m,Male labour force participation (%),2023,71.24,58.38,80,130,73.78,72.5,,
-Keamari,166,Sindh,Work,unemp,Unemployment rate (%),2023,17.06,4.1,110,130,24.34,26.805,,
-Keamari,166,Sindh,Work,unemp_f,Female unemployment rate (%),2023,41.79,12.07,70,130,39.23,42.51,,
-Keamari,166,Sindh,Work,unemp_m,Male unemployment rate (%),2023,12.37,3.46,105,130,18.82,20.975,,
-Keamari,166,Sindh,Work,employed,People in work,2023,574589.0,930164.0,39,130,460224.0,393310.5,,
+Keamari,166,Sindh,Work,lfs_unemp,"Unemployment rate, Labour Force Survey 2024-25 (%)",,5.66,,73,127,4.74,6.46,,Karachi West; Keamari
+Keamari,166,Sindh,Work,lfs_lfpr,"Labour force participation, Labour Force Survey 2024-25 (%)",,41.36,,82,127,45.0,44.11,,Karachi West; Keamari
+Keamari,166,Sindh,Work,lfpr,"Labour force participation, Census 2023 (%)",2023,45.54,,101,130,55.16,52.065,,
+Keamari,166,Sindh,Work,lfpr_f,"Female labour force participation, Census 2023 (%)",2023,15.66,,122,130,35.725,30.405,,
+Keamari,166,Sindh,Work,lfpr_m,"Male labour force participation, Census 2023 (%)",2023,71.24,,80,130,73.78,72.5,,
+Keamari,166,Sindh,Work,unemp,"Unemployment rate, Census 2023 (%)",2023,17.06,,110,130,24.34,26.805,,
+Keamari,166,Sindh,Work,unemp_f,"Female unemployment rate, Census 2023 (%)",2023,41.79,,70,130,39.23,42.51,,
+Keamari,166,Sindh,Work,unemp_m,"Male unemployment rate, Census 2023 (%)",2023,12.37,,105,130,18.82,20.975,,
+Keamari,166,Sindh,Work,employed,People in work,2023,574589.0,,39,130,460224.0,393310.5,,
 Keamari,166,Sindh,Work,paid_emp,Workers who are paid employees (%),2023,72.85,,4,130,20.965,24.19,,
 Keamari,166,Sindh,Work,self_emp,Workers who are self-employed (%),2023,21.8,,126,130,41.35,42.45,,
 Keamari,166,Sindh,Work,unpaid_fam,Unpaid family workers (%),2023,5.36,,124,130,32.32,32.075,,
-Keamari,166,Sindh,Work,lfs_lfpr,Labour force participation (%),,41.72,,81,127,45.43,44.55,,Karachi West; Keamari
-Keamari,166,Sindh,Work,lfs_unemp,Unemployment rate (%),,6.59,,73,127,6.59,7.56,,Karachi West; Keamari
-Keamari,166,Sindh,Work,lfs_agri,Employed in agriculture (%),,4.11,,122,127,40.51,33.52,,Karachi West; Keamari
-Keamari,166,Sindh,Work,lfs_manu,Employed in manufacturing (%),,28.37,,3,127,10.17,10.32,,Karachi West; Keamari
-Keamari,166,Sindh,Work,lfs_trade,Employed in trade (%),,27.2,,4,127,13.0,14.52,,Karachi West; Keamari
-Keamari,166,Sindh,Work,lfs_youth,Youth aged 15–24 in work (%),,31.53,,92,127,40.52,36.33,,Karachi West; Keamari
+Keamari,166,Sindh,Work,lfs_agri,Employed in agriculture (%),,4.17,,122,127,40.39,33.52,,Karachi West; Keamari
+Keamari,166,Sindh,Work,lfs_manu,Employed in manufacturing (%),,28.33,,3,127,10.15,10.28,,Karachi West; Keamari
+Keamari,166,Sindh,Work,lfs_trade,Employed in trade (%),,27.17,,4,127,12.77,14.52,,Karachi West; Keamari
+Keamari,166,Sindh,Work,lfs_youth,Youth aged 15–24 in work (%),,31.63,,92,127,40.81,36.34,,Karachi West; Keamari
 Keamari,166,Sindh,Work,estab,Business establishments,,68164.0,,37,129,43100.5,39303.0,,
 Keamari,166,Sindh,Work,workforce,People working in establishments,,447446.0,,14,129,138538.0,133410.0,,
 Keamari,166,Sindh,Work,workers_per_est,Workers per establishment,,6.56,,7,129,3.34,3.41,,

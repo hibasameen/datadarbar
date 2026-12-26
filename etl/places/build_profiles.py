@@ -29,9 +29,12 @@ scripts/build_districts.py renders; the deploy re-renders it without DuckDB.
 Usage:
   build_profiles.py [--warehouse app/data/warehouse] [--out app/data/district_profiles.json]
 """
-import argparse, datetime, json, pathlib, re, statistics
+import argparse, datetime, json, pathlib, re, statistics, sys
 
 import duckdb
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+from comparability import NO_CHANGE
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
@@ -84,18 +87,18 @@ SPEC = [
     ('numeracy', 'pslmEducation', 'numeracy_rate', None, 'Numeracy rate (%)', 'pct'),
     ('private_school', 'pslmEducation', 'pct_private_school', None, 'Pupils in private schools (%)', 'pct'),
     # work
-    ('lfpr', 'employment', 'lfpr', Y_CENSUS, 'Labour force participation, ages 10 and over (%)', 'pct'),
-    ('lfpr_f', 'employment', 'lfpr_female', Y_CENSUS, 'Female labour force participation (%)', 'pct'),
-    ('lfpr_m', 'employment', 'lfpr_male', Y_CENSUS, 'Male labour force participation (%)', 'pct'),
-    ('unemp', 'employment', 'unemployment_rate', Y_CENSUS, 'Unemployment rate (%)', 'pct'),
-    ('unemp_f', 'employment', 'unemployment_rate_female', Y_CENSUS, 'Female unemployment rate (%)', 'pct'),
-    ('unemp_m', 'employment', 'unemployment_rate_male', Y_CENSUS, 'Male unemployment rate (%)', 'pct'),
+    ('lfpr', 'employment', 'lfpr', Y_CENSUS, 'Labour force participation, Census 2023 (%)', 'pct'),
+    ('lfpr_f', 'employment', 'lfpr_female', Y_CENSUS, 'Female labour force participation, Census 2023 (%)', 'pct'),
+    ('lfpr_m', 'employment', 'lfpr_male', Y_CENSUS, 'Male labour force participation, Census 2023 (%)', 'pct'),
+    ('unemp', 'employment', 'unemployment_rate', Y_CENSUS, 'Unemployment rate, Census 2023 (%)', 'pct'),
+    ('unemp_f', 'employment', 'unemployment_rate_female', Y_CENSUS, 'Female unemployment rate, Census 2023 (%)', 'pct'),
+    ('unemp_m', 'employment', 'unemployment_rate_male', Y_CENSUS, 'Male unemployment rate, Census 2023 (%)', 'pct'),
     ('employed', 'employment', 'worked', Y_CENSUS, 'People in work', 'int'),
     ('paid_emp', 'employment', 'pct_paid_employee', Y_CENSUS, 'Workers who are paid employees (%)', 'pct'),
     ('self_emp', 'employment', 'pct_self_employed', Y_CENSUS, 'Workers who are self-employed (%)', 'pct'),
     ('unpaid_fam', 'employment', 'pct_unpaid_family', Y_CENSUS, 'Unpaid family workers (%)', 'pct'),
-    ('lfs_lfpr', 'lfs25', 'lfpr', None, 'Labour force participation (%)', 'pct'),
-    ('lfs_unemp', 'lfs25', 'unemployment_rate', None, 'Unemployment rate (%)', 'pct'),
+    ('lfs_lfpr', 'lfs25', 'lfpr', None, 'Labour force participation, Labour Force Survey 2024-25 (%)', 'pct'),
+    ('lfs_unemp', 'lfs25', 'unemployment_rate', None, 'Unemployment rate, Labour Force Survey 2024-25 (%)', 'pct'),
     ('lfs_agri', 'lfs25', 'pct_agriculture', None, 'Employed in agriculture (%)', 'pct'),
     ('lfs_manu', 'lfs25', 'pct_manufacturing', None, 'Employed in manufacturing (%)', 'pct'),
     ('lfs_trade', 'lfs25', 'pct_trade', None, 'Employed in trade (%)', 'pct'),
@@ -438,7 +441,8 @@ def main():
 
     for iid, g, ind, y, label, fmt in SPEC:
         put(iid, label, fmt, cell.get((g, ind, y), {}), g, y, footprint.get((g, ind, y)))
-        if y == Y_CENSUS and (g, ind, '2017') in cell:
+        if (y == Y_CENSUS and (g, ind, '2017') in cell
+                and ind not in NO_CHANGE.get(g, ())):      # 2017 counted work differently
             # the earlier census beside the latest, for the same shape
             prev = cell[(g, ind, '2017')]
             for c in values:

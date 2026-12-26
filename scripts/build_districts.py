@@ -37,9 +37,10 @@ SECTIONS = [
      ["lit", "lit_f", "lit_m", "literate", "in_school_g", "in_school_b", "oos", "oos_g", "oos_b",
       "never_school", "matric_plus", "graduate", "ner", "ner_g", "ner_b", "pslm_lit", "numeracy",
       "private_school"]),
-    ("work", "Work", "Census 2023, Labour Force Survey 2024-25 and Economic Census 2023",
-     ["lfpr", "lfpr_f", "lfpr_m", "unemp", "unemp_f", "unemp_m", "employed", "paid_emp", "self_emp",
-      "unpaid_fam", "lfs_lfpr", "lfs_unemp", "lfs_agri", "lfs_manu", "lfs_trade", "lfs_youth",
+    ("work", "Work", "Census 2023, Labour Force Survey 2024-25 and Economic Census 2023. The census and the survey "
+     "count unemployment very differently; the survey is the better guide to the rate.",
+     ["lfs_unemp", "lfs_lfpr", "lfpr", "lfpr_f", "lfpr_m", "unemp", "unemp_f", "unemp_m", "employed", "paid_emp", "self_emp",
+      "unpaid_fam", "lfs_agri", "lfs_manu", "lfs_trade", "lfs_youth",
       "estab", "workforce", "workers_per_est", "est_manu", "est_trade", "est_services"]),
     ("health", "Health and children", "MICS, DHS 2017-18, PSLM 2019-20 and travel-time surfaces",
      ["stunting", "underweight", "wasting", "inst_delivery", "anc4", "sba", "birth_reg", "violent_disc",

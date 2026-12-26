@@ -31,22 +31,22 @@ Lower Kohistan,169,Khyber Pakhtunkhwa,Education,ner_b,"Net enrolment rate, boys 
 Lower Kohistan,169,Khyber Pakhtunkhwa,Education,pslm_lit,"Literacy rate, survey measure (%)",,30.09,,115,124,47.49,50.8,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
 Lower Kohistan,169,Khyber Pakhtunkhwa,Education,numeracy,Numeracy rate (%),,70.26,,88,124,74.875,79.585,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
 Lower Kohistan,169,Khyber Pakhtunkhwa,Education,private_school,Pupils in private schools (%),,3.94,,116,124,20.18,20.775,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
-Lower Kohistan,169,Khyber Pakhtunkhwa,Work,lfpr,"Labour force participation, ages 10 and over (%)",2023,59.57,36.43,26,130,42.495,52.065,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
-Lower Kohistan,169,Khyber Pakhtunkhwa,Work,lfpr_f,Female labour force participation (%),2023,44.76,1.19,21,130,21.67,30.405,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
-Lower Kohistan,169,Khyber Pakhtunkhwa,Work,lfpr_m,Male labour force participation (%),2023,73.78,64.98,42,130,63.85,72.5,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
-Lower Kohistan,169,Khyber Pakhtunkhwa,Work,unemp,Unemployment rate (%),2023,43.05,29.47,5,130,34.41,26.805,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
-Lower Kohistan,169,Khyber Pakhtunkhwa,Work,unemp_f,Female unemployment rate (%),2023,49.41,0.0,31,130,50.62,42.51,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
-Lower Kohistan,169,Khyber Pakhtunkhwa,Work,unemp_m,Male unemployment rate (%),2023,39.35,29.9,4,130,27.605,20.975,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
-Lower Kohistan,169,Khyber Pakhtunkhwa,Work,employed,People in work,2023,175199.0,132638.0,92,130,196666.0,393310.5,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
+Lower Kohistan,169,Khyber Pakhtunkhwa,Work,lfs_unemp,"Unemployment rate, Labour Force Survey 2024-25 (%)",,5.38,,78,127,9.4,6.46,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
+Lower Kohistan,169,Khyber Pakhtunkhwa,Work,lfs_lfpr,"Labour force participation, Labour Force Survey 2024-25 (%)",,47.54,,50,127,41.72,44.11,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
+Lower Kohistan,169,Khyber Pakhtunkhwa,Work,lfpr,"Labour force participation, Census 2023 (%)",2023,59.57,,26,130,42.495,52.065,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
+Lower Kohistan,169,Khyber Pakhtunkhwa,Work,lfpr_f,"Female labour force participation, Census 2023 (%)",2023,44.76,,21,130,21.67,30.405,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
+Lower Kohistan,169,Khyber Pakhtunkhwa,Work,lfpr_m,"Male labour force participation, Census 2023 (%)",2023,73.78,,42,130,63.85,72.5,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
+Lower Kohistan,169,Khyber Pakhtunkhwa,Work,unemp,"Unemployment rate, Census 2023 (%)",2023,43.05,,5,130,34.41,26.805,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
+Lower Kohistan,169,Khyber Pakhtunkhwa,Work,unemp_f,"Female unemployment rate, Census 2023 (%)",2023,49.41,,31,130,50.62,42.51,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
+Lower Kohistan,169,Khyber Pakhtunkhwa,Work,unemp_m,"Male unemployment rate, Census 2023 (%)",2023,39.35,,4,130,27.605,20.975,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
+Lower Kohistan,169,Khyber Pakhtunkhwa,Work,employed,People in work,2023,175199.0,,92,130,196666.0,393310.5,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
 Lower Kohistan,169,Khyber Pakhtunkhwa,Work,paid_emp,Workers who are paid employees (%),2023,8.67,,127,130,32.645,24.19,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
 Lower Kohistan,169,Khyber Pakhtunkhwa,Work,self_emp,Workers who are self-employed (%),2023,30.92,,113,130,34.435,42.45,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
 Lower Kohistan,169,Khyber Pakhtunkhwa,Work,unpaid_fam,Unpaid family workers (%),2023,60.41,,4,130,31.635,32.075,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
-Lower Kohistan,169,Khyber Pakhtunkhwa,Work,lfs_lfpr,Labour force participation (%),,47.81,,53,127,41.725,44.55,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
-Lower Kohistan,169,Khyber Pakhtunkhwa,Work,lfs_unemp,Unemployment rate (%),,5.92,,81,127,9.775,7.56,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
-Lower Kohistan,169,Khyber Pakhtunkhwa,Work,lfs_agri,Employed in agriculture (%),,52.72,,22,127,24.73,33.52,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
-Lower Kohistan,169,Khyber Pakhtunkhwa,Work,lfs_manu,Employed in manufacturing (%),,2.96,,118,127,10.985,10.32,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
+Lower Kohistan,169,Khyber Pakhtunkhwa,Work,lfs_agri,Employed in agriculture (%),,52.72,,22,127,24.7,33.52,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
+Lower Kohistan,169,Khyber Pakhtunkhwa,Work,lfs_manu,Employed in manufacturing (%),,2.96,,118,127,10.985,10.28,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
 Lower Kohistan,169,Khyber Pakhtunkhwa,Work,lfs_trade,Employed in trade (%),,6.11,,121,127,15.49,14.52,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
-Lower Kohistan,169,Khyber Pakhtunkhwa,Work,lfs_youth,Youth aged 15–24 in work (%),,42.55,,35,127,32.985,36.33,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
+Lower Kohistan,169,Khyber Pakhtunkhwa,Work,lfs_youth,Youth aged 15–24 in work (%),,42.55,,35,127,32.985,36.34,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
 Lower Kohistan,169,Khyber Pakhtunkhwa,Work,estab,Business establishments,,10666.0,,101,129,25390.5,39303.0,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
 Lower Kohistan,169,Khyber Pakhtunkhwa,Work,workforce,People working in establishments,,43516.0,,101,129,92991.5,133410.0,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan
 Lower Kohistan,169,Khyber Pakhtunkhwa,Work,workers_per_est,Workers per establishment,,4.08,,44,129,4.075,3.41,,Kolai Palas Kohistan; Upper Kohistan; Lower Kohistan

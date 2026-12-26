@@ -385,7 +385,11 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
         "2017 count across all districts overstates the total. Filter those rows out, or "
         "sum the 2023 year instead. Census education source corrections dated 2026-09-25 "
         "use original PBS Table 15 (2017) and Table 13 (2023); see the website methodology. "
-        "Missing source counts are unavailable, not zero.",
+        "Missing source counts are unavailable, not zero. WORK AND UNEMPLOYMENT: the 2017 and 2023 "
+        "censuses did not count them alike (unemployment 9% and 22%, against 6.3% and 6.9% in the "
+        "Labour Force Surveys of 2020-21 and 2024-25), so the 2017-23 change is not given; prefer the "
+        "survey for rates. Corrected 27 December 2026: the 2020-21 survey rows (group lfs) for "
+        "unemployment, participation and industry shares had been read from the wrong questions.",
         {
             "district_key": "normalised join key used across Pakistan Data Atlas",
             "district": "display name",
