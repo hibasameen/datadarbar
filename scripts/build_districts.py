@@ -701,9 +701,9 @@ def profile_page(d, P, loc, seo):
         {"@type": "Dataset", "name": f"{d['name']} district profile", "description": desc,
          "url": seo.ORIGIN + path, "creator": seo.PERSON, "publisher": seo.PUBLISHER, "license": seo.LICENSE,
          "temporalCoverage": "1951/2025",
-         "spatialCoverage": {"@type": "AdministrativeArea", "name": f"{d['name']} District",
-                             "containedInPlace": {"@type": "AdministrativeArea", "name": d["province"],
-                                                  "containedInPlace": {"@type": "Country", "name": "Pakistan"}}},
+         # Google's Dataset parser takes text or a plain Place here and reports
+         # a subtype such as AdministrativeArea as an invalid object type.
+         "spatialCoverage": {"@type": "Place", "name": f"{d['name']} District, {d['province']}, Pakistan"},
          "isBasedOn": ["https://www.pbs.gov.pk/census/", seo.ORIGIN + "/datasets/place-indicators/"],
          "variableMeasured": [{"@type": "PropertyValue", "name": I[i]["label"], "value": d["values"][i]["v"]}
                               for i in (TILES if not d["outside_census"] else TILES_OUTSIDE) if i in d["values"]],
@@ -757,7 +757,12 @@ def index_page(P, loc, seo):
         '<p class="dp-p">The profiles are generated from the same tables as the <a href="/places.html">Places map</a> and the <a href="/datasets/">catalogue</a>, on the Pakistan Bureau of Statistics’ 2023 district frame. Census 2023 does not publish district tables for Gilgit-Baltistan or Azad Jammu and Kashmir, so their pages carry the surveys and satellite sources that reach them. Each page has a CSV of its figures; the full tables are in the <a href="/datasets/place-indicators/">place_indicators</a> dataset. <a href="/methods.html">Methods</a>.</p></section>'
         '<script>(function(){var m=document.getElementById("dpMapName");if(m){[].forEach.call(document.querySelectorAll(".dp-pkmap a"),function(a){function show(){m.textContent=a.getAttribute("data-n");}a.addEventListener("mouseenter",show);a.addEventListener("focus",show);});}var f=document.getElementById("dpFind");if(!f)return;var items=[].slice.call(document.querySelectorAll(".dp-cards li"));var secs=[].slice.call(document.querySelectorAll(".dp-prov"));function apply(){var q=f.value.trim().toLowerCase();items.forEach(function(li){li.hidden=q&&li.getAttribute("data-name").indexOf(q)<0;});secs.forEach(function(s){s.hidden=q&&!s.querySelector(".dp-cards li:not([hidden])");});}f.addEventListener("input",apply);var q0=new URLSearchParams(location.search).get("q");if(q0){f.value=q0;apply();f.focus();}})();</script>')
     schema = {"@type": "CollectionPage", "name": "Pakistan district profiles", "url": seo.ORIGIN + "/districts/",
-              "hasPart": [{"@type": "Dataset", "name": f"{d['name']} district profile", "url": seo.ORIGIN + f"/districts/{d['slug']}/"} for d in ds]}
+              # A list of links, not Dataset stubs: Google reads every Dataset node on
+              # a page as a dataset of its own and wants a description, licence and
+              # creator on each. The full Dataset is on the district's own page.
+              "mainEntity": {"@type": "ItemList", "numberOfItems": len(ds), "itemListElement": [
+                  {"@type": "ListItem", "position": n, "name": f"{d['name']} district profile",
+                   "url": seo.ORIGIN + f"/districts/{d['slug']}/"} for n, d in enumerate(ds, 1)]}}
     page_shell("/districts/", "Pakistan district profiles: population, literacy, poverty and climate for every district",
                f"Profiles of all {len(ds)} districts of Pakistan on the 2023 census frame: population, literacy, schooling, work, health, poverty, farms and climate, ranked and compared, with tehsils and CSV downloads.",
                body, schema, seo)

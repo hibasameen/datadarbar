@@ -85,6 +85,16 @@ def check():
                 if urlsplit(target).netloc == urlsplit(ORIGIN).netloc:
                     assert local_file(target).is_file(), f'Broken research-page link: {url} -> {target}'
         for obj in objects(p.graphs):
+            # What Search Console's Data sets report checks: description is
+            # required at 50 to 5,000 characters, licence and creator are
+            # recommended, and spatialCoverage must be text or a plain Place.
+            if obj.get('@type') == 'Dataset':
+                name = obj.get('name')
+                assert name, f'Dataset without a name: {url}'
+                assert 50 <= len(obj.get('description') or '') <= 5000, f'Dataset description not 50-5,000 characters: {url}: {name}'
+                assert obj.get('license') and obj.get('creator'), f'Dataset without licence or creator: {url}: {name}'
+                place = obj.get('spatialCoverage')
+                assert place is None or isinstance(place, str) or place.get('@type') == 'Place', f'Dataset spatialCoverage is not text or a Place: {url}: {name}'
             if obj.get('@type') == 'DataDownload':
                 target = obj['contentUrl']
                 if urlsplit(target).netloc == urlsplit(ORIGIN).netloc:
