@@ -470,6 +470,8 @@ def row_html(iid, rec, I, d, census_cols):
         q = f"/places.html?lv=district&g={g}&i={i}" + (f"&y={y}" if y else "") + f"&p={d['code']}"
         label = f'<a href="{E(q)}" title="See this indicator on the map">{label}</a>'
     flag = ' <abbr class="dp-lown" title="Small survey sample: read with caution">†</abbr>' if rec.get("low_n") else ""
+    if rec.get("caution"):
+        flag += ' <abbr class="dp-lown" title="The published figure is unreliable: see the notes on this page">§</abbr>'
     if rec.get("fp"):
         flag += f' <abbr class="dp-lown" title="One figure for {E(", ".join(rec["fp"]), quote=True)} together: the source published it for the district before it was divided">‡</abbr>'
     cells = [f"<th scope=\"row\">{label}</th>", f'<td class="dp-v">{fmt(rec["v"], kind)}{flag}</td>']
@@ -609,6 +611,8 @@ def notes_html(d, I):
         items.append("PBS has not published Census 2023 district tables for Gilgit-Baltistan or Azad Jammu and Kashmir, so the census rows are absent and the surveys that reach here are shown instead.")
     items.append("Rank 1 is the highest value among the districts that have a figure, whichever way is better. The province and Pakistan columns are the median district, not a population-weighted total.")
     items.append("Survey estimates (PSLM, MICS, DHS, LFS, HIES) are indicative at district level: the surveys were designed for provinces, and Pakistan Data Atlas post-stratifies and suppresses small samples." + (" Rows marked † rest on a small sample." if low else ""))
+    if any(r.get("caution") for r in d["values"].values()):
+        items.append("Rows marked § are to be read with caution, for the reason given in the last notes here.")
     if any(r.get("fp") for r in d["values"].values()):
         items.append("Rows marked ‡ are one figure the source published for the district before it was divided, shown for each of its successors; it counts once in the ranks and medians.")
     items.append("Climate figures are district means of ERA5-Land and CHIRPS grids; the normal is 1981–2010. Travel times are from the Malaria Atlas accessibility surfaces weighted by where people live.")

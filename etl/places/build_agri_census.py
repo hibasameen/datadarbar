@@ -22,7 +22,12 @@ households in the 2023 census (Khyber, Harnai, Mohmand), the average farm size a
 tractor rates and the farms per rural household are not drawn, and the note says
 why. The count itself is drawn as PBS published it but marked `implausible` in the
 relation column, which keeps it out of the rankings on the map and the profile
-pages: Khyber was first in the country. Shares of area and
+pages: Khyber was first in the country.
+
+**Sindh's farm counts carry a caution.** In most of its districts Table 1.1's farm
+counts and farm areas were raised with different weights (the test is in the
+catalogue notes), so the count and every rate over it are marked `caution`, with a
+note. They are still drawn and ranked. Shares of area and
 per-acre rates stay: the area and the livestock figures for those districts
 look ordinary.
 
@@ -44,6 +49,9 @@ import duckdb
 
 FARMS_MIN = 5000          # fewer farms than this: the weight has gone wrong
 FARMS_PER_HH_MAX = 1.5    # more farms than 1.5 x rural households (Census 2023): likewise
+SINDH_NOTE = ('Read with caution: PBS\'\'s 2024 farm counts are unreliable across Sindh, because in most of its '
+              'districts the number of farms does not fit the farm area. Ranks and comparisons based on '
+              'the number of farms may be wrong')
 
 # indicator -> (label, SQL expression over the headline table h, dp, farm-denominated?)
 FARMS = {
@@ -294,8 +302,12 @@ def main():
     for gk, ind in GROUPS.items():
         for k, (label, expr, dp, farm_denom) in ind.items():
             guard = 'CASE WHEN h.farms_implausible THEN NULL ELSE (%s) END' % expr if farm_denom else expr
-            # the count is the figure in doubt, so it is shown but never ranked
-            rel = "CASE WHEN h.farms_implausible THEN 'implausible' ELSE 'exact' END" if k == 'farms' else "'exact'"
+            # the count is the figure in doubt, so it is shown but never ranked;
+            # Sindh's other counts, and the rates over them, are ranked with a caution
+            caution = "WHEN g.prov = 'SINDH' THEN 'caution'" if farm_denom or k == 'farms' else ''
+            bad = "WHEN h.farms_implausible THEN 'implausible'" if k == 'farms' else ''
+            rel = f"CASE {bad} {caution} ELSE 'exact' END" if bad or caution else "'exact'"
+            sindh = f"WHEN g.prov = 'SINDH' THEN '{SINDH_NOTE}'" if caution else ''
             sel.append(f"""SELECT 'district' AS level, h.district_code AS map_key, h.unit AS source_key,
                 {rel} AS relation,
                 CASE WHEN h.farms < {FARMS_MIN} THEN
@@ -305,11 +317,13 @@ def main():
                   'PBS''s weighted estimate gives this district ' || format('{{:,}}', CAST(round(h.farms) AS INTEGER))
                   || ' farms against ' || format('{{:,}}', CAST(round(c.rural_hh) AS INTEGER)) || ' rural households in the 2023 census, '
                   || 'which is implausibly many, so it is not ranked on its number of farms and per-farm rates are not drawn'
+                     {sindh}
                 END AS note,
                 '{gk}' AS group_key, '{k}' AS indicator, NULL AS year,
                 CAST({guard} AS DOUBLE) AS value
               FROM h LEFT JOIN c ON c.district_code = h.district_code
                      LEFT JOIN cr ON cr.district_code = h.district_code
+                     LEFT JOIN geo g ON g.code = h.district_code
               WHERE h.unit_level = 'district' OR h.unit = 'ISLAMABAD CAPITAL TERRITORY'""")
     con.execute('CREATE TABLE places AS ' + ' UNION ALL '.join(sel))
     con.execute("DELETE FROM places WHERE value IS NULL OR isnan(value) OR isinf(value)")
