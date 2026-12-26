@@ -219,6 +219,14 @@ CHARTS = {
          'month-end deflated by the GDP deflator, interpolated between '
          'fiscal-year midpoints, into the rupees of the latest complete fiscal '
          'year.'),
+ 'sec-banklend': dict(table='sbp_observations', publication='Quarterly Broad Money (M2)',
+    selection='government borrowing for budgetary support from scheduled banks and from the State Bank, '
+              'and credit to the private sector; quarterly from June 2014, end-June only as % of GDP',
+    calc='share of GDP is the end-June stock over GDP at current market prices for the fiscal year, '
+         'from SBP\u2019s Debt and Liabilities Summary',
+    note='Government is net of its deposits and excludes commodity operations and state-owned '
+         'enterprises. The private sector includes households. Lending includes government '
+         'securities the banks hold. Nominal in the rupee view.'),
  'sec-agricredit': dict(table='agri_credit_district',
     publication='Agriculture Credit Data, district-wise',
     selection='bank credit disbursed in full fiscal years, 2007-08 to 2023-24, summed over districts',
@@ -605,7 +613,19 @@ STATE = {
     note='Surface area, not storage.'),
 }
 
+# Charts state.js adds to its index itself, from a payload other than state_data.js.
+STATE_DRAWN = [dict(chart='debtType', ds='sbp_observations', topic='debt', label='What the debt is made of')]
+STATE['debtType'] = dict(
+    publication='Central Government Debt; Pakistan Debt and Liabilities Summary',
+    selection='gross public debt at the end of June from 2010: domestic instruments from the first '
+              'table, foreign debt, the IMF, the total and GDP from the second',
+    calc='sukuk include Bai-Muajjal; savings schemes include prize bonds; other domestic is SBP\u2019s '
+         'domestic total less the instruments named; share of GDP uses the GDP SBP prints beside the debt',
+    note='In June 2019 Treasury bills held by the State Bank were swapped for long-term bonds. '
+         'Foreign debt is in rupees and so moves with the exchange rate.')
+
 STATE_PUBLISHER = {
+    'sbp_observations': 'State Bank of Pakistan',
     'fbr_tax_collection': 'Federal Board of Revenue',
     'budget_lines': 'Finance Division',
     'ljcp_case_flows': 'Law and Justice Commission of Pakistan',
@@ -722,7 +742,7 @@ def main():
     # Its index is the list of charts, so a chart added there without a
     # record here fails the build the same way a finance card does.
     sd = (app / 'data/state_data.js').read_text()
-    idx = json.loads(sd[sd.index('{'):sd.rindex(';')])['index']
+    idx = json.loads(sd[sd.index('{'):sd.rindex(';')])['index'] + STATE_DRAWN
     ds_of = {}
     for row in idx:
         ds_of.setdefault(row['chart'], row['ds'])
@@ -753,6 +773,14 @@ def main():
         }
         out['state:' + chart] = {k: v for k, v in r.items()
                                  if v not in (None, [], '', False)}
+
+    # A source that does not allow commercial reuse keeps that limit in a derived
+    # file, so its CSVs cannot carry the site's CC BY line.
+    for r in out.values():
+        lic = tables.get(r.get('table'), {}).get('licence') or {}
+        if lic.get('reuse') == 'non-commercial':
+            r['terms'] = ('Non-commercial use only, with attribution: '
+                          + '; '.join(t['name'] for t in lic['terms']) + ' - atlas.adaad.org')
 
     # A chart whose figures Pakistan Data Atlas computed - a share, a rate, a change,
     # a backcast, months summed to fiscal years - says so in its source panel.

@@ -247,8 +247,7 @@ def main():
     # ── source-faithful tables ──────────────────────────────────────────────
     con.execute("""CREATE TABLE agri_census_2024_district AS
         SELECT district_code, unit, unit_level, prov_file AS source_file, farms_implausible,
-               filled_from_T1_2 AS farms_filled_from_hectare_table,
-               h.* EXCLUDE (district_code, unit, unit_level, prov_file, farms_implausible, filled_from_T1_2, district_name)
+               h.* EXCLUDE (district_code, unit, unit_level, prov_file, farms_implausible, district_name)
         FROM h ORDER BY unit_level, prov_file, unit""")
     con.execute(f"""CREATE TABLE agri_census_2024_long AS
         SELECT l.prov_file AS source_file, l.table_id, l.chapter, l.table_no, l.table_title, l.notes,

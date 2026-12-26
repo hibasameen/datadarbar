@@ -378,6 +378,15 @@
           + 'not match exactly. Moved here from the Economy page: the budget and the debt '
           + 'are the state\u2019s ledger, not the economy\u2019s.',
     },
+    /* The note for one chart of the debt topic, not a topic of its own. */
+    debtType: {
+      note: 'State Bank of Pakistan: Central Government Debt for the domestic instruments, Debt and '
+          + 'Liabilities Summary for foreign debt, the IMF, the total and GDP. Stocks at the end of '
+          + 'June over the GDP of the fiscal year just ended, which gives the State Bank\u2019s own '
+          + 'published ratios. They run about two to four points of GDP below the IMF\u2019s in the longer chart. '
+          + 'Foreign debt is counted in rupees, so it grows when the rupee falls even if nothing new '
+          + 'is borrowed. State Bank data: free to use with attribution, non-commercial.',
+    },
     sindh: {
       theme: 'Crime & policing',
       title: 'Sindh police records',
@@ -409,11 +418,12 @@
   };
   var ORIG_TOPIC = { sindhGroup: 'sindhCrime', sindhCategory: 'sindhCrime', sindhRange: 'sindhCrime',
                      firsDaily: 'firs', floodWeekly: 'floods', impactsPanel: 'impacts',
-                     impactsMetric: 'impacts' };
+                     impactsMetric: 'impacts', debtType: 'debtType' };
   var THEME_ORDER = ['Public money', 'Justice', 'Crime & policing', 'Power & gas', 'Water & disasters'];
   var TOPIC_ORDER = ['tax', 'budget', 'debt', 'transfers', 'courts', 'judges', 'crime', 'sindh',
                      'plants', 'discos', 'loadshed', 'netmeter', 'gas', 'reservoirs', 'floods', 'events'];
   var H = window.DD_HISTORY || null;
+  var DEBT_TYPE = (window.DD_DEBT_CREDIT || {}).debt || null;
   (function regroup() {
     D.index.forEach(function (r) {
       var m = REMAP[r.topic];
@@ -428,6 +438,11 @@
         { ds: 'imf_pakistan_fiscal', dsLabel: 'imf_pakistan_fiscal', topic: 'debt',
           topicLabel: 'What the state owes', theme: 'Public money', ind: 'debt',
           label: 'Public debt since 1951', chart: 'debt', years: '1951 to 2024', rows: '' });
+      if (DEBT_TYPE) D.index.push(
+        { ds: 'sbp_observations', dsLabel: 'sbp_observations', topic: 'debt',
+          topicLabel: 'What the state owes', theme: 'Public money', ind: 'debtType',
+          label: 'What the debt is made of', chart: 'debtType',
+          years: DEBT_TYPE[0].year + ' to ' + DEBT_TYPE[DEBT_TYPE.length - 1].year, rows: '' });
     }
     var rank = function (r) {
       var t = THEME_ORDER.indexOf(r.theme), k = TOPIC_ORDER.indexOf(r.topic);
@@ -521,6 +536,7 @@
     floodWeekly: renderFloodWeekly,
     fiscal: renderFiscal,
     debt: renderDebt,
+    debtType: renderDebtType,
     reservoirArea: renderReservoirs,
   };
 
@@ -724,6 +740,50 @@
       { colour: function () { return '#0f6e78'; }, width: function () { return 2.4; },
         lede: 'The stock the deficits add up to: gross public debt as a share of GDP since 1951.',
         foot: 'International Monetary Fund, Public Finances in Modern History, gross public debt, as published.' });
+  }
+
+  /* Bottom to top. The Treasury bills are split by holder so that the swap of
+     June 2019 can be seen: the State Bank's bills went and bonds appeared. */
+  var DEBT_BANDS = [
+    ['bonds', 'Long-term bonds', '#1e6b3e'], ['sukuk', 'Sukuk (Islamic)', '#8fb89d'],
+    ['bills', 'T-bills, market', '#b8860b'], ['sbpbills', 'T-bills, State Bank', '#e6c979'],
+    ['savings', 'Savings schemes', '#7a4f9c'], ['other', 'Other domestic', '#9aa39c'],
+    ['foreign', 'Foreign debt', '#2f6fb0'], ['imf', 'IMF', '#b5402a'],
+  ];
+  var debtUnit = 'gdp';
+  function renderDebtType() {
+    seg(ctlRow(), 'Show', [['gdp', '% of GDP'], ['pkr', 'Rs trillion']], debtUnit,
+        function (v) { debtUnit = v; render(current); });
+    var gdp = debtUnit === 'gdp', keys = DEBT_BANDS.map(function (b) { return b[0]; });
+    var col = function (i) { return function (k) { return DEBT_BANDS[keys.indexOf(k)][i]; }; };
+    var data = DEBT_TYPE.map(function (r) {
+      var d = { year: r.year, total: 0 };
+      keys.forEach(function (k) { d[k] = gdp ? 100 * r[k] / r.gdp : r[k] / 1000; d.total += d[k]; });
+      return d;
+    });
+    var last = data[data.length - 1], was = data.filter(function (d) { return d.year === 2018; })[0];
+    var home = function (d) { return Math.round(100 * (d.total - d.foreign - d.imf) / d.total); };
+    var fmt = function (v) { return gdp ? v.toFixed(1) + '%' : v.toFixed(1); };
+    cover([DEBT_TYPE[0].year + ' to ' + last.year, 'gross public debt at the end of June, '
+           + (gdp ? 'per cent of GDP' : 'trillion rupees, not adjusted for inflation'),
+           (gdp ? fmt(last.total) : 'Rs ' + fmt(last.total) + ' trillion') + ' in ' + last.year]);
+    stackedBars(data, keys, { colour: col(2), label: col(1), valueFmt: fmt,
+      fmt: function (v) { return gdp ? Math.round(v) + '%' : String(Math.round(v)); },
+      axis: gdp ? 'Per cent of GDP' : 'Rs trillion',
+      mark: { before: 2019, text: 'State Bank\u2019s bills swapped for bonds' },
+      lede: home(last) + ' per cent of the debt is owed at home, against ' + home(was) + ' per cent in 2018. '
+          + 'Short-term Treasury bills have lost ground to long-term bonds and sukuk.',
+      foot: 'The jump in bonds in June 2019 is mostly a swap, not new borrowing: Rs 6.4 trillion of Treasury bills held by the State Bank '
+          + 'came off and long-term bonds rose by Rs 7.3 trillion in the same month. Savings schemes include '
+          + 'prize bonds. Other domestic is mainly foreign-currency loans and the IMF reserve allocation that '
+          + 'the State Bank lent on to the government.' });
+  }
+  function debtTypeCsv() {
+    var cols = ['year'].concat(DEBT_BANDS.map(function (b) { return b[0]; }), ['total', 'gdp']);
+    var head = window.DDProv ? window.DDProv.header('state:debtType', { unit: 'Rs billion, end of June' })
+      .map(function (r) { return r.map(csvCell).join(','); }).concat(['#']) : [];
+    save(head.concat([cols.join(',')], DEBT_TYPE.map(function (r) {
+      return cols.map(function (c) { return r[c]; }).join(','); })).join('\n'), 'data_darbar_debt_by_type.csv');
   }
 
   /* ── what the state collects ─────────────────────────────────────────── */
@@ -3155,6 +3215,7 @@
     var host = chartHost();
     var W = host.w, H = host.h, svg = host.svg;
     var m = fit({ top: 16, right: 210, bottom: 30, left: 52 }, W);
+    legendBelow(host, m, keys.length);
     var colour = opt.colour || palette(keys);
     var x = d3.scaleBand().domain(data.map(function (d) { return d.year; }))
       .range([m.left, W - m.right]).padding(.18);
@@ -3174,7 +3235,9 @@
         });
       data.forEach(function (d) { acc[d.year] = (acc[d.year] || 0) + d[k]; });
     });
-    svg.selectAll('text.t').data(data).join('text').attr('class', 't')
+    // a total over every bar when there is room, else the first and last
+    var roomy = x.step() >= 26, wide = W - m.right - m.left;
+    svg.selectAll('text.t').data(roomy ? data : [data[0], data[data.length - 1]]).join('text').attr('class', 't')
       .attr('x', function (d) { return x(d.year) + x.bandwidth() / 2; })
       .attr('y', function (d) { return y(d.total) - 4; })
       .attr('text-anchor', 'middle').attr('font-size', 9.5).attr('fill', muted())
@@ -3182,12 +3245,20 @@
     var dom = x.domain();
     svg.append('g').attr('transform', 'translate(0,' + (H - m.bottom) + ')')
       .call(d3.axisBottom(x).tickValues(dom.filter(function (v, i) {
-        return i % Math.ceil(dom.length / 10) === 0; })))
+        return i % Math.ceil(dom.length / Math.min(10, Math.floor(wide / 40))) === 0; })))
       .attr('color', muted()).attr('font-size', 10.5);
     svg.append('g').attr('transform', 'translate(' + m.left + ',0)')
       .call(d3.axisLeft(y).ticks(6).tickFormat(opt.fmt)).attr('color', muted()).attr('font-size', 11);
     svg.append('text').attr('x', m.left).attr('y', m.top - 3).attr('font-size', 10.5)
       .attr('fill', muted()).text(opt.axis || '');
+    if (opt.mark && x(opt.mark.before) != null) {
+      var mx = x(opt.mark.before) - x.step() * x.padding() / 2;
+      svg.append('line').attr('x1', mx).attr('x2', mx).attr('y1', m.top).attr('y2', H - m.bottom)
+        .attr('stroke', ink()).attr('stroke-width', 1).attr('stroke-dasharray', '3 3');
+      svg.append('text').attr('x', mx - 6).attr('y', m.top + 12).attr('text-anchor', 'end')
+        .attr('display', roomy ? null : 'none')
+        .attr('font-size', 11).attr('fill', ink()).text(opt.mark.text);
+    }
     var last = data[data.length - 1];
     legend(svg, keys.slice().reverse(), colour, W, m, function (k) {
       var t = opt.label ? opt.label(k) : k;
@@ -3403,6 +3474,7 @@
 
   function downloadCsv() {
     if (current.topic === 'budget' && BUDGET) return budgetCsv();
+    if (current.chart === 'debtType' && DEBT_TYPE) return debtTypeCsv();
     if (current.topic === 'debt' && H) return historyCsv();
     var name = CSV_BLOCK[current.chart];
     var block = name && D[name];

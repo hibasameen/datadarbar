@@ -25,8 +25,11 @@ python3 build_district_headline.py # -> derived/agri_census_2024_district_headli
   55,862,560, buffaloes 47,738,368, sheep 44,584,926, goats 95,827,177, tractors 986,998 — all equal to the
   country report's "At a Glance".
 - **Rows with zero are omitted** by PBS (e.g. no tenant farms in Gwadar, no camels in Swat), so a missing
-  (district, table) is a zero, not a gap. Exception: WASHUK is missing from Balochistan Table 1.1 (acres)
-  only; the headline builder fills farms/area from Table 1.2 (hectares × 2.47105), flagged `filled_from_T1_2`.
+  (district, table) is a zero, not a gap.
+- **Unit headers sometimes have a stray cell beside the name** (`#DIV/0!`, or a lone 0). The parser used to
+  skip those headers and file the block under the unit above: Washuk under Kharan (Balochistan 1.1), Upper Dir
+  under Swat (KP 1.4, 6.3), Torghar under Mansehra (KP 1.4), five districts under Peshawar Division (KP 3.3).
+  Fixed 2026-12-26; `build_district_headline.py` now stops if districts do not add up to their province.
 - **Source anomalies to carry into any map note** (parse verified against the raw sheets):
   - Umerkot (Sindh): 2,098 farms on 209,920 ac (avg 100 ac), 198,743 cattle, 1,435 tractors — the farm
     count is implausibly low for the district (2010 census: tens of thousands); area and livestock look

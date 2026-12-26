@@ -53,6 +53,8 @@ const SER = {
   sm:['Services imports','var(--negative-100)'], ca:['Current account','var(--green-800)'], remit_bop:['Remittances','var(--teal-700)'],
   m1:['M1','var(--gold-600)'], m2:['M2','var(--green-700)'], m3:['M3','var(--green-800)'], notes:['Notes in circulation','var(--muted-2)'],
   npl_ratio:['NPL ratio','var(--negative)'],
+  bl_gov:['Banks to government','var(--gold-600)'], bl_priv:['Banks to private sector','var(--green-800)'],
+  bl_sbp:['State Bank to government','var(--muted-2)'],
   /* the long run (data/history_data.js) */
   gdp_growth:['Real GDP growth','var(--green-800)'],
   m2_growth:['Broad money (M2)','var(--green-700)'], m0_growth:['Reserve money (M0)','var(--gold-600)'],
@@ -95,6 +97,7 @@ const CH = {
   res:    { avail:['res_sbp','res_banks','res_gold','res_imf'], def:['res_sbp','res_banks'] },
   bop:    { avail:['gx','gm','sx','sm','remit_bop','ca'], def:['gx','gm','sx','sm','ca'] },
   money:  { avail:['m1','m2','m3','notes'], def:['m1','m2','m3'] },
+  banklend: { avail:['bl_gov','bl_priv','bl_sbp'], def:['bl_gov','bl_priv','bl_sbp'] },
   gdplong: { avail:['gdp_growth'], def:['gdp_growth'] },
   moneylong: { avail:['m2_growth','m0_growth','cpi_infl'], def:['m2_growth','cpi_infl'] },
   debt:   { avail:['imf_debt'], def:['imf_debt'] },
@@ -180,7 +183,7 @@ const TOPIC_DRAWS = {
   prices:   () => { drawCpi(); drawFood(); eachCityCard(c => c.draw()); },
   rates:    () => { drawPolicy(); drawKibor(); drawSpread(); },
   external: () => { drawRes(); drawBop(); drawRemit(); drawEmig(); },
-  money:    () => { drawMoney(); drawNpl(); drawAgriCredit(); },
+  money:    () => { drawMoney(); drawNpl(); drawBankLend(); drawAgriCredit(); },
   longrun:  () => { drawGdpLong(); drawMoneyLong(); drawFiscal(); drawDebt(); },
   peers:    () => { drawPeers(); },
   resources: () => { drawMining(); drawCropPrices(); drawEmissions(); }
@@ -1225,6 +1228,7 @@ const CSV = {
                 : ['balance-of-payments-monthly', pairTable(['gx','gm','sx','sm','pic','pid','sic','remit_bop','sid','ca'])],
   remit:  () => ['remittances-by-source', [['source', 'fiscal_year', 'mn_usd'], ...D.remit]],
   money:  () => ['monetary-aggregates', pairTable(CH.money.avail)],
+  banklend: () => ['bank-lending-' + (blUnit === 'gdp' ? 'pct-gdp' : 'rs-trillion'), pairTable(CH.banklend.avail)],
   agricredit: () => acCSV(),
   npl:    () => ['non-performing-loans', pairTable(['npl_ratio', 'npl_level'])],
   gdplong: () => ['real-gdp-since-fy50', pairTable(['gdp_level', 'gdp_growth'])],
@@ -1301,7 +1305,7 @@ function initShare() {
 
 /* ---------------- topics, hash, wiring ---------------- */
 const TOPIC_CHARTS = { rupee:['reer'], prices:['cpi','food'], rates:['policy','kibor','spread'],
-                       external:['res','bop'], money:['money'], longrun:['moneylong','fiscal'],
+                       external:['res','bop'], money:['money','banklend'], longrun:['moneylong','fiscal'],
                        peers:['peers'], resources:['mining','cropprice','emissions'] };
 function applyTopic(k, push) {
   topic = k;
@@ -1353,6 +1357,7 @@ function writeHash(push) {
   if (topic === 'longrun' && gdpView !== 'level') p.set('gv', gdpView);
   if (topic === 'money' && moneyPrice === 'real') p.set('mp', 'real');
   if (topic === 'prices') eachCityCard(c => c.toHash(p));
+  if (topic === 'money' && blUnit !== 'gdp') p.set('bu', blUnit);
   if (topic === 'money' && acView !== 'cls') p.set('av', acView);
   if (topic === 'money' && acReal) p.set('ar', 'real');
   const charts = TOPIC_CHARTS[topic] || [];
@@ -1383,6 +1388,7 @@ function applyStateFromHash() {
     if (!SEL[c].size) SEL[c] = new Set(CH[c].def);
   });
   eachCityCard(c => c.fromHash(o));
+  setBankLend(o.bu === 'pkr' ? 'pkr' : 'gdp');
   acView = o.av === 'prov' ? 'prov' : 'cls';
   acReal = o.ar === 'real' && !!window.DDDeflate && DDDeflate.available;
   if (o.bv === 'trend' || o.bv === 'tree') bopView = o.bv;
@@ -1418,6 +1424,7 @@ function initTopics() {
   window.addEventListener('hashchange', () => { if (!applyingHash) applyStateFromHash(); });
   window.addEventListener('popstate', () => { if (!applyingHash) applyStateFromHash(); });
   eachCityCard(c => c.init()); initAgriCredit();
+  d3.selectAll('#blUnit button').on('click', function () { setBankLend(this.dataset.bu); drawBankLend(); writeHash(false); });
   initShare();
   applyStateFromHash();
 }
@@ -1452,6 +1459,30 @@ function buildFoot() {
    lines used elsewhere here, and a year SBP did not publish is an empty slot. The
    farm classes are greens and the non-farm ones golds, so the two halves read
    before the five parts do. */
+/* ---------------- charts: who banks lend to ----------------
+   The payload is Rs billion by quarter. As a share of GDP only the end of June
+   is drawn, because GDP is by fiscal year. */
+let blUnit = 'gdp';
+function setBankLend(unit) {
+  blUnit = unit;
+  const B = window.DD_DEBT_CREDIT; if (!B) return;
+  [['bl_gov', 'bank_gov'], ['bl_priv', 'private'], ['bl_sbp', 'sbp_gov']].forEach(([k, src]) => {
+    S[k] = unit === 'gdp'
+      ? B.lend[src].filter(p => B.gdp[p[0]]).map(([d, v]) => [d, +(100 * v / B.gdp[d]).toFixed(2)])
+      : B.lend[src].map(([d, v]) => [d, +(v / 1000).toFixed(3)]);
+  });
+}
+function drawBankLend() {
+  if (!window.DD_DEBT_CREDIT) return nodata('#chBanklend', 'No bank lending data.');
+  const gdp = blUnit === 'gdp';
+  d3.selectAll('#blUnit button').classed('on', function () { return this.dataset.bu === blUnit; });
+  d3.select('#sec-banklend h2 .unit').text(gdp ? '— % of GDP' : '— Rs trillion');
+  chips('banklend', drawBankLend);
+  multiLine('banklend', '#chBanklend', { hFrac: 0.32, yFmt: d => gdp ? d + '%' : d,
+    fmt: v => v == null ? '—' : gdp ? v.toFixed(1) + '%' : 'Rs ' + v.toFixed(1) + ' tn',
+    dash: k => k === 'bl_sbp' ? '5 4' : null, m: { t: 16, r: 170, b: 28, l: 46 } });
+}
+
 let acView = 'cls', acReal = false;
 const AC_SETS = {
   cls: [['farm_subsistence', 'Farm, subsistence holdings', DDPalette.greenStops[7]],

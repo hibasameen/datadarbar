@@ -1026,6 +1026,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
     sbp_obs = src / "sbp_observations.parquet"
     if sbp_cat.exists() and sbp_obs.exists():
         print("sbp…")
+        import sbp_units
         # Two tables rather than one denormalised view on purpose: the observation
         # table is long and the series names/descriptions are verbatim SBP prose, so
         # repeating them per observation would multiply the download for no
@@ -1033,7 +1034,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
         register(
             "sbp_series_catalog",
             "Every SBP EasyData series held here: name, unit, frequency, coverage, method note.",
-            "One row per series — browse this first, then join to sbp_observations on "
+            sbp_units.NOTE + "One row per series — browse this first, then join to sbp_observations on "
             "series_key. DATE CONVENTION: observations are stamped on the LAST day of their "
             "period, and annual series on the last day of the FISCAL year, so FY2023-24 "
             "appears as 2024-06-30. Not every annual series is fiscal though — population "
@@ -1050,6 +1051,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
                 "series_short_name": "abbreviated title",
                 "frequency": "Daily | Weekly | Monthly | Quarterly | Half-yearly | Annual | As-Needed",
                 "unit": "unit as published (PKR, USD, Percent, Index…)",
+                "unit_scale": sbp_units.DESCRIPTION,
                 "variable_type": "Flow | Stock (level) Variable | ratio",
                 "available_since": "first observation date claimed by SBP",
                 "available_upto": "last observation date claimed by SBP",
@@ -1057,7 +1059,8 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
                 "description": "SBP's own methodological note",
             },
             "State Bank of Pakistan, EasyData API (easydata.sbp.org.pk)",
-            f"SELECT * FROM '{sbp_cat.as_posix()}' ORDER BY subject_area, dataset_code, series_key",
+            f"SELECT c.*, {sbp_units.scale_sql()} FROM '{sbp_cat.as_posix()}' c "
+            "ORDER BY subject_area, dataset_code, series_key",
         )
         # The data dictionary lists which SBP datasets actually carry observations
         # (the catalogue inventories all 226; only the fetched ones have data).
@@ -1075,7 +1078,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
             "sbp_observations",
             "The macro time-series panel: every observation of every SBP series held here.",
             "One row per series × date. UNITS ARE PER-SERIES — join to sbp_series_catalog and "
-            "read `unit` before summing anything, because this table mixes rupees, dollars, "
+            "read `unit` and `unit_scale` before summing anything, because this table mixes rupees, dollars, "
             "percentages and index levels in one `value` column. value IS NULL where SBP "
             "suppressed or has not published the figure and `status` says which ('Normal', "
             "'Missing value', …) — a NULL is not a zero. Frequencies are mixed, so filter on "
@@ -2712,8 +2715,10 @@ def register_agri_census(register):
             "vegetables and orchards; in Ziarat, Chaman and Killa Abdullah PBS\u2019s "
             "orchard table reports more farms with orchards than farms, so that share "
             "exceeds 100 per cent as published. PBS omits rows that "
-            "would be zero, so a missing figure is usually a zero; Washuk\u2019s row is "
-            "missing from the acre table alone and is filled from the hectare table. "
+            "would be zero, so a missing figure is usually a zero. "
+            "Until 26 December 2026 this table counted Washuk\u2019s farms and farm area under "
+            "Kharan as well (Kharan showed 22,374 farms; PBS gives 14,470) and Upper Dir\u2019s "
+            "orchards under Swat; both are corrected. "
             "Areas are in acres as PBS gives them.",
             {"district_code": "PBS 2023 district code, joining to geography_keys; empty for "
                               "Cholistan Area and Malakand Protected Area",
@@ -2721,7 +2726,6 @@ def register_agri_census(register):
              "unit_level": "country, province, division, district or other",
              "source_file": "which PBS workbook the row comes from",
              "farms_implausible": "farms below 5,000 or above 1.5 times rural households: per-farm rates unreliable",
-             "farms_filled_from_hectare_table": "Washuk: farms and area taken from Table 1.2",
              "farms": "number of farms, weighted estimate",
              "farm_area_ac": "farm area, acres", "cultivated_area_ac": "cultivated area, acres",
              "avg_farm_size_ac": "farm area divided by farms",

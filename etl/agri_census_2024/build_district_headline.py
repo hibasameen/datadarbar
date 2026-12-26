@@ -60,6 +60,30 @@ SPEC = {
     "tubewells_diesel":      ("T8.11", r"^NUMBEROFTUBEWELLS\|DIESEL$", None),
 }
 
+# published as units of their own, inside a province but in none of its districts
+OUTSIDE_DISTRICTS = ("CHOLISTAN AREA", "MALAKAND PROTECTED AREA")
+
+
+def reconcile(out):
+    """Every count and area must add up from districts to its province row.
+
+    A unit header the parser misses files that unit's block under the unit above it, which
+    leaves the long table looking complete and one district holding two districts' figures
+    (Kharan held Washuk's until December 2026). The province rows are printed separately.
+    """
+    bad = []
+    for ind in SPEC:
+        if ind.endswith("_pct"): continue
+        for p, g in out[out.prov_file != "national"].groupby("prov_file"):
+            prov = g[(g.unit_level == "province") & (g.unit != "ISLAMABAD CAPITAL TERRITORY")][ind].sum()
+            parts = g[(g.unit_level == "district") | g.unit.isin(OUTSIDE_DISTRICTS)][ind].sum()
+            if abs(parts - prov) > max(1, 1e-4 * abs(prov)):
+                bad.append(f"{p} {ind}: districts {parts:,.0f}, province {prov:,.0f}")
+    if bad:
+        sys.exit("districts do not add up to their province:\n  " + "\n  ".join(bad))
+    print("districts add up to their province on every count and area")
+
+
 def main():
     d = pd.read_csv(os.path.join(DER, "agri_census_2024_long.csv.gz"), low_memory=False)
     d["ncol"] = d["column"].map(N)
@@ -85,18 +109,7 @@ def main():
     out = frames[0]
     for f in frames[1:]:
         out = out.merge(f, on=["prov_file", "unit", "unit_level"], how="outer")
-    # Washuk is missing from Balochistan Table 1.1 (acres) but present in 1.2 (hectares): fill from 1.2
-    h = d[(d.table_id == "T1.2") & (d.cat.isin(["TOTAL", "UNDER 1.0", "1.0 TO UNDER 2.5", "25.0 TO UNDER 50.0", "50.0 TO UNDER 100.0", "100.0 AND ABOVE", "UNDER 0.4", "0.4 TO UNDER 1.0", "10.1 TO UNDER 20.2", "20.2 TO UNDER 40.5", "40.5 AND ABOVE"]))]
-    out["filled_from_T1_2"] = False
-    for i, r in out[out.farms.isna()].iterrows():
-        hh = h[(h.prov_file == r.prov_file) & (h.unit == r.unit)]
-        if hh.empty: continue
-        g = lambda rx, cats: hh[hh.ncol.str.contains(rx, regex=True) & hh.cat.isin(cats)].value.sum()
-        out.loc[i, "farms"] = g(r"^NUMBEROFFARMS\|TOTAL$", ["TOTAL"])
-        out.loc[i, "farm_area_ac"] = g(r"^FARMAREA\|TOTAL$", ["TOTAL"]) * 2.47105
-        out.loc[i, "cultivated_area_ac"] = g(r"^CULTIVATEDAREA\|TOTAL$", ["TOTAL"]) * 2.47105
-        out.loc[i, "filled_from_T1_2"] = True
-        print("filled from T1.2:", r.prov_file, r.unit, round(out.loc[i, "farms"]), file=sys.stderr)
+    reconcile(out)
     # derived shares
     o = out
     o["avg_farm_size_ac"] = o.farm_area_ac / o.farms
