@@ -192,3 +192,45 @@ def test_every_district_table_lands_on_the_shapes(atlas):
                "WHERE b.district_code IS NULL") == 0
     # Azad Jammu & Kashmir and Gilgit-Baltistan are always drawn.
     assert one("SELECT count(*) AS n FROM district_boundaries WHERE NOT in_census_2023") == 20
+
+
+def _map(atlas, title):
+    sql = next(e["sql"] for e in atlas.example_queries()["examples"] if title in e["title"])
+    r = atlas.query_sql(sql, max_rows=200)
+    assert r["row_count"] == 156 and not r["truncated"], title
+    assert len({x["district"] for x in r["rows"]}) == 156, title  # each shape once
+    return {x["district"]: x for x in r["rows"]}
+
+
+def test_an_indicator_map_keeps_the_districts_with_no_value(atlas):
+    """A long table: a row per indicator and year, so the choice has to be made before the join."""
+    rows = _map(atlas, "female literacy")
+    have = atlas.query_sql("SELECT count(DISTINCT b.district_code) AS n FROM district_boundaries b JOIN district_indicators i "
+                           "USING (district_key) WHERE i.group_key = 'literacy' AND i.indicator = 'literacy_ratio_female' "
+                           "AND i.year = '2023'")["rows"][0]["n"]
+    valued = [d for d, x in rows.items() if x["female_literacy_pct"] is not None]
+    assert 0 < len(valued) == have < 156
+    assert rows["Gilgit"]["female_literacy_pct"] is None  # drawn, and grey
+
+
+def test_a_figure_for_several_districts_is_drawn_on_all_of_them(atlas):
+    rows = _map(atlas, "farm credit")
+    karachi = [rows[d] for d in ("Karachi Central", "Karachi East", "Karachi South", "Karachi West", "Korangi", "Malir", "Keamari")]
+    assert len({x["farm_credit_rs_mn"] for x in karachi}) == 1 and karachi[0]["farm_credit_rs_mn"] > 0
+    assert {x["covers_districts"] for x in karachi} == {7}
+    # Every code in every table with a district_code is a shape, once split. 999 is the mouza census's "not placed".
+    for name, t in atlas.tables.items():
+        if name != "district_boundaries" and "district_code" in {c["name"] for c in t["columns"]}:
+            lost = atlas.query_sql(f"SELECT DISTINCT code FROM (SELECT unnest(string_split(district_code, ' ')) AS code FROM {name}) "
+                                   "WHERE code <> '999' AND code NOT IN (SELECT district_code FROM district_boundaries)")["rows"]
+            assert not lost, (name, lost)
+    lost = atlas.query_sql("SELECT DISTINCT code FROM (SELECT unnest(string_split(map_key, ' ')) AS code FROM place_indicators "
+                           "WHERE level = 'district') WHERE code NOT IN (SELECT district_code FROM district_boundaries)")["rows"]
+    assert not lost, lost
+
+
+def test_the_map_guidance_gives_the_join_that_works(atlas):
+    for text in (m.INSTRUCTIONS, atlas.tables["district_boundaries"]["notes"]):
+        assert "list_contains(string_split(f.district_code, ' '), b.district_code)" in text
+        assert "one row per district" in text
+    assert len(m.INSTRUCTIONS) < 2_000  # some clients cut longer instructions short

@@ -59,8 +59,9 @@ budget, national accounts, energy, climate, schools, health, crime and courts ta
 How to use it:
 - For a district fact, use district_profile or compare_districts; find indicator keys with search_indicators.
 - For anything else, use list_tables, then describe_table, then query_sql (DuckDB SQL, SELECT only).
-- For a map, the shapes are here: LEFT JOIN the figures to district_boundaries (on district_code, else district_key) \
-and select svg_path with max_rows=200, then draw all 156 districts on viewBox 0 0 1000 911, grey where there is no value. \
+- For a map, the shapes are here: FROM district_boundaries b LEFT JOIN a subquery f that holds one row per district \
+(choose the indicator and year inside it). Join ON list_contains(string_split(f.district_code, ' '), b.district_code), \
+as one figure can cover several codes, else on district_key. Select svg_path with max_rows=200, then draw all 156 districts on viewBox 0 0 1000 911, grey where there is no value. \
 Do not ask the user for a boundary file. Rank and add up on the source table, not after that join.
 - ALWAYS read describe_table's `notes` before aggregating a table: they record double-counting traps, \
 suppressed cells, boundary changes and unit quirks that are not visible in the columns.
