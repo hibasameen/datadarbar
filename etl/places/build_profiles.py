@@ -373,6 +373,7 @@ def main():
     cell = {}        # (group, indicator, year) -> {code: value}
     footprint = {}   # (group, indicator, year) -> {code: map_key of the shared figure}
     meta = {}        # (group, code) -> note
+    caution = {}     # (group, indicator, year) -> codes ranked, but to be read with caution
     unranked = {}    # (group, indicator, year) -> codes whose figure the source got wrong
     singles = [r for r in rows if ' ' not in r[0]]
     shared = [r for r in rows if ' ' in r[0]]
@@ -384,6 +385,8 @@ def main():
             meta[(g, code)] = note
         if rel == 'implausible':
             unranked.setdefault((g, ind, y), set()).add(code)
+        elif rel == 'caution':
+            caution.setdefault((g, ind, y), set()).add(code)
     for mk, g, ind, y, v, rel, note in shared:
         if v is None:
             continue
@@ -445,6 +448,9 @@ def main():
     for iid, g, ind, y, label, fmt in SPEC:
         put(iid, label, fmt, cell.get((g, ind, y), {}), g, y, footprint.get((g, ind, y)),
             unranked.get((g, ind, y), ()))
+        for c in caution.get((g, ind, y), ()):
+            if iid in values.get(c, {}):
+                values[c][iid]['caution'] = True
         if y == Y_CENSUS and (g, ind, '2017') in cell:
             # the earlier census beside the latest, for the same shape
             prev = cell[(g, ind, '2017')]
