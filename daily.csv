@@ -13,3 +13,13 @@ date,metric,count
 2026-12-26,refused:rate,33
 2026-12-26,requests:other,110
 2026-12-26,requests:tools-list,147
+2026-12-27,calls:compare_districts,1
+2026-12-27,calls:describe_table,22
+2026-12-27,calls:example_queries,2
+2026-12-27,calls:list_tables,14
+2026-12-27,calls:query_sql,83
+2026-12-27,calls:search_indicators,8
+2026-12-27,connections:check,1
+2026-12-27,refused:rate,29
+2026-12-27,requests:other,49
+2026-12-27,requests:tools-list,129
