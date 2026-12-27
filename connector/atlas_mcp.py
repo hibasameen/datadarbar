@@ -59,6 +59,10 @@ budget, national accounts, energy, climate, schools, health, crime and courts ta
 How to use it:
 - For a district fact, use district_profile or compare_districts; find indicator keys with search_indicators.
 - For anything else, use list_tables, then describe_table, then query_sql (DuckDB SQL, SELECT only).
+- For a map, the shapes are here: FROM district_boundaries b LEFT JOIN a subquery f that holds one row per district \
+(choose the indicator and year inside it). Join ON list_contains(string_split(f.district_code, ' '), b.district_code), \
+as one figure can cover several codes, else on district_key. Select svg_path with max_rows=200, then draw all 156 districts on viewBox 0 0 1000 911, grey where there is no value. \
+Do not ask the user for a boundary file. Rank and add up on the source table, not after that join.
 - ALWAYS read describe_table's `notes` before aggregating a table: they record double-counting traps, \
 suppressed cells, boundary changes and unit quirks that are not visible in the columns.
 - Survey estimates carry a sample size (n_obs) and a small-sample flag (low_n = 1 means unreliable, n < 30). \
@@ -566,7 +570,7 @@ def build_server(atlas: Atlas, host: str = "127.0.0.1", port: int = 8000, gate=N
     def query_sql(sql: str, max_rows: int = 100) -> dict:
         """Run one read-only DuckDB SELECT over the warehouse tables (names from list_tables, columns and
         caveats from describe_table). max_rows defaults to 100, at most 1000; queries stop after 20 seconds.
-        The column `group` is named group_key."""
+        The column `group` is named group_key. For a map, join district_boundaries and select its svg_path."""
         return guard(atlas.query_sql, sql, max_rows)
 
     @tool("Example queries")

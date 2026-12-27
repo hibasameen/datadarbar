@@ -927,6 +927,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
     from health_facilities.register_health import register_tables as register_health
     register_health(register)
     EXAMPLES.extend(HEALTH_EXAMPLES)
+    EXAMPLES.extend(MAP_EXAMPLES)
 
     # ── 3. macro tables lifted from the desktop warehouse ────────────────────
     print("macro…")
@@ -2498,6 +2499,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
         )
 
     register_agri_census(register)
+    register_district_boundaries(register)
 
     f = OUT / "diaspora_emigrants_district.parquet"
     if f.exists():
@@ -3249,6 +3251,55 @@ def register_city_wages(register):
     )
 
 
+def register_district_boundaries(register):
+    """The map's district shapes, built by etl/geography/build_district_boundaries.py from
+    app/data/districts_2023_geo.js. Added with catalog_merge.py district_boundaries."""
+    f = OUT / "district_boundaries.parquet"
+    if not f.exists():
+        return
+    register(
+        "district_boundaries",
+        "The shapes of the 156 districts, for drawing a map: a light SVG outline and the full GeoJSON "
+        "geometry of each, with both district identifiers.",
+        "To draw a district map, start from this table and LEFT JOIN the figures onto it, so that every "
+        "district is drawn, and leave those with no value grey: a missing value is not zero. First cut the "
+        "figures down to one row per district in a subquery, choosing the indicator and the year there: in "
+        "a WHERE after the join that choice drops the districts with no value, and without a year each "
+        "shape comes back several times. Ask for all 156 rows (in the "
+        "connector, max_rows=200). svg_path is the one to use for a picture: the whole country is under "
+        "20,000 characters, drawn on viewBox 0 0 1000 911 with north up (equirectangular, true at 30\u00b0N), "
+        "and neighbours were simplified together so their borders still meet. It is for display only; do "
+        "not measure areas or distances on it. geojson is the geometry as the site\u2019s own map draws it, "
+        "in longitude and latitude (WGS 84), about 300,000 characters in all, so select it only to save to a "
+        "file or for a few districts. Files for GIS, tehsils included, are at "
+        "https://atlas.adaad.org/datasets/boundaries/. Join on district_code where a table has it "
+        "(map_key in place_indicators, with level = 'district'). One figure can cover several districts, and "
+        "then that column holds all their codes separated by spaces, as agri_credit_district does for "
+        "Karachi, so join with list_contains(string_split(f.district_code, ' '), b.district_code); a plain "
+        "equals leaves those districts grey although there is a figure. Otherwise join on district_key, the 147-district frame of district_indicators, mpi_districts and "
+        "health_access_district. Every shape carries one district_key, but seven older districts are now 16, "
+        "and there key_relation is split: the older district\u2019s figure is drawn across all its successors "
+        "and is for the whole of it, as is a figure with several codes, so never add figures up, count or rank districts after this join. Do "
+        "that on the source table. mpi_districts has a single row for the whole of Karachi (district_key karachi), "
+        "which matches no shape: draw it on district codes 146, 147, 148, 149, 150, 154 and 166. The frame is PBS\u2019s Digital Census 2023 layer. Azad Jammu & Kashmir "
+        "and Gilgit-Baltistan are always included, though the census has no figures for them "
+        "(in_census_2023 is false); the one polygon PBS labels as outside Pakistani administration is not.",
+        {"district_code": "PBS 2023 district code, one row each",
+         "district": "district name", "province": "province or area",
+         "district_key": "the district it belongs to on the older 147-district frame",
+         "key_relation": "same, or split where several districts share one district_key",
+         "in_census_2023": "false for Azad Jammu & Kashmir and Gilgit-Baltistan",
+         "svg_path": "light outline for an SVG path element, on viewBox 0 0 1000 911",
+         "label_x": "a point inside the district for a label, on the same viewBox",
+         "label_y": "as label_x, measured downwards",
+         "geojson": "the full geometry as GeoJSON text, longitude and latitude"},
+        "Pakistan Bureau of Statistics, Digital Census 2023 boundary layer; simplified and keyed by Pakistan "
+        "Data Atlas",
+        f"SELECT * FROM '{f.as_posix()}'",
+        unit="shapes",
+    )
+
+
 def finalise_catalog(tables, con):
     """Stamp shelf, licence, provenance, span, keys and sample rows onto each
     table entry (in place) and return the samples dict. Fails on a table the
@@ -3447,6 +3498,42 @@ HEALTH_EXAMPLES = [
              "FROM health_access_tehsil\n"
              "WHERE mot_pct_pop_gt60 > 50\n"
              "ORDER BY pop_2020 DESC LIMIT 25;")},
+]
+
+# The connector's answer to "show me this on a map".
+MAP_EXAMPLES = [
+    {"title": "Map data: share of people over an hour from care, with district shapes",
+     "sql": ("-- One row per shape, for all 156 districts. Draw each svg_path on viewBox 0 0 1000 911\n"
+             "-- and leave districts with no value grey. Rank and add up on health_access_district,\n"
+             "-- not here: seven older districts are drawn as several shapes.\n"
+             "SELECT b.district, b.province, h.mot_pct_pop_gt60 AS pct_over_60_min,\n"
+             "       b.label_x, b.label_y, b.svg_path\n"
+             "FROM district_boundaries b\n"
+             "LEFT JOIN health_access_district h USING (district_key)\n"
+             "ORDER BY b.district_code;")},
+    {"title": "Map data: female literacy in 2023, from the indicator table",
+     "sql": ("-- district_indicators has a row per district, indicator and year. Choose the indicator and\n"
+             "-- the year inside the subquery: in a WHERE after the join, districts with no value vanish.\n"
+             "SELECT b.district, b.province, f.value AS female_literacy_pct, b.svg_path\n"
+             "FROM district_boundaries b\n"
+             "LEFT JOIN (\n"
+             "  SELECT district_key, value FROM district_indicators\n"
+             "  WHERE group_key = 'literacy' AND indicator = 'literacy_ratio_female' AND year = '2023'\n"
+             ") f USING (district_key)\n"
+             "ORDER BY b.district_code;")},
+    {"title": "Map data: farm credit in 2023-24, where one figure covers several districts",
+     "sql": ("-- district_code can hold several codes (all of Karachi is one figure), so split it to join.\n"
+             "-- covers_districts above 1: the amount is for those districts together, not for each.\n"
+             "SELECT b.district, b.province, f.farm_credit_rs_mn, f.covers_districts, b.svg_path\n"
+             "FROM district_boundaries b\n"
+             "LEFT JOIN (\n"
+             "  SELECT district_code, sum(farm_disbursed_mn) AS farm_credit_rs_mn,\n"
+             "         len(string_split(district_code, ' ')) AS covers_districts\n"
+             "  FROM agri_credit_district\n"
+             "  WHERE fiscal_year = '2023-24' AND months = 12\n"
+             "  GROUP BY district_code  -- some districts have two rows, one for a former tribal area\n"
+             ") f ON list_contains(string_split(f.district_code, ' '), b.district_code)\n"
+             "ORDER BY b.district_code;")},
 ]
 
 # The State Bank tables are long: one row per series x date, and the series are
