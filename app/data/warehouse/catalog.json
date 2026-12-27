@@ -15700,17 +15700,17 @@
   {
    "name": "trade_hs8",
    "file": "trade_hs8.parquet",
-   "bytes": 10206418,
-   "rows": 1134442,
+   "bytes": 10263726,
+   "rows": 1128685,
    "description": "8-digit HS imports and exports, by commodity and partner country, FY2015-16 → FY2024-25.",
-   "notes": "Values are THOUSAND rupees. fy_* are full fiscal-year (Jul–Jun) cumulative figures; month_* are June alone. country IS NULL marks the commodity total row — country rows sum to it, so filter one or the other or you will double-count. Years missing here exist only as PDFs upstream (see file_catalog).",
+   "notes": "Values are THOUSAND rupees. fy_* are full fiscal-year (Jul–Jun) cumulative figures; month_* are June alone. country IS NULL marks the commodity total row — country rows sum to it, so filter one or the other or you will double-count. Re-imports and re-exports have their own direction, because PBS lists them apart from imports and exports; the table has them for 2015-16 to 2020-21. Imports for 2020-21 to 2024-25 are from before the PBS revision of August 2026: do not divide them by Trade Pulse totals (trade_by_country, trade_reconciliation). Years missing here exist only as PDFs upstream (see file_catalog).",
    "unit": "thousand Rs",
    "source": "PBS External Trade Statistics (annual fixed-width TXT + D-10 workbooks)",
    "columns": [
     {
      "name": "direction",
      "type": "VARCHAR",
-     "description": "'import' or 'export'"
+     "description": "'import', 'export', 're-import' or 're-export'"
     },
     {
      "name": "fiscal_year",
@@ -16416,5 +16416,6 @@
    "title": "A dash means different things in the two panels",
    "sql": "-- 2017 recovered its dashes from the printed PDFs and stored them as a real 0;\n-- 2023 left them NULL. So a count of populated cells is not comparable across\n-- the years, and neither is an average taken over missing rows.\nSELECT 2017 AS census_year, missing, count(*) AS rows_, count(value) AS with_a_value\nFROM census_panel_2017 GROUP BY 1, 2\nUNION ALL\nSELECT 2023, missing, count(*), count(value)\nFROM census_panel_2023 GROUP BY 1, 2\nORDER BY census_year, missing;"
   }
- ]
+ ],
+ "revision": "2026-12-27-trade-5ed969f9df53"
 }

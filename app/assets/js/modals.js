@@ -355,7 +355,8 @@
       stateful reader that pops trailing value columns, repairs HS codes whose leading zeros were dropped and
       became glued to the commodity name, and re-joins long product names that wrapped onto a second line and
       pushed their totals down. Each year is validated against the printed <code>GRAND TOTAL</code>:
-      reconstructed exports reconcile to 100% and imports to 93–100% of the published total.</p>
+      reconstructed exports and imports both reconcile to 100% of it. Re-imports and re-exports, which PBS lists
+      apart in its files to 2020-21, are kept out of the charts.</p>
 
     <h4>Sector grouping &amp; the treemap</h4>
     <p>Every 8-digit line is assigned to its <strong>HS section</strong> (the 21 top-level groupings —
