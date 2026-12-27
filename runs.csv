@@ -15,3 +15,8 @@ date,started,metric,count
 2026-12-26,2026-12-25T23:03:13Z,connections:pluginfast-mcp-directory,1
 2026-12-26,2026-12-25T23:03:13Z,requests:other,103
 2026-12-26,2026-12-25T23:03:13Z,requests:tools-list,27
+2026-12-26,2026-12-26T21:29:00Z,calls:compare_districts,1
+2026-12-26,2026-12-26T21:29:00Z,calls:query_sql,4
+2026-12-26,2026-12-26T21:29:00Z,refused:rate,33
+2026-12-26,2026-12-26T21:29:00Z,requests:other,7
+2026-12-26,2026-12-26T21:29:00Z,requests:tools-list,120
