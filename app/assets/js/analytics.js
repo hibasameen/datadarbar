@@ -85,11 +85,12 @@
     }
   }, true);
 
-  // Network timing — how long this visitor waited for the name lookup and
-  // for the first byte of the page. Two bucketed events per page load, so
-  // the buckets of each kind add up to the loads measured:
-  //   net-dns-<cached|fast|ok|slow|very-slow>   name lookup for this host
-  //   net-wait-<under-1s|1-3s|3-8s|over-8s>      navigation start to first byte
+  // Network timing — slow loads only, so the dashboard is not filled with
+  // ordinary ones. A normal page load sends nothing:
+  //   net-dns-<slow|very-slow>    name lookup for this host: 1-3s, 3s or more
+  //   net-wait-<3-8s|over-8s>     navigation start to first byte
+  // There is no count of the loads measured. Page views are only a rough
+  // base for a share, since reloads and restores are left out here.
   // Only loads that succeed are seen: a lookup that times out never runs
   // this script. Time spent before a redirect from another host (the old
   // darbar.adaad.org address) is hidden by the browser, so it is not in
@@ -103,20 +104,20 @@
     var dns = n.domainLookupEnd - n.domainLookupStart;
     var wait = n.responseStart - n.startTime;
     return {
-      dns: dns <= 0 ? 'cached' : dns < 300 ? 'fast' : dns < 1000 ? 'ok' : dns < 3000 ? 'slow' : 'very-slow',
-      wait: wait < 1000 ? 'under-1s' : wait < 3000 ? '1-3s' : wait < 8000 ? '3-8s' : 'over-8s'
+      dns: dns < 1000 ? null : dns < 3000 ? 'slow' : 'very-slow',
+      wait: wait < 3000 ? null : wait < 8000 ? '3-8s' : 'over-8s'
     };
   }
 
   function sendNetTiming() {
     var b = netBuckets();
-    if (!b) return;
+    if (!b || (!b.dns && !b.wait)) return;
     var tries = 0;
     // tally.js loads async; wait for it, then give up quietly.
     (function attempt() {
       if (window.goatcounter && typeof window.goatcounter.count === 'function') {
-        ev('net-dns-' + b.dns, 'Name lookup — ' + b.dns);
-        ev('net-wait-' + b.wait, 'Wait for first byte — ' + b.wait);
+        if (b.dns) ev('net-dns-' + b.dns, 'Name lookup — ' + b.dns);
+        if (b.wait) ev('net-wait-' + b.wait, 'Wait for first byte — ' + b.wait);
       } else if (++tries < 20) {
         setTimeout(attempt, 500);
       }
