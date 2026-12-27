@@ -304,7 +304,8 @@ def main():
             guard = 'CASE WHEN h.farms_implausible THEN NULL ELSE (%s) END' % expr if farm_denom else expr
             # the count is the figure in doubt, so it is shown but never ranked;
             # Sindh's other counts, and the rates over them, are ranked with a caution
-            caution = "WHEN g.prov = 'SINDH' THEN 'caution'" if farm_denom or k == 'farms' else ''
+            doubt = farm_denom or k in ('farms', 'share_farms_wheat', 'share_farms_tunnel')
+            caution = "WHEN g.prov = 'SINDH' AND NOT h.farms_implausible THEN 'caution'" if doubt else ''
             bad = "WHEN h.farms_implausible THEN 'implausible'" if k == 'farms' else ''
             rel = f"CASE {bad} {caution} ELSE 'exact' END" if bad or caution else "'exact'"
             sindh = f"WHEN g.prov = 'SINDH' THEN '{SINDH_NOTE}'" if caution else ''

@@ -44,7 +44,8 @@ def test_sindh_counts_are_ranked_with_a_caution():
     sindh = {d["code"] for d in p["districts"] if d["province"] == "Sindh"}
     assert cautioned == sindh - flagged()
     assert {k for k, *_ in rows} == cautioned
-    assert {"farms", "avg_farm_size_ac", "farms_per_100_rural_hh", "tractors_per_1000_farms"} <= {i for _, i, *_ in rows}
+    assert {"farms", "avg_farm_size_ac", "farms_per_100_rural_hh", "tractors_per_1000_farms",
+            "share_farms_wheat", "wheat_farms_pct", "share_farms_tunnel"} <= {i for _, i, *_ in rows}
     assert not {i for _, i, *_ in rows} & {"farm_area_ac", "cattle", "wheat_area_ac"}
     assert all("Sindh" in n for *_, n, _ in rows)
     for d in p["districts"]:
