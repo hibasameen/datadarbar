@@ -15,7 +15,7 @@ date,metric,count
 2026-12-26,requests:tools-list,147
 2026-12-27,calls:compare_districts,2
 2026-12-27,calls:describe_table,54
-2026-12-27,calls:district_profile,7
+2026-12-27,calls:district_profile,10
 2026-12-27,calls:example_queries,5
 2026-12-27,calls:list_tables,27
 2026-12-27,calls:query_sql,253
@@ -23,11 +23,12 @@ date,metric,count
 2026-12-27,connections:anthropic,9
 2026-12-27,connections:anthropic-claudeai,1
 2026-12-27,connections:check,1
-2026-12-27,connections:codex-mcp-client,9
+2026-12-27,connections:codex-mcp-client,17
 2026-12-27,connections:inspector-cli,1
 2026-12-27,connections:mcp-client,1
+2026-12-27,connections:one,2
 2026-12-27,connections:pi-mcp-mcp,1
 2026-12-27,connections:pluginfast-mcp-directory,1
 2026-12-27,refused:rate,29
-2026-12-27,requests:other,210
-2026-12-27,requests:tools-list,188
+2026-12-27,requests:other,254
+2026-12-27,requests:tools-list,206
