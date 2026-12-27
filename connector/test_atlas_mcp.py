@@ -1,6 +1,7 @@
 """Tests for the Pakistan Data Atlas MCP server.  Run: uv run --with pytest --with mcp --with duckdb pytest connector/"""
 import asyncio
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -162,3 +163,32 @@ def test_end_to_end_over_stdio():
                      "compare_districts", "query_sql", "example_queries"}
     assert json.loads(res.content[0].text)["rows"][0]["n"] > 100
     assert "error" in json.loads(bad.content[0].text)
+
+
+def test_a_map_can_be_drawn_from_the_tables_alone(atlas):
+    """What an assistant does when asked for a district map: one query, every shape, no file from the user."""
+    ex = next(e for e in atlas.example_queries()["examples"] if "district shapes" in e["title"])
+    r = atlas.query_sql(ex["sql"], max_rows=200)
+    assert r["row_count"] == 156 and not r["truncated"]
+    assert len(json.dumps(r)) < 50_000  # has to fit in a conversation
+    shape = re.compile(r"(M\d+ \d+l(-?\d+[ -]?)+z)+")
+    assert all(shape.fullmatch(x["svg_path"]) for x in r["rows"])
+    assert "district_boundaries" in m.INSTRUCTIONS and "boundary file" in m.INSTRUCTIONS
+    assert "district_boundaries" in {t["name"] for t in atlas.list_tables(search="map")["tables"]}
+
+
+def test_every_district_table_lands_on_the_shapes(atlas):
+    one = lambda sql: list(atlas.query_sql(sql)["rows"][0].values())[0]  # noqa: E731
+    for t in ("district_indicators", "health_access_district", "mpi_districts"):  # mpi_districts: one row for all Karachi
+        assert one(f"SELECT count(DISTINCT district_key) AS n FROM {t} WHERE district_key <> 'karachi' "
+                   "AND district_key NOT IN (SELECT district_key FROM district_boundaries)") == 0, t
+    codes = "'146','147','148','149','150','154','166'"
+    assert one(f"SELECT count(*) AS n FROM district_boundaries WHERE district_code IN ({codes})") == 7
+    assert "146, 147, 148, 149, 150, 154 and 166" in atlas.tables["district_boundaries"]["notes"]
+    # The same pairs the site's own map uses, which are built separately.
+    assert one("SELECT count(*) AS n FROM (SELECT DISTINCT source_key, unnest(string_split(map_key, ' ')) AS code "
+               "FROM place_indicators WHERE level = 'district' AND group_key = 'mpi') p "
+               "LEFT JOIN district_boundaries b ON b.district_code = p.code AND b.district_key = p.source_key "
+               "WHERE b.district_code IS NULL") == 0
+    # Azad Jammu & Kashmir and Gilgit-Baltistan are always drawn.
+    assert one("SELECT count(*) AS n FROM district_boundaries WHERE NOT in_census_2023") == 20

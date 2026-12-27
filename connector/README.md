@@ -43,6 +43,17 @@ start. `$ATLAS_URL` points it at another copy of the warehouse.
 | `query_sql` | One DuckDB `SELECT`, capped at 1,000 rows and 20 seconds |
 | `example_queries` | The console's worked examples |
 
+### Maps
+
+`district_boundaries` holds the shape of all 156 districts, so an assistant can draw a map without a boundary file.
+`svg_path` is under 20,000 characters for the whole country, small enough to pass through a conversation; `geojson`
+is the full geometry. Rebuild it when `app/data/districts_2023_geo.js` changes:
+
+```bash
+python3 etl/geography/build_district_boundaries.py   # needs shapely 2.1 or later
+python3 etl/catalog_merge.py district_boundaries
+```
+
 Everything a tool says about a table is read from `catalog.json`, so rebuilding the
 warehouse (`etl/build_web_warehouse.py`) updates the connector too.
 

@@ -40,6 +40,7 @@ KIND = {
     'subdistrict_crosswalk_2017_2023': 'geography',
     'district_crosswalk_cod_2023': 'geography',
     'mouza_crosswalk': 'geography',
+    'district_boundaries': 'geography',
 
     'census_panel_2017': 'census',
     'census_panel_2023': 'census',
@@ -284,6 +285,8 @@ LICENCE = {
     'diaspora_emigrants_district': (['pbs-open'], 'Bureau of Emigration figures as disseminated by PBS.'),
     'diaspora_occupations': (['pbs-open'], 'Bureau of Emigration figures as disseminated by PBS.'),
     'diaspora_remittances_monthly': (['pbs-open'], 'Bureau of Emigration figures as disseminated by PBS.'),
+    'district_boundaries': (['pbs-open', 'cc-by-4.0'],
+                            'The boundary layer is PBS’s; the light outlines and the keys are Pakistan Data Atlas’s.'),
     'district_crosswalk_2017_2023': (['pbs-open', 'cc-by-4.0'], 'The crosswalk is Pakistan Data Atlas’s work.'),
     'district_crosswalk_cod_2023': (['cc-by-igo', 'pbs-open', 'cc-by-4.0'],
                                     'COD-AB names, p-codes and polygons are OCHA’s (CC BY-IGO); '
@@ -524,6 +527,9 @@ PROVENANCE = {
                     'functional', 'district_key_boundary', 'coord_method', 'coord_precision',
                     'coord_tier', 'coord_resid_m', 'pin_vs_solved_m', 'in_analysis',
                     'analysis_sex', 'analysis_note', 'analysis_district_key_boundary']),
+    'district_boundaries': ('mixed', 'The geometry is PBS’s, as the site’s map draws it; the light outlines, '
+                            'label points and the older district keys are added by Pakistan Data Atlas.',
+                            ['svg_path', 'label_x', 'label_y', 'district_key', 'key_relation']),
     'trade_by_country': ('mixed', 'Monthly rows are as published; Q1–Q4 and FY_from_quarters '
                          'are the months summed by Pakistan Data Atlas.', []),
     # ── constructed by Pakistan Data Atlas ──
