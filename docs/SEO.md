@@ -10,9 +10,9 @@ After publication, submit https://atlas.adaad.org/sitemap.xml in Search Console.
 
 ## Network timing events
 
-`app/assets/js/analytics.js` sends two bucketed GoatCounter events per first-hand page load on atlas.adaad.org:
+`app/assets/js/analytics.js` sends a GoatCounter event when a first-hand page load on atlas.adaad.org is slow. Ordinary loads send nothing:
 
-- `net-dns-cached | fast | ok | slow | very-slow`: the name lookup for this host (0 ms, under 300 ms, under 1 s, under 3 s, 3 s or more).
-- `net-wait-under-1s | 1-3s | 3-8s | over-8s`: navigation start to the first byte of the page.
+- `net-dns-slow | very-slow`: the name lookup for this host took 1 to 3 s, or 3 s or more.
+- `net-wait-3-8s | over-8s`: navigation start to the first byte of the page.
 
-Within each kind the buckets add up to the loads measured, so a bucket's share is its count over the sum for that kind. Reloads and back/forward restores are left out. Two limits: a load whose lookup times out never runs the script, so outright failures are not counted, and time spent before a redirect from another host (the old darbar.adaad.org address) is hidden by the browser.
+Until this change (27 December 2026) every load was sent, with the extra buckets `net-dns-cached | fast | ok` and `net-wait-under-1s | 1-3s`. Those stay in the history but no longer grow. The slow buckets keep the same limits, so their counts are comparable across the change. Loads measured are no longer counted, so page views are only a rough base for a share. Reloads and back/forward restores are left out. Two limits: a load whose lookup times out never runs the script, so outright failures are not counted, and time spent before a redirect from another host (the old darbar.adaad.org address) is hidden by the browser.
