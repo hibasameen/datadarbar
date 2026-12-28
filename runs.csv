@@ -50,3 +50,17 @@ date,started,metric,count
 2026-12-28,2026-12-27T06:43:09Z,connections:openapps-schema-probe,1
 2026-12-28,2026-12-27T06:43:09Z,requests:other,74
 2026-12-28,2026-12-27T06:43:09Z,requests:tools-list,23
+2026-12-28,2026-12-28T11:47:31Z,calls:compare_districts,2
+2026-12-28,2026-12-28T11:47:31Z,calls:describe_table,29
+2026-12-28,2026-12-28T11:47:31Z,calls:district_profile,2
+2026-12-28,2026-12-28T11:47:31Z,calls:list_tables,9
+2026-12-28,2026-12-28T11:47:31Z,calls:query_sql,60
+2026-12-28,2026-12-28T11:47:31Z,calls:search_indicators,5
+2026-12-28,2026-12-28T11:47:31Z,connections:anthropic,2
+2026-12-28,2026-12-28T11:47:31Z,connections:anthropic-claudeai,1
+2026-12-28,2026-12-28T11:47:31Z,connections:codex-mcp-client,14
+2026-12-28,2026-12-28T11:47:31Z,connections:pluginfast-mcp-directory,1
+2026-12-28,2026-12-28T11:47:31Z,connections:sheet-add-in,1
+2026-12-28,2026-12-28T11:47:31Z,refused:rate,28
+2026-12-28,2026-12-28T11:47:31Z,requests:other,182
+2026-12-28,2026-12-28T11:47:31Z,requests:tools-list,171
