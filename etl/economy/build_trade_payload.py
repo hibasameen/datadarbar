@@ -7,10 +7,10 @@ higher, and FY2021-22 differs by 6.7 per cent. (That was the 2026-09-27
 pull. PBS's rebuilt portal has since revised FY2023-24 imports to
 Rs16,924.1bn, so the gap to the detail tables is now wider still.)
 
-Neither is an arithmetic mistake. The old block was built by adding up D-10
-detail tables, and its own note says those cover "~93-100% of grand total".
-One is a sum of the detail PBS managed to publish; the other is the total PBS
-published. Only the second is the country's trade, so it is canonical here,
+The old block was built by adding up D-10 detail tables, and its own note says
+those cover "~93-100% of grand total". The detail is complete: the parser had
+read one country's line as the LNG total (see etl/trade_corrections.py), and
+that was the 7 per cent. The total PBS publishes is still canonical here,
 and the coverage of the detail travels beside it rather than sitting in a
 footer: for each year this payload records what share of the published total
 the partner tables actually name. Before 2011-12 that is 85 to 91 per cent of

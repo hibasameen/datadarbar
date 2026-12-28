@@ -48,8 +48,8 @@ function start(){
  if(!window.ECON){return setTimeout(start,30);}
  E=window.ECON;D.ser={};E.indicators.series.forEach(s=>D.ser[s.key]=s);
  TX=E.trade_extra||{sel:[],country:{},movers:{},meta:{}};
- /* The artefact's totals were a sum of D-10 detail covering 93-100% of the
-    grand total, so they ran 7% under the published figure and began in
+ /* The artefact's totals were a sum of D-10 detail with the LNG total missing,
+    so imports ran up to 7% under the published figure, and they began in
     2015-16. DD_TRADE carries the published total from 2003-04. */
  if(window.DD_TRADE){const W=window.DD_TRADE;E.totals=W.totals;E.partners=W.partners;
   TR_FLAGS=W.flags||{};TR_CLEAN=W.last_clean||null;}

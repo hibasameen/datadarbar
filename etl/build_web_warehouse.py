@@ -280,7 +280,11 @@ def census_table_titles(repo: Path) -> dict:
 
 
 def build(src: Path, district_only: bool = False, schools_only: bool = False,
-          health_only: bool = False, issue4_only: bool = False) -> None:
+          health_only: bool = False, issue4_only: bool = False, trade_only: bool = False) -> None:
+    if trade_only:
+        import trade_corrections
+        trade_corrections.update_warehouse(OUT)
+        return
     if issue4_only:
         from issue4.register import update_warehouse as update_issue4
         update_issue4(OUT, src)
@@ -932,15 +936,14 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
     # ── 3. macro tables lifted from the desktop warehouse ────────────────────
     print("macro…")
     t = (src / "trade_hs8.parquet").as_posix()
+    import trade_corrections
+    trade_corrections.apply(con, f"'{t}'")
     register(
         "trade_hs8",
         "8-digit HS imports and exports, by commodity and partner country, FY2015-16 → FY2024-25.",
-        "Values are THOUSAND rupees. fy_* are full fiscal-year (Jul–Jun) cumulative figures; "
-        "month_* are June alone. country IS NULL marks the commodity total row — country rows "
-        "sum to it, so filter one or the other or you will double-count. Years missing here "
-        "exist only as PDFs upstream (see file_catalog).",
+        trade_corrections.NOTES,
         {
-            "direction": "'import' or 'export'", "fiscal_year": "e.g. '2020-21' (Jul–Jun)",
+            "direction": trade_corrections.DIRECTION, "fiscal_year": "e.g. '2020-21' (Jul–Jun)",
             "hs8": "8-digit HS code", "commodity": "commodity description as published",
             "country": "partner country; NULL = all-countries total for that HS8",
             "unit": "quantity unit", "month_qty": "June quantity",
@@ -951,7 +954,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
         "PBS External Trade Statistics (annual fixed-width TXT + D-10 workbooks)",
         f"""SELECT direction, fiscal_year, hs8, commodity, country, unit,
                    month_qty, month_value_kpkr, fy_qty, fy_value_kpkr
-            FROM '{t}' ORDER BY direction, fiscal_year, hs8, country NULLS FIRST""",
+            FROM trade_hs8_corrected ORDER BY {trade_corrections.ORDER}""",
         unit="thousand Rs",
     )
 
@@ -3651,10 +3654,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", type=Path, default=DEFAULT_SRC,
                     help="folder holding the desktop warehouse Parquet files")
-    ap.add_argument("--only", choices=["district_indicators", "schools_pk", "health", "issue4"],
+    ap.add_argument("--only", choices=["district_indicators", "schools_pk", "health", "issue4", "trade_hs8"],
                     help="rebuild only one table family into the existing warehouse")
     a = ap.parse_args()
     if not a.only and not (a.src / "trade_hs8.parquet").exists():
         sys.exit(f"desktop warehouse not found at {a.src} — pass --src")
     build(a.src, district_only=a.only == "district_indicators", schools_only=a.only == "schools_pk",
-          health_only=a.only == "health", issue4_only=a.only == "issue4")
+          health_only=a.only == "health", issue4_only=a.only == "issue4",
+          trade_only=a.only == "trade_hs8")

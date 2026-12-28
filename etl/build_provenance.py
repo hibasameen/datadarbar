@@ -306,26 +306,21 @@ CHARTS = {
     note='The Real toggle is derived: the GDP deflator (PBS national accounts) into the rupees of the latest complete fiscal year; the top-items bars stay nominal.'),
  'sec-recon': dict(table='trade_reconciliation', publication='Totals reconciled against their parts',
     selection='each period’s published total beside the sum of its country and group rows'),
- # ---- trade: the 8-digit artefact ----
- 'sec-drill': dict(table='trade_hs8', artefact=True,
+ # ---- trade: the 8-digit detail (etl/economy/build_trade_detail_payload.py) ----
+ 'sec-drill': dict(table='trade_hs8',
     publication='External Trade Statistics, 8-digit by commodity and country',
-    origin='Drawn from a pre-warehouse extract of the same PBS series, built '
-           '2026-08-04. trade_hs8 is the nearest published equivalent but will '
-           'not reproduce these numbers exactly.',
     selection='products grouped into HS chapters and sections, by direction and year',
-    note='A sum of detail, not a total: for FY2021-22 to FY2023-24 it was '
-         'parsed from PBS PDFs and covers 93 to 100 per cent of the grand '
-         'total. Exports 2017-18 are UN Comtrade calendar-2018 at section '
+    note='Adds up to the grand total PBS printed for each year. Re-imports '
+         'and re-exports are left out. Imports for 2020-21 to 2024-25 are from '
+         'before the PBS revision of August 2026. Exports 2017-18 are UN Comtrade calendar-2018 at section '
          'level; imports 2018-19 and 2019-20 are Economic Survey totals only.'),
- 'sec-products': dict(table='trade_hs8', artefact=True,
+ 'sec-products': dict(table='trade_hs8',
     publication='External Trade Statistics, 8-digit by commodity and country',
-    origin='As sec-drill: a pre-warehouse extract built 2026-08-04.',
     selection='the largest single commodities for the selected direction and year',
     note='Read a product share off this chart and a national total off Trade '
          'over time; they are different series and do not agree.'),
- 'sec-movers': dict(table='trade_hs8', artefact=True,
+ 'sec-movers': dict(table='trade_hs8',
     publication='External Trade Statistics, 8-digit by commodity and country',
-    origin='As sec-drill: a pre-warehouse extract built 2026-08-04.',
     selection='first and last years PBS published 8-digit data for each '
               'direction (exports 2015-16 to 2024-25)',
     calc='change between those two years at the chosen level of detail'),
