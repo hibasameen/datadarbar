@@ -2306,8 +2306,10 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
         "pull: July\u2013September 2025 had been doubled, as had 2007-08 exports and "
         "January\u2013June 2012 imports, and imports that the old portal left "
         "unattributed before 2011-12 are now the UAE\u2019s. Imports from 2020-21 "
-        "are revised up, by 10.5 per cent in 2024-25, without an explanation from "
-        "PBS. This is aggregate trade and does not replace trade_hs8, which has "
+        "are revised up, by 10.5 per cent in 2024-25: the earlier data came from PRAL "
+        "and left out 8 types of goods declaration (PBS report of August 2026, "
+        "https://www.pbs.gov.pk/wp-content/uploads/2020/07/REVISION-OF-MONTHLY-IMPORT-TRADE-STATISTICS-2021-to-2025.pdf). "
+        "This is aggregate trade and does not replace trade_hs8, which has "
         "the 8-digit product detail.",
         {"fy": "fiscal year", "period": "Q1\u2013Q4, M01\u2013M12, or FY_from_quarters",
          "country": "partner as the portal names it", "iso2": "ISO 3166 alpha-2",
