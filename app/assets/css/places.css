@@ -56,6 +56,12 @@
    takes the page's ground. */
 #placesMap,.leaflet-container{background:var(--ground)}
 #placesMap{position:absolute;inset:0}
+#placesMap[aria-busy="true"]{opacity:.45}
+#mapStatus{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  z-index:490;background:var(--ground);color:var(--green-900);padding:10px 16px;
+  border:1px solid var(--line);border-radius:10px;font-size:14px;font-weight:600;
+  text-align:center;pointer-events:none}
+.map-stage .tool:disabled{opacity:.55;cursor:wait}
 .map-card{position:absolute;background:rgba(255,255,255,.96);border:1px solid var(--line);
   border-radius:10px;z-index:500}
 :root[data-theme="dark"] .map-card{background:rgba(24,32,25,.96)}
@@ -381,6 +387,7 @@
   /* The key goes under the map rather than over half of it. */
   .map-stage{height:auto;display:flex;flex-direction:column}
   #placesMap{position:relative;inset:auto;height:56vh}
+  #mapStatus{top:28vh;width:max-content;max-width:90%}
   .legend{position:static;max-width:none;margin:10px 12px;border-radius:10px}
 }
 

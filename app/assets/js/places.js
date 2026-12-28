@@ -7,9 +7,8 @@
 
      curated   one file per indicator group under data/place-groups/, about 34 KB,
                fetched the first time something in that group is chosen.
-     census    17 MB across two Parquet panels, read by range request through
-               DuckDB-WASM when a census series is picked. The engine is 6.3 MB,
-               so it loads then and not before.
+     census    prepared rows for the default tehsil population and history
+               chart. Other selections use DuckDB-WASM over Parquet.
      crops     78,023 rows, same treatment as census.
 
    Facets follow the design: locality and sex are chosen after an indicator, not
@@ -175,12 +174,17 @@
     });
   }
 
-  /* The query engine, started once - and started again if it failed. A
-     failed start was kept for the whole visit, and the default tehsil map is
-     a census table, so a hiccup while the engine loaded left tehsils blank
-     until a refresh while districts, which open on a curated file, drew
-     fine. It loads only the tables a map asks for, and tries a failed start
-     once more before giving up. */
+  // The two population views can open without downloading DuckDB. A missing
+  // build artifact still has the original warehouse route available.
+  function populationRows(name) {
+    return script('data/' + name + '.js' + STAMP).then(function () {
+      var rows = window['DD_' + name.toUpperCase()];
+      if (!Array.isArray(rows) || !rows.length) throw new Error('Missing ' + name);
+      return rows;
+    });
+  }
+
+  /* Load only the requested tables and retry a failed start once. */
   function engine() {
     if (whBooting) return whBooting;
     var start = function () {
@@ -391,24 +395,33 @@
 
     function censusYear(y) {
       var c = cellFor(y, state.sex);
-      return engine().then(function (w) {
-        if (c.none) return { rows: [] };           // nothing published here
-        return w.query(
-          /* unit, because a shape and a source row are not the same thing and
-             two different faults look identical without it. One unit twice is
-             an ambiguous source cell; two units once each is a district that
-             merged. The first must not be added up, the second must be. */
-          'SELECT map_key AS k, value AS v, unit AS u, map_weight AS w,'
-          + ' map_relation AS rel, map_note AS note FROM ' + panelOf(y)
-          + ' WHERE table_id = ' + q(c[0])
-          + '   AND indicator = ' + q(c[1])
-          + "   AND coalesce(col_label, '') = " + q(c[2])
-          + '   AND locality = ' + q(state.locality)
-          + '   AND sex = ' + q(c.bySex ? 'all' : state.sex)
-          + (state.level === 'district' ? "   AND unit_type = 'district'"
-                                        : "   AND unit_type <> 'district'")
-          + '   AND map_key IS NOT NULL AND value IS NOT NULL');
-      }).then(toMap).then(function (r) {
+      var level = state.level, locality = state.locality, sex = state.sex;
+      function queryRows() {
+        if (c.none) return Promise.resolve({ rows: [] });
+        return engine().then(function (w) {
+          return w.query(
+            /* unit, because a shape and a source row are not the same thing and
+               two different faults look identical without it. One unit twice is
+               an ambiguous source cell; two units once each is a district that
+               merged. The first must not be added up, the second must be. */
+            'SELECT map_key AS k, value AS v, unit AS u, map_weight AS w,'
+            + ' map_relation AS rel, map_note AS note FROM ' + panelOf(y)
+            + ' WHERE table_id = ' + q(c[0])
+            + '   AND indicator = ' + q(c[1])
+            + "   AND coalesce(col_label, '') = " + q(c[2])
+            + '   AND locality = ' + q(locality)
+            + '   AND sex = ' + q(c.bySex ? 'all' : sex)
+            + (level === 'district' ? "   AND unit_type = 'district'"
+                                    : "   AND unit_type <> 'district'")
+            + '   AND map_key IS NOT NULL AND value IS NOT NULL');
+        });
+      }
+      var fast = level === 'tehsil' && year === '2023' && !state.norm
+        && locality === 'all' && sex === 'all' && !c.none
+        && c[0] === '1' && c[1] === 'POPULATION-2023 / ALL SEXES' && c[2] === c[1];
+      var result = fast ? populationRows('tehsil_population_2023')
+        .then(function (rows) { return { rows: rows }; }).catch(queryRows) : queryRows();
+      return result.then(toMap).then(function (r) {
         /* A headcount below zero is not a small number; it is not a number.
            The 2017 panel carries eighteen of them, all in Sherani and all in
            table 7: -20,478 spouses, -20,298 household heads, -15,649 sons and
@@ -907,6 +920,22 @@
 
   /* Bumped by every choose(); a response carrying a stale token is dropped. */
   var drawSeq = 0;
+  function mapPending(pending) {
+    $('placesMap').inert = pending;
+    $('placesMap').setAttribute('aria-busy', String(pending));
+    ['csvBtn', 'shareBtn', 'placeSearch', 'provFilter', 'ovStreet'].forEach(function (id) {
+      $(id).disabled = pending;
+    });
+    $('mapStatus').hidden = !pending;
+    if (pending) {
+      $('mapStatus').textContent = 'Loading ' + GEO[state.level].noun + ' map…';
+      fillWeighted.token = null;
+      $('totals').hidden = $('ranks').hidden = true;
+      $('detailBody').textContent = '';
+      state.values = state.units = state.scale = null;
+    }
+  }
+
 
   function choose(i, norm) {
     state.row = i;
@@ -947,6 +976,7 @@
         + ' separately - this measure is shown for '
         + (state.locality === 'all' ? 'urban and rural together' : WHO[state.locality] || state.locality) + '.';
     }
+    mapPending(true);
     renderLegend();
     $('legend').hidden = false;
     if ($('measureHead').hidden) {
@@ -963,7 +993,8 @@
        time showed 591 tehsils ranging 3,574 to 4,123,354 - the population -
        under a legend that said minutes. Only the newest request may write. */
     var mine = ++drawSeq;
-    fetchValues(i).then(function (r) {
+    Promise.all([fetchValues(i), ensureGeo()]).then(function (both) {
+      var r = both[0];
       if (mine !== drawSeq) return;
       state.values = r.values;
       state.meta = r.meta;
@@ -973,13 +1004,17 @@
       state.weighted = r.weighted || 0;
       state.invalid = r.invalid || 0;
       return paint().then(function () {
+        if (mine !== drawSeq) return;
         renderLegend();
         renderTotals();
         renderDetail(placeProps(state.place));
         writeUrl();
+        mapPending(false);
       });
     }).catch(function (e) {
       if (mine !== drawSeq) return;
+      $('placesMap').setAttribute('aria-busy', 'false');
+      $('mapStatus').textContent = 'Map unavailable. Try again above.';
       // a failure is no longer cached, so trying again does try again
       $('legendSub').innerHTML = 'Could not load this indicator: ' + esc(e.message)
         + ' <button type="button" class="retry" id="retryLoad">Try again</button>';
@@ -1066,11 +1101,15 @@
   }
 
   function ensureGeo() {
-    var g = GEO[state.level];
-    if (geoCache[state.level]) return Promise.resolve(geoCache[state.level]);
+    var level = state.level, g = GEO[level];
+    if (geoCache[level]) return Promise.resolve(geoCache[level]);
     return script(g.file + STAMP).then(function () {
-      geoCache[state.level] = window[g.global];
-      return geoCache[state.level];
+      if (!window[g.global] || !window[g.global].features) {
+        delete loaded[g.file + STAMP];
+        throw new Error('Missing ' + level + ' boundaries');
+      }
+      geoCache[level] = window[g.global];
+      return geoCache[level];
     });
   }
 
@@ -2012,10 +2051,12 @@
   var HISTORY = null;
   function popHistory() {
     if (!HISTORY) {
-      HISTORY = engine().then(function (w) {
-        return w.query('SELECT level, map_key, place, today, CAST(census_year AS INTEGER) AS y, CAST(population AS DOUBLE) AS v '
+      HISTORY = populationRows('population_history').catch(function () {
+        return engine().then(function (w) {
+          return w.query('SELECT level, map_key, place, today, CAST(census_year AS INTEGER) AS y, CAST(population AS DOUBLE) AS v '
                        + 'FROM census_population_history ORDER BY census_year');
-      }).then(function (res) { return res.rows; });
+        }).then(function (res) { return res.rows; });
+      });
       HISTORY.catch(function () { HISTORY = null; });
     }
     return HISTORY;
@@ -2713,7 +2754,7 @@
     $('provFilter').removeAttribute('data-filled');
     $('provFilter').innerHTML = '<option value="">All provinces</option>';
     $('legend').hidden = true;
-    if (layer) { map.removeLayer(layer); layer = null; }
+    // Keep the last map visible but inert until paint replaces it.
     map.__fitted = false;
     renderDetail();
     // Last, and not before the teardown above: the rebuild draws the new
@@ -2751,7 +2792,7 @@
      and the total, so a download that quietly ignored it described a
      different country from the one on screen. */
   function downloadCsv() {
-    if (state.row == null || !state.values) return;
+    if ($('csvBtn').disabled || state.row == null || !state.values) return;
     var g = GEO[state.level], prov = $('provFilter').value;
     var src = col('source', state.row);
     var mode = state.norm === 'pct' ? '% of population'

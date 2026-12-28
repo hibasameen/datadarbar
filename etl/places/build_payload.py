@@ -181,6 +181,28 @@ FEATURED_TEHSIL = {
 }
 
 
+def build_population(con, warehouse, out):
+    """Keep the census source rows intact for the map's existing linkage rules."""
+    pop = con.sql(f"""
+        SELECT map_key AS k, value AS v, unit AS u, map_weight AS w,
+               map_relation AS rel, map_note AS note
+        FROM '{(warehouse / "census_panel_2023.parquet").as_posix()}'
+        WHERE table_id = '1' AND indicator = 'POPULATION-2023 / ALL SEXES'
+          AND col_label = indicator AND locality = 'all' AND sex = 'all'
+          AND unit_type <> 'district' AND map_key IS NOT NULL AND value IS NOT NULL
+        ORDER BY map_key, unit""")
+    history = con.sql(f"""
+        SELECT level, map_key, place, today, CAST(census_year AS INTEGER) AS y,
+               CAST(population AS DOUBLE) AS v
+        FROM '{(warehouse / "census_population_history.parquet").as_posix()}'
+        ORDER BY census_year, level, map_key, place""")
+    for name, query in [('tehsil_population_2023', pop), ('population_history', history)]:
+        rows = [dict(zip(query.columns, row)) for row in query.fetchall()]
+        if not rows:
+            raise ValueError(f'No rows for {name}')
+        write(out / f'{name}.js', 'DD_' + name.upper(), rows, name.replace('_', ' '))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--warehouse', required=True)
@@ -196,6 +218,8 @@ def main():
     W = pathlib.Path(a.warehouse)
     out = pathlib.Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
+
+    build_population(con, W, out)
 
     # ── the index ───────────────────────────────────────────────────────────
     order_vals = ', '.join("('" + t + "', " + str(i) + ")" for i, t in enumerate(ORDER))
