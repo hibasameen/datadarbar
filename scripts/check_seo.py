@@ -67,6 +67,10 @@ def check():
     assert urls and len(urls) == len(set(urls)), 'Empty or duplicate sitemap'
     assert ORIGIN + '/' in urls, 'Homepage omitted from sitemap'
     downloads = 0
+    # The shared modals open on every page, at any depth, so their site links
+    # have to resolve from all of them.
+    modals = OUTPUT / 'assets/js/modals.js'
+    modal_links = [x for x in Page(modals.read_text()).links if not urlsplit(x).scheme and not x.startswith('#')] if modals.exists() else []
     for url in urls:
         assert url.startswith(ORIGIN + '/'), f'Wrong sitemap host: {url}'
         file = local_file(url)
@@ -84,7 +88,16 @@ def check():
                 target = urljoin(url, link)
                 if urlsplit(target).netloc == urlsplit(ORIGIN).netloc:
                     assert local_file(target).is_file(), f'Broken research-page link: {url} -> {target}'
+            for link in modal_links:
+                target = urljoin(url, link)
+                assert local_file(target).is_file(), f'Broken shared-modal link: {url} -> {target}'
         for obj in objects(p.graphs):
+            if obj.get('@type') == 'Dataset':
+                name = f"{url} ({obj.get('name')})"
+                assert 50 <= len(obj.get('description') or '') <= 5000, f'Dataset description missing or not 50-5000 characters: {name}'
+                assert obj.get('license') and obj.get('creator'), f'Dataset without license or creator: {name}'
+                place = obj.get('spatialCoverage')
+                assert not isinstance(place, dict) or place.get('@type') == 'Place', f'Dataset spatialCoverage must be a Place: {name}'
             if obj.get('@type') == 'DataDownload':
                 target = obj['contentUrl']
                 if urlsplit(target).netloc == urlsplit(ORIGIN).netloc:
