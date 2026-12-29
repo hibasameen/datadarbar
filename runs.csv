@@ -58,9 +58,12 @@ date,started,metric,count
 2026-12-28,2026-12-28T11:47:31Z,calls:search_indicators,5
 2026-12-28,2026-12-28T11:47:31Z,connections:anthropic,2
 2026-12-28,2026-12-28T11:47:31Z,connections:anthropic-claudeai,1
-2026-12-28,2026-12-28T11:47:31Z,connections:codex-mcp-client,14
+2026-12-28,2026-12-28T11:47:31Z,connections:codex-mcp-client,16
 2026-12-28,2026-12-28T11:47:31Z,connections:pluginfast-mcp-directory,1
 2026-12-28,2026-12-28T11:47:31Z,connections:sheet-add-in,1
 2026-12-28,2026-12-28T11:47:31Z,refused:rate,28
-2026-12-28,2026-12-28T11:47:31Z,requests:other,182
-2026-12-28,2026-12-28T11:47:31Z,requests:tools-list,171
+2026-12-28,2026-12-28T11:47:31Z,requests:other,204
+2026-12-28,2026-12-28T11:47:31Z,requests:tools-list,179
+2026-12-29,2026-12-28T11:47:31Z,connections:catalog-health,2
+2026-12-29,2026-12-28T11:47:31Z,requests:other,15
+2026-12-29,2026-12-28T11:47:31Z,requests:tools-list,6

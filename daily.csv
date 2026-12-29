@@ -42,10 +42,13 @@ date,metric,count
 2026-12-28,connections:anthropic,3
 2026-12-28,connections:anthropic-claudeai,1
 2026-12-28,connections:catalog-health,2
-2026-12-28,connections:codex-mcp-client,14
+2026-12-28,connections:codex-mcp-client,16
 2026-12-28,connections:openapps-schema-probe,1
 2026-12-28,connections:pluginfast-mcp-directory,1
 2026-12-28,connections:sheet-add-in,1
 2026-12-28,refused:rate,28
-2026-12-28,requests:other,256
-2026-12-28,requests:tools-list,194
+2026-12-28,requests:other,278
+2026-12-28,requests:tools-list,202
+2026-12-29,connections:catalog-health,2
+2026-12-29,requests:other,15
+2026-12-29,requests:tools-list,6
