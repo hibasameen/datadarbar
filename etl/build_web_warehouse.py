@@ -2505,6 +2505,7 @@ def build(src: Path, district_only: bool = False, schools_only: bool = False,
 
     register_agri_census(register)
     register_district_boundaries(register)
+    register_ucdp_ged(register)
 
     f = OUT / "diaspora_emigrants_district.parquet"
     if f.exists():
@@ -3303,6 +3304,94 @@ def register_district_boundaries(register):
         f"SELECT * FROM '{f.as_posix()}'",
         unit="shapes",
     )
+
+
+def register_ucdp_ged(register):
+    """UCDP GED 26.1 for Pakistan, built by etl/ucdp_ged/build.py from ged261-csv.zip in
+    raw_data/ucdp_ged_26_1. Added with catalog_merge.py ucdp_ged."""
+    source = ("Uppsala Conflict Data Program, UCDP Georeferenced Event Dataset (GED) Global version 26.1 "
+              "(Davies, Pettersson and \u00d6berg 2026; Sundberg and Melander 2013)")
+    common = (
+        "An event is an incident of armed force by an organised actor that killed at least one person at a "
+        "particular place and time, as UCDP reads it from news and other reports. A conflict enters once it "
+        "passes 25 deaths in a year. Ordinary crime, and killings no organised group can be tied to, are "
+        "outside it. Deaths are of everyone killed, fighters and soldiers included, not civilians alone; "
+        "deaths_civilians is the civilian part where the reports say, and deaths_unknown the part nobody "
+        "identified, so civilian deaths are a minimum. They are estimates: quote deaths_best with the "
+        "range from deaths_low to deaths_high. Reporting is thinner before 2007 and from the former tribal "
+        "districts throughout, so a rise can be partly better coverage. ")
+    f = OUT / "conflict_events.parquet"
+    if f.exists():
+        register(
+            "conflict_events",
+            "Every event of organised violence UCDP records in Pakistan, 1989 to 2025: date, place, the two "
+            "sides, and deaths with a low and a high estimate.",
+            common + "9,077 events and 50,685 deaths (best estimate). 8,659 events have a district; the other "
+            "418, with 4,221 deaths, are known only to a province, a border or other loose area, or the country "
+            "(where_prec 4 to 6), or lie between two districts, and their district is blank. The "
+            "district comes from the name UCDP gives (ucdp_adm_2), not from its coordinates. Do not place "
+            "events by latitude and longitude: a few towns are in the wrong spot in UCDP\u2019s file, "
+            "among them Sui, which is in Dera Bugti but plotted in Gwadar some 750 km away, and Mach, in "
+            "Kachhi but plotted in Khuzdar. coord_gap_km measures this; it is over 25 for 105 events. Where "
+            "where_prec is 3 or more the point is the centre of an area, not the place of the event. UCDP files "
+            "Azad Jammu & Kashmir and Gilgit-Baltistan under Pakistan, and events on the other side of the "
+            "Line of Control under India, which are not here. Rows with active_year false belong to a "
+            "year in which that pair of actors stayed under 25 deaths.",
+            {"event_id": "UCDP\u2019s event id", "year": "calendar year",
+             "date_start": "earliest date the event can have happened", "date_end": "latest date",
+             "date_prec": "1 exact day, 2 within 2\u20136 days, 3 the week, 4 the month, 5 over a month",
+             "violence_type": "state-based (a government is one side), non-state (between organised groups), or "
+                              "one-sided (a government or group against civilians)",
+             "conflict": "UCDP\u2019s name for the conflict", "dyad": "the pair of actors",
+             "side_a": "first actor", "side_b": "second actor; Civilians in one-sided violence",
+             "district_code": "PBS 2023 district code; several, separated by spaces, where UCDP\u2019s district "
+                              "covers more than one; blank where the event is not located to a district",
+             "district": "district, or the group of districts",
+             "district_key": "the district on the 147-district frame; blank for Karachi, which that frame splits",
+             "province": "province or area of the district, on the 2023 frame",
+             "ucdp_adm_1": "first-order unit as UCDP names it, FATA included",
+             "ucdp_adm_2": "district or agency as UCDP names it", "place": "UCDP\u2019s name for the place",
+             "where_prec": "1 exact place, 2 within about 25 km, 3 the district, 4 the province, 5 a border, road "
+                           "or other loose area, 6 the country",
+             "latitude": "UCDP\u2019s latitude", "longitude": "UCDP\u2019s longitude",
+             "coord_gap_km": "distance from UCDP\u2019s point to the named district, about; 0 when inside it",
+             "deaths_best": "best estimate of deaths, all sides", "deaths_low": "low estimate",
+             "deaths_high": "high estimate", "deaths_side_a": "deaths on side A, best estimate",
+             "deaths_side_b": "deaths on side B, best estimate",
+             "deaths_civilians": "civilian deaths, best estimate",
+             "deaths_unknown": "deaths of people whose side is not known",
+             "event_clarity": "1 a separate event in the reports, 2 part of a total covering several events",
+             "active_year": "whether the pair of actors passed 25 deaths that year"},
+            source, f"SELECT * FROM '{f.as_posix()}'", unit="events; deaths")
+    f = OUT / "conflict_district_year.parquet"
+    if f.exists():
+        register(
+            "conflict_district_year",
+            "Events of organised violence and the deaths in them, by district and year, 1989 to 2025.",
+            common + "One row for each of 141 units in each of 37 years. A unit is a 2023 district, except where "
+            "UCDP\u2019s district covers several: Karachi (seven), Kohistan (three), Skardu with Shigar and "
+            "Kharmang, Chitral (two), Hunza with Nagar, Kalat with Surab, Loralai with Duki, and Killa Abdullah "
+            "with Chaman. Those rows list every code in district_code; use the figure once, do not repeat it for "
+            "each. Zero means UCDP recorded no event, not that nothing happened. These rows "
+            "do not add up to the country: 418 of 9,077 events and 4,221 of 50,685 deaths cannot be tied to "
+            "a district. The gap is widest in 2009 (1,527 of 7,520 deaths) and 2010 (1,032 of 7,251), so district "
+            "figures for those years are too low; for national totals use conflict_events. Single years "
+            "turn on a few attacks: compare districts over several years. No rates are given; divide by "
+            "census_population_history for the nearest census.",
+            {"district_code": "PBS 2023 district code; several, separated by spaces, for a group of districts",
+             "district": "district, or the group of districts",
+             "district_key": "the district on the 147-district frame; blank for Karachi, which that frame splits",
+             "province": "province or area, on the 2023 frame", "year": "calendar year",
+             "events": "events located to the district", "events_state_based": "with a government as one side",
+             "events_non_state": "between organised groups", "events_one_sided": "against civilians",
+             "deaths_best": "deaths on all sides, best estimate", "deaths_low": "low estimate",
+             "deaths_high": "high estimate", "deaths_state_based": "deaths_best in state-based events",
+             "deaths_non_state": "deaths_best in non-state events",
+             "deaths_one_sided": "deaths_best in one-sided events",
+             "deaths_civilians": "civilians among deaths_best, where identified",
+             "deaths_unknown": "among deaths_best, people whose side is not known"},
+            source + "; district totals by Pakistan Data Atlas", f"SELECT * FROM '{f.as_posix()}'",
+            unit="events; deaths")
 
 
 def finalise_catalog(tables, con):

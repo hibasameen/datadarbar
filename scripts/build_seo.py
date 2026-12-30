@@ -120,6 +120,8 @@ DATASET_NAMES = {
     "ljcp_court_districts": "Pakistan court backlog by district",
     "ljcp_judges_province": "Pakistan judges in post by province",
     "police_crime_annual": "Pakistan reported offences by police force and year",
+    "conflict_events": "Pakistan conflict events, 1989 to 2025 (UCDP)",
+    "conflict_district_year": "Pakistan conflict events and deaths by district and year, 1989 to 2025",
     "police_crime_district": "Pakistan reported offences by district",
     "sindh_crime_annual": "Sindh reported crime by category and year",
     "sindh_fir_daily": "Sindh first information reports, daily running totals",
