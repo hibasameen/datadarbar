@@ -83,3 +83,12 @@ date,metric,count
 2026-12-30,connections:pluginfast-mcp-directory,1
 2026-12-30,requests:other,717
 2026-12-30,requests:tools-list,174
+2026-12-31,calls:list_tables,1
+2026-12-31,calls:query_sql,5
+2026-12-31,connections:apps-atlas-detector,1
+2026-12-31,connections:catalog-health,2
+2026-12-31,connections:codex-mcp-client,10
+2026-12-31,connections:openapps-schema-probe,1
+2026-12-31,connections:sheet-add-in,1
+2026-12-31,requests:other,181
+2026-12-31,requests:tools-list,53
