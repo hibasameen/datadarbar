@@ -87,7 +87,6 @@ def card(href, accent, kind, title, desc, stat, links=()):
 
 # Claude's install link: opens its "Add custom connector" box with the name and address filled in.
 # https://claude.com/docs/connectors/building/directory-vs-custom (connect.html carries the same link)
-ADD_TO_CLAUDE = 'https://claude.ai/directory/pakistan-data-atlas'  # the listing in Claude's directory
 
 
 def group(title, sub, links):
@@ -176,7 +175,7 @@ def main():
               [('datasets/', 'Data catalogue', ''), ('query.html', 'Query with SQL', ''), ('methods.html', 'Methods', '')]),
         # the connector: the same warehouse as tools for an assistant
         group('AI assistance', 'Ask in plain language, with sources',
-              [(ADD_TO_CLAUDE, 'Claude', 'claude-logo.svg'), ('connect.html#chatgpt', 'ChatGPT', 'chatgpt-logo.svg'),
+              [('connect.html#claude', 'Claude', 'claude-logo.svg'), ('connect.html#chatgpt', 'ChatGPT', 'chatgpt-logo.svg'),
                ('connect.html#codex', 'Codex', 'codex-logo.svg')]),
     ])
 
