@@ -13,7 +13,7 @@ APP = ROOT / 'app'
 
 
 def spec(slug):
-    s = (APP / 'topics' / slug / 'index.html').read_text()
+    s = (APP / 'reports' / slug / 'index.html').read_text()
     return json.loads(re.search(r'id="tpSpec">(.*?)</script>', s, re.S)[1])
 
 
@@ -24,7 +24,7 @@ def slugs():
 
 def test_every_homepage_button_has_a_page():
     home = (APP / 'index.html').read_text()
-    linked = set(re.findall(r'href="topics/([a-z]+)/"', home))
+    linked = set(re.findall(r'href="reports/([a-z]+)/"', home))
     assert linked == set(slugs())
 
 
@@ -33,7 +33,7 @@ def test_charts_and_districts_line_up(slug):
     figs = {f['id']: f for f in spec(slug)['figs']}
     for f in figs.values():
         assert all(len(v) == len(f['l']) for v in f['v']) and len(f['v']) == len(f['s']), f['id']
-    path = APP / 'topics' / slug / 'districts.json'
+    path = APP / 'reports' / slug / 'districts.json'
     if not path.exists():
         return
     known = {d['slug'] for d in json.loads((APP / 'data/district_profiles.json').read_text())['districts']}

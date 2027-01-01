@@ -238,7 +238,7 @@ def patch_metadata(file, title, description, path):
 # entry is baked in by that module rather than resolved at runtime.
 
 
-def page(path, title, description, body, extra=None, heading=None):
+def page(path, title, description, body, extra=None, heading=None, here=None, kicker=""):
     target = APP / path.strip("/") / "index.html" if path.endswith("/") else APP / path.strip("/")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(f'''<!DOCTYPE html><html lang="en"><head>
@@ -251,9 +251,9 @@ def page(path, title, description, body, extra=None, heading=None):
 {metadata(f"{title} — {SITE_NAME}", description, path, extra, SHARE_TAGS)}
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-{_shell.header(path, root="/")}
+{_shell.header(here or path, root="/")}
 <main id="main" class="wrap">
-<div class="hero"><h1>{ESC(heading or title)}</h1><p>{ESC(description)}</p></div>
+<div class="hero">{kicker}<h1>{ESC(heading or title)}</h1><p>{ESC(description)}</p></div>
 {body}
 </main>
 {_shell.footer(root="/")}

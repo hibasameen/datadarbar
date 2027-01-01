@@ -725,3 +725,29 @@ def floods():
         dtable=("The 2022 floods by district", ["Peak share under water", "People in flooded areas", "Weeks at 5% or more"], {c: [pc(share[c]), n(M[c][3]), n(M[c][5])] for c in sorted(share, key=lambda c: -share[c])}),
         links=[("/state.html?t=floods", "Charts: floods and reservoirs"), ("/datasets/flood2022-weekly/", "Download: flooded area by week"), ("/datasets/flood2022-district/", "Download: peak by district"), ("/datasets/climate-impacts/", "Download: monsoon losses")],
         source="UNOSAT, from NOAA-20 satellite images, 25 August 2022 to 15 January 2023. These are preliminary analyses, not checked on the ground, and cloud can hide water. They include land that is normally wet. Only the 2022 floods have been mapped by district here.")
+
+
+def head(slug, t):
+    """The one figure a report is listed by, and what it is: (figure, label)."""
+    f = {a: (b, c) for a, b, c in t["facts"]}
+    k = [a for a in f]
+    last = lambda i, j=0: next(x for x in t["figs"] if x["id"] == i)["v"][j][-1]
+    if slug == "population":
+        return n(last("time") / 1e6, 1) + "m", "people, 2023 census"
+    if slug == "courts":
+        return n(last("pend") / 1e6, 2) + "m", "cases pending, end of " + k[0][-4:]
+    if slug == "crime":
+        return n(float(f[k[0]][0].replace(",", "")) / 1e6, 2) + "m", "offences recorded, " + k[0][-4:]
+    if slug == "floods":
+        return f[k[1]][0].replace(" million", "m"), "people in flooded areas, 2022"
+    if slug == "crops":
+        return f[k[0]][0] + "m t", "wheat, " + k[0].split(", ")[1]
+    if slug == "tax":
+        return f[k[0]][0].replace(" trillion", "tn"), "federal tax, " + k[0].split(", ")[1]
+    if slug == "trade":
+        return f[k[0]][0].replace(" billion", "bn"), "exports, " + k[0].split(", ")[1]
+    label = {"literacy": "can read, ages 10 and over, 2023", "work": "in work, ages 10 and over, 2023", "poverty": "poor in several ways, 2019-20",
+             "gdp": "growth, " + k[0][-7:], "industry": "factory output, year to " + k[0][-8:], "inflation": "year to " + k[0][-8:],
+             "rupee": "to the US dollar, " + k[0][-8:], "power": "hours cut a day at worst, " + k[0][-7:]}[slug]
+    v = f[k[0]][0]
+    return ("+" + v if slug == "industry" and v[0] not in "−–" else v), label

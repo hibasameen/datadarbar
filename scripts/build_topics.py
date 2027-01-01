@@ -10,8 +10,8 @@ the source reaches districts, swaps in the one the reader picks.
 The figures come from topic_data.py, read from the warehouse at build time;
 none is typed in. Called by build_seo.py, which supplies the page chrome.
 
-  /topics/<slug>/index.html       the page, with the country's figures
-  /topics/<slug>/districts.json   every district's, fetched on the first pick
+  /reports/<slug>/index.html       the page, with the country's figures
+  /reports/<slug>/districts.json   every district's, fetched on the first pick
 """
 import html
 import json
@@ -40,6 +40,9 @@ TOPICS = [
     ("power", "Power & gas", "Pakistan electricity data: load shedding, generation and gas", "Pakistan electricity and gas data", "state"),
     ("floods", "Floods", "Pakistan flood data: the 2022 floods by district", "Pakistan flood data", "state"),
 ]
+# How the reports are grouped on the homepage and the index
+GROUPS = [("People and places", "places"), ("Economy", "economy"), ("Government and services", "state")]
+EXPLORER = {"places": "Places", "economy": "Economy", "state": "State"}
 PROVINCES = ["Punjab", "Sindh", "Khyber Pakhtunkhwa", "Balochistan", "Islamabad Capital Territory", "Azad Jammu & Kashmir", "Gilgit-Baltistan"]
 
 
@@ -104,10 +107,12 @@ def picker(places, note):
             f'<a id="tpProfile" href="/districts/" hidden>Full district profile</a>' + (f'<p>{E(note)}</p>' if note else "") + "</div>")
 
 
-def topic_page(slug, name, title, heading, section, seo):
-    t = getattr(D, slug)()
+def topic_page(slug, name, title, heading, section, seo, t):
     places = t["places"]
     body = []
+    go = t["links"][0][0]
+    kicker = f'<p class="tp-kind"><a href="/reports/">Reports</a></p>'
+    body.append(f'<p class="tp-go"><a href="{E(go)}">Explore this data in {EXPLORER[section]}</a></p>')
     if places:
         body.append(picker(places, t.get("picknote", "")))
     body.append(f'<dl class="tp-facts" id="tpFacts" aria-live="polite">{facts(t["facts"])}</dl>')
@@ -127,19 +132,20 @@ def topic_page(slug, name, title, heading, section, seo):
         # code order is the builder's: highest first
         body.append(f'<details class="tp-all"><summary>{E(cap)}</summary>'
                     + table(cap, ["District"] + heads, [[f'<a href="/districts/{D.SLUG[c]}/">{E(D.NAME[c])}</a>'] + v for c, v in rows.items()]) + "</details>")
-    others = "".join(f'<li><a href="/topics/{s}/">{E(x)}</a></li>' for s, x, *_ in TOPICS if s != slug)
+    others = "".join(f'<li><a href="/reports/{s}/">{E(x)}</a></li>' for s, x, *_ in TOPICS if s != slug)
     body.append('<h2>More detail and downloads</h2><ul class="tp-links">' + "".join(f'<li><a href="{E(h)}">{E(x)}</a></li>' for h, x in t["links"]) + "</ul>")
     body.append(f'<h2>Source and notes</h2><p class="tp-note">{E(t["source"])}</p>')
     body.append(f'<h2>More Pakistan data</h2><ul class="tp-links">{others}<li><a href="/districts/">District profiles</a></li><li><a href="/datasets/">Data catalogue</a></li></ul>')
     spec = {"figs": t["figs"], "facts": t["facts"], "title": f"{title} — {seo.SITE_NAME}"}
     body.append('<script type="application/json" id="tpSpec">' + json.dumps(spec, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c") + "</script>")
     body.append(f'<script src="{seo.asset("/assets/js/topics.js")}" defer></script>')
-    path = f"/topics/{slug}/"
+    path = f"/reports/{slug}/"
     crumb = [{"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": seo.SITE_NAME, "item": seo.ORIGIN + "/"},
-        {"@type": "ListItem", "position": 2, "name": heading, "item": seo.ORIGIN + path}]}]
-    seo.page(path, title, t["desc"], "\n".join(body), crumb, heading)
-    out = ROOT / "app/topics" / slug / "districts.json"
+        {"@type": "ListItem", "position": 2, "name": "Reports", "item": seo.ORIGIN + "/reports/"},
+        {"@type": "ListItem", "position": 3, "name": heading, "item": seo.ORIGIN + path}]}]
+    seo.page(path, title, t["desc"], "\n".join(body), crumb, heading, here="reports/", kicker=kicker)
+    out = ROOT / "app/reports" / slug / "districts.json"
     if places:
         out.write_text(json.dumps(places, ensure_ascii=False, separators=(",", ":")) + "\n")
     elif out.exists():
@@ -147,7 +153,33 @@ def topic_page(slug, name, title, heading, section, seo):
     return len(places or {})
 
 
+def index_page(data, seo):
+    """/reports/: every report by subject, then the districts."""
+    out = []
+    for label, sec in GROUPS:
+        rows = "".join(
+            f'<li><a href="/reports/{s}/"><b>{E(n)}</b><strong>{E(h[0])}</strong><small>{E(h[1])}</small><span>{E(data[s]["desc"])}</span></a></li>'
+            for s, n, _, _, x in TOPICS if x == sec for h in [D.head(s, data[s])])
+        out.append(f'<section class="rp-group"><h2>{E(label)}</h2><ul class="rp-list">{rows}</ul></section>')
+    groups = ""
+    for p in PROVINCES:
+        ds = sorted((d for d in D.DS if d["province"] == p), key=lambda d: d["name"])
+        groups += f'<details><summary>{E(p)}<small>{len(ds)}</small></summary><ul class="tp-links">' + "".join(f'<li><a href="/districts/{d["slug"]}/">{E(d["name"])}</a></li>' for d in ds) + "</ul></details>"
+    out.append(f'<section class="rp-group" id="districts"><h2>By district</h2><p class="rp-sub">One report for each of Pakistan’s {len(D.DS)} districts, across every subject. <a href="/districts/">See them on a map</a>.</p><div class="rp-prov">{groups}</div></section>')
+    extra = [{"@type": "CollectionPage", "name": "Pakistan data reports", "url": seo.ORIGIN + "/reports/",
+              "hasPart": [{"@type": "WebPage", "name": h, "url": seo.ORIGIN + f"/reports/{s}/"} for s, _, _, h, _ in TOPICS]}]
+    seo.page("/reports/", "Pakistan data reports: the latest figures by subject and district",
+             "The latest official figures on one subject or one district of Pakistan, with charts, tables and sources. To map, filter or combine the data yourself, use Places, Economy or State.",
+             "\n".join(out), extra, "Reports", here="reports/")
+
+
+def load():
+    return {row[0]: getattr(D, row[0])() for row in TOPICS}
+
+
 def build_topics(seo):
+    data = load()
     for row in TOPICS:
-        topic_page(*row, seo)
+        topic_page(*row, seo, data[row[0]])
+    index_page(data, seo)
     return len(TOPICS)

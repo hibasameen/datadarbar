@@ -25,13 +25,13 @@ CHROMES = [
 def cards(index):
     """(accent, svg, title, desc, stat) for each landing card, in page order."""
     out = []
-    for m in re.finditer(r'<article class="lcard" data-accent="(\w+)">(.*?)</article>',
+    for m in re.finditer(r'<a class="ldoor" data-accent="(\w+)"[^>]*>(.*?)</a>',
                          index, re.S):
         body = m.group(2)
         svg = re.search(r'(<svg.*?</svg>)', body, re.S).group(1)
-        title = re.search(r'<h2 class="lcard-title"><a[^>]*>(.*?)</a>', body).group(1)
-        desc = re.search(r'<p class="lcard-desc">(.*?)</p>', body, re.S).group(1)
-        stat = re.search(r'<div class="lcard-stat">(.*?)</div>', body).group(1)
+        title = re.search(r'<span class="ldoor-title">(.*?)</span>', body).group(1)
+        desc = re.search(r'<span class="ldoor-desc">(.*?)</span>', body, re.S).group(1)
+        stat = re.search(r'<span class="ldoor-stat">(.*?)</span>', body).group(1)
         out.append((m.group(1), svg, title, desc, stat))
     if len(out) != 3:
         sys.exit(f'expected 3 landing cards, found {len(out)}')
