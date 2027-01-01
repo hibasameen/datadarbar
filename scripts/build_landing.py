@@ -133,40 +133,38 @@ def main():
         'generated': str(cat['generated']),
     }
 
-    P = 'places.html?lv=district&'
     explorers = '\n'.join([
         card('places.html', 'places', 'Places',
              'Every district and tehsil: people, schooling, work, housing, '
              'health, poverty, crops, climate and the land.',
              f'156 districts · 649 tehsils · {n(f["placesInd"])} indicators',
-             # The general subjects open their topic page (build_topics.py), which
-             # links on to the map or chart. These are the homepage's only links
-             # to those pages, and how search engines reach them from here.
+             # Every button opens its topic page (build_topics.py), which links on
+             # to the map or chart; the card's title opens the explorer itself.
              [('places.html', 'The map'),
               ('topics/population/', 'Population'),
               ('topics/literacy/', 'Literacy'),
-              (P + 'g=employment&i=lfpr', 'Work'),
-              (P + 'g=mpi&i=H', 'Poverty'),
-              (P + 'g=crops&i=crop%7C4%7Cproduction_000t', 'Crops')]),
+              ('topics/work/', 'Work'),
+              ('topics/poverty/', 'Poverty'),
+              ('topics/crops/', 'Crops')]),
         card('finance.html', 'economy', 'Economy',
              'Output and growth since 1951, industry, trade by product and '
              'partner, prices, the rupee, the external balance, mining, crop '
              'prices and emissions.',
              '16 topics · PBS, SBP and other series',
              [('topics/gdp/', 'GDP & growth'),
-              ('finance.html#t=industry', 'Industry'),
+              ('topics/industry/', 'Industry'),
               ('topics/trade/', 'Trade'),
               ('topics/inflation/', 'Inflation'),
-              ('finance.html#t=rupee', 'The rupee')]),
+              ('topics/rupee/', 'The rupee')]),
         card('state.html', 'state', 'State',
              'What the state reports about itself: the budget and tax, courts '
              'and judges, crime, power and gas, floods and reservoirs.',
              f'{f["stateInd"]} charts · {f["stateDs"]} datasets',
-             [('state.html?t=tax', 'Budget & tax'),
-              ('state.html?t=courts', 'Courts'),
-              ('state.html?t=crime', 'Crime'),
-              ('state.html?t=discos', 'Power & gas'),
-              ('state.html?t=floods', 'Floods')]),
+             [('topics/tax/', 'Budget & tax'),
+              ('topics/courts/', 'Courts'),
+              ('topics/crime/', 'Crime'),
+              ('topics/power/', 'Power & gas'),
+              ('topics/floods/', 'Floods')]),
     ])
 
     # The connector: the same warehouse as tools for an assistant. One entry per

@@ -19,6 +19,14 @@ Until this change (27 December 2026) every load was sent, with the extra buckets
 
 ## Topic pages
 
-`scripts/build_topics.py` (run by `build_seo.py`) writes `/topics/population/`, `gdp`, `inflation`, `trade` and `literacy`. Economy's topics share one URL and differ only by `#`, which search engines ignore, so general searches had no page to land on. Figures, charts and tables are read from the warehouse at build time. To add one, write a function that returns title, description, body, tables and heading, and add it to `TOPICS`, then link it from a card in `build_landing.py`. Run `build_landing.py`, `etl/apply_shell.py`, then `build_seo.py`.
+`scripts/build_topics.py` (run by `build_seo.py`) writes one page under `/topics/` for each of the 15 buttons on the homepage cards. Economy's topics share one URL and differ only by `#`, which search engines ignore, so general searches had no page to land on.
+
+- `scripts/topic_data.py` holds one function per topic, which reads the warehouse and returns the sentence, headline figures, charts, map, tables and notes. Nothing is typed in.
+- `app/assets/js/topics.js` draws the charts and handles the district picker and the map. `?d=<district>` opens a page on a district. Every series is also a table in the HTML.
+- `districts.json` beside each page holds its district figures and is fetched on the first pick.
+- No district view: GDP, trade, inflation, the rupee, and tax are only published nationally. Crime has one for Khyber Pakhtunkhwa alone. Power shows the supplying company's figure, and says so.
+- Left out on purpose: change in work between the 2017 and 2023 censuses (different questions), and Labour Force Survey 2020-21 figures (wrong columns until `fix/labour-figures` is merged).
+
+To add one: write the function, add it to `TOPICS`, link it from a card in `build_landing.py`, then run `build_landing.py`, `etl/apply_shell.py` and `build_seo.py`. `tests/test_topics.py` checks the pages.
 
 Baseline, Search Console, 1 October to 30 December 2026, adaad.org property, queries pairing Pakistan with data, statistics, portal, dashboard or atlas: 266 impressions, 0 clicks, average position 60.4. "open data pakistan" 11.5, "pakistan database" 29.7, "data pakistan" 41.8, "pakistan gdp historical data" 64.7.
