@@ -73,3 +73,20 @@ aside p{margin:0}
 .method-toc li{margin:0}
 .method-toc a{display:block;padding:4px 0;font-size:13.5px;color:#145228;text-decoration:none}
 .method-toc a:hover{text-decoration:underline}
+
+/* Topic pages (/topics/): a chart drawn at build time over its own table */
+.tp-fig{background:#fff;border:1px solid var(--slate-200);border-radius:12px;padding:14px 16px;margin-top:18px}
+.tp-fig figcaption{font-size:13px;font-weight:700;color:var(--green-900);margin-bottom:6px}
+.tp-fig svg{display:block;width:100%;height:auto}
+.tp-fig text{font-size:12px;fill:var(--slate-500)}
+.tp-fig .grid{stroke:var(--slate-200)}.tp-fig .zero{stroke:var(--slate-500)}
+.tp-fig rect.s0,.tp-fig circle.s0{fill:var(--green-600)}.tp-fig circle.s1{fill:var(--gold-500)}
+.tp-fig polyline{fill:none;stroke-width:2}.tp-fig polyline.s0{stroke:var(--green-600)}.tp-fig polyline.s1{stroke:var(--gold-500)}
+.tp-key{display:flex;gap:16px;font-size:12.5px;color:var(--slate-700)}
+.tp-key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.tp-key i.s0{background:var(--green-600)}.tp-key i.s1{background:var(--gold-500)}
+.tp-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tp-table tbody th{font-size:12.5px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:600;border-bottom:1px solid var(--slate-100)}
+.tp-links{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;font-weight:600}
+main p.tp-note{font-size:13.5px;color:var(--slate-600);line-height:1.6;max-width:90ch}
+@media(max-width:620px){.tp-fig{overflow-x:auto}.tp-fig svg{min-width:560px}}

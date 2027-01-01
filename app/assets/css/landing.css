@@ -23,7 +23,7 @@
 /* The hero text is narrow for the headline but the lede wants more room, so
    the headline clamp lives on .lhero and the lede resets its own width. */
 .lhero{max-width:none}
-.lhero h1{max-width:34ch;margin:0 auto}
+.lhero h1{max-width:34ch;margin:0 auto;text-wrap:balance}
 
 /* Find a district. The profiles are what search engines send people to, so
    the front door asks for a district before it offers the three explorers.
@@ -86,6 +86,7 @@
 .lshelf-desc{font-size:.78rem;color:var(--muted);line-height:1.45}
 
 
+.lshelf-topics{grid-template-columns:minmax(150px,.8fr) repeat(5,1fr);gap:.9rem 1.2rem}
 @media(max-width:860px){
   .lshelf{grid-template-columns:1fr 1fr}
 }

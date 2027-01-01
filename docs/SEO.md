@@ -16,3 +16,9 @@ After publication, submit https://atlas.adaad.org/sitemap.xml in Search Console.
 - `net-wait-3-8s | over-8s`: navigation start to the first byte of the page.
 
 Until this change (27 December 2026) every load was sent, with the extra buckets `net-dns-cached | fast | ok` and `net-wait-under-1s | 1-3s`. Those stay in the history but no longer grow. The slow buckets keep the same limits, so their counts are comparable across the change. Loads measured are no longer counted, so page views are only a rough base for a share. Reloads and back/forward restores are left out. Two limits: a load whose lookup times out never runs the script, so outright failures are not counted, and time spent before a redirect from another host (the old darbar.adaad.org address) is hidden by the browser.
+
+## Topic pages
+
+`scripts/build_topics.py` (run by `build_seo.py`) writes `/topics/population/`, `gdp`, `inflation`, `trade` and `literacy`. Economy's topics share one URL and differ only by `#`, which search engines ignore, so general searches had no page to land on. Figures, charts and tables are read from the warehouse at build time. To add one, write a function that returns title, description, body, tables and heading, and add it to `TOPICS`; the homepage row follows from that list. Run `build_landing.py`, `etl/apply_shell.py`, then `build_seo.py`.
+
+Baseline, Search Console, 1 October to 30 December 2026, adaad.org property, queries pairing Pakistan with data, statistics, portal, dashboard or atlas: 266 impressions, 0 clicks, average position 60.4. "open data pakistan" 11.5, "pakistan database" 29.7, "data pakistan" 41.8, "pakistan gdp historical data" 64.7.

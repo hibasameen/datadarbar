@@ -182,12 +182,16 @@ def main():
               'Where each figure comes from, and what each source will support'),
     ])
 
+    # One address per general subject: see build_topics.py for why.
+    from build_topics import TOPICS
+    topics = '\n'.join(shelf(f'topics/{s}/', t, d) for s, t, d in TOPICS)
+
     body = f'''<main class="lmain">
   <div class="lwrap">
     <div class="lhero">
-      <h1>Pakistan&rsquo;s official statistics, by place, by sector and by institution</h1>
-      <p class="llede">Census, survey, trade and macroeconomic data from PBS and
-        the State Bank, as maps and charts. Every chart downloads as CSV.</p>
+      <h1>Pakistan data, by place, by sector and by institution</h1>
+      <p class="llede">Official census, survey, trade and macroeconomic statistics from PBS
+        and the State Bank, as maps and charts. Every chart downloads as CSV.</p>
       <form class="lfind" action="districts/" role="search" autocomplete="off">
         <label class="lfind-box"><span class="visually-hidden">Find a district</span>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
@@ -200,6 +204,14 @@ def main():
 
     <div class="lcards">
 {explorers}
+    </div>
+
+    <div class="lshelf lshelf-topics">
+      <div class="lshelf-head">
+        <span class="lshelf-eyebrow">Key figures</span>
+        <span class="lshelf-sub">The latest number and the full series</span>
+      </div>
+{topics}
     </div>
 
     <div class="lshelf">

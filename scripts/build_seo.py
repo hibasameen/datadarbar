@@ -133,7 +133,7 @@ DATASET_NAMES = {
 from issue4.tables import TABLES as _ISSUE4
 DATASET_NAMES.update({t["name"]: t["title"] for t in _ISSUE4})
 BASE_PAGES = {
-    "index.html": ("Pakistan Data Atlas — Pakistan Open Data Portal: Census, Trade & Economy", "Pakistan Data Atlas by Adaad is an open data portal for Pakistan's official census, trade, budget and economic statistics, with maps, a downloadable database and source notes."),
+    "index.html": ("Pakistan Data Atlas: Open Pakistan Data on Census, Economy & Trade", "Free Pakistan data from official sources: population and census, GDP, inflation, trade, budget and district statistics, as maps, charts and downloads. Published by Adaad."),
     "state.html": ("Pakistan Federal Tax Collection & Public Money \u2014 Pakistan Data Atlas", "Pakistan's federal tax collection by head since 1991-92, and what the courts, police and energy regulators publish: load shedding, rooftop solar, gas, oil and gas royalties, the 2022 floods and reservoirs."),
     "places.html": ("Pakistan District Dashboard: Census Panel 1951\u20132023 \u2014 Pakistan Data Atlas", "Dashboard of {places_n} indicators for Pakistan's 156 districts and 649 tehsils: census panel 1951\u20132023, surveys, poverty, agriculture, facilities, climate and satellite data on one map."),
     # trade.html and money.html were their own pages and are redirects now:
@@ -286,6 +286,9 @@ def build():
     # module; it reads the same catalog.json and uses this file's chrome.
     from build_catalogue import build_catalogue
     n_tables = build_catalogue(sys.modules[__name__])
+    # The general subjects people search for, one address each.
+    from build_topics import build_topics
+    n_topics = build_topics(sys.modules[__name__])
     # The dictionary folded into the catalogue's field search. Its old
     # anchors named tables, so they still land on the table's own page.
     (APP / "dictionary.html").write_text(
@@ -332,7 +335,7 @@ def build():
         SubElement(SubElement(sitemap, "url"), "loc").text = ORIGIN + path
     (APP / "sitemap.xml").write_bytes(tostring(sitemap, encoding="utf-8", xml_declaration=True))
     (APP / "robots.txt").write_text(robots_txt())
-    print(f"Built {n_profiles} district profiles, {n_tables} dataset pages and {len(set(paths))} sitemap entries.")
+    print(f"Built {n_profiles} district profiles, {n_tables} dataset pages, {n_topics} topic pages and {len(set(paths))} sitemap entries.")
 
 
 # Crawlers that collect pages for AI training or bulk datasets, kept off the
