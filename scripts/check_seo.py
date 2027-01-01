@@ -84,6 +84,7 @@ def check():
         assert p.canonical == [url], f'Canonical mismatch: {url}: {p.canonical}'
         assert not any('noindex' in r for r in p.robots), f'Production noindex: {url}'
         assert p.graphs, f'Missing structured data: {url}'
+        assert ORIGIN != 'https://atlas.adaad.org' or any('favicon' in x for x in p.links), f'No favicon: {url}'
         is_research = any(part in urlsplit(url).path for part in ['/datasets/', '/districts/', '/topics/', '/elections/'])
         if is_research:
             assert p.h1 == 1, f'Research page needs one heading: {url}'

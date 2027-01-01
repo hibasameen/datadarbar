@@ -120,6 +120,8 @@ DATASET_NAMES = {
     "ljcp_court_districts": "Pakistan court backlog by district",
     "ljcp_judges_province": "Pakistan judges in post by province",
     "police_crime_annual": "Pakistan reported offences by police force and year",
+    "conflict_events": "Pakistan conflict events, 1989 to 2025 (UCDP)",
+    "conflict_district_year": "Pakistan conflict events and deaths by district and year, 1989 to 2025",
     "police_crime_district": "Pakistan reported offences by district",
     "sindh_crime_annual": "Sindh reported crime by category and year",
     "sindh_fir_daily": "Sindh first information reports, daily running totals",
@@ -207,6 +209,10 @@ def metadata(title, description, path, extra=None, tags=""):
 <!-- SEO:END -->'''
 
 
+ICONS = ('<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg"/><link rel="icon" type="image/png" sizes="32x32" '
+         'href="/assets/img/favicon-32.png"/><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"/>')
+
+
 def patch_metadata(file, title, description, path):
     text = file.read_text()
     text = re.sub(r"<!-- SEO:START -->.*?<!-- SEO:END -->\n?", "", text, flags=re.S)
@@ -219,6 +225,10 @@ def patch_metadata(file, title, description, path):
     # gave the old github.io address. Strip whatever a page had and set the
     # same tags the generated pages use.
     text = re.sub(r'<meta\b[^>]*(?:name|property)=["\'](?:og:image(?::width|:height)?|og:type|og:site_name|twitter:card|twitter:image)["\'][^>]*>\s*', "", text, flags=re.I)
+    # Five pages (the AI connector, About, Methods, Privacy, Terms) had no
+    # favicon of their own. Every base page carries the same three tags.
+    text = re.sub(r'<link\b[^>]*rel=["\'](?:icon|apple-touch-icon)["\'][^>]*>\s*', "", text, flags=re.I)
+    text = re.sub(r'(<meta name="viewport"[^>]*>)\s*', lambda m: m[1] + "\n" + ICONS + "\n", text, count=1)
     text = text.replace("</head>", metadata(title, description, path, tags=SHARE_TAGS) + "\n</head>", 1)
     # One copyright line across the three sites; the data is CC BY, so nothing is "all rights reserved".
     text = text.replace("&copy; 2026 Hiba Sameen. All rights reserved.", "&copy; 2026 Hiba Sameen")

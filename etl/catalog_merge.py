@@ -29,7 +29,8 @@ FAMILIES = {"agri_census": W.register_agri_census,
             "econ_census_2023": W.register_econ_census_2023,
             "city_prices": W.register_city_prices,
             "city_wages": W.register_city_wages,
-            "district_boundaries": W.register_district_boundaries}
+            "district_boundaries": W.register_district_boundaries,
+            "ucdp_ged": W.register_ucdp_ged}
 
 
 def main(family):

@@ -448,7 +448,7 @@ def industry():
     est = {c: sum(E[(c, k)] for k in names if (c, k) in E) for c in tot}
     order = sorted([k for k in names if k != "x"], key=lambda k: -F[("PK", k)]) + ["x"]
     mix = lambda c: [[div(F.get((c, k), 0), tot[c]) for k in order]]
-    codes = [c for c in tot if c in BY]
+    codes = sorted(c for c in tot if c in BY)
     manu = {c: F.get((c, "C"), 0) for c in codes}
     ms = {c: div(manu[c], tot[c]) for c in codes}
     rt, rm = ranks({c: tot[c] for c in codes}), ranks(ms)
