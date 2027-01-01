@@ -63,12 +63,25 @@ ART = {
 E = html.escape
 
 
-def door(href, accent, title, desc, stat):
-    """An explorer: a solid block, so a tool never looks like a report."""
-    return (f'      <a class="ldoor" data-accent="{accent}" href="{href}">{ART[accent]}\n'
-            f'        <span class="ldoor-title">{E(title)}</span>\n'
-            f'        <span class="ldoor-desc">{E(desc)}</span>\n'
-            f'        <span class="ldoor-stat">{E(stat)}</span></a>')
+def card(href, accent, title, desc, stat, links=()):
+    """A card is a doorway with named rooms. A reader looking for exports
+    should see "Trade" on the homepage, not have to guess it sits inside
+    Economy - so each card lists the destinations people come for, and the
+    card's title still opens the section as a whole. An <a> cannot hold other
+    links, so the card is an article whose title is the link."""
+    items = ''.join(
+        f'            <li><a href="{E(h)}">{E(t)}</a></li>\n' for h, t in links)
+    return (
+        f'      <article class="lcard" data-accent="{accent}">\n'
+        f'        <a class="lcard-art" href="{href}" tabindex="-1" aria-hidden="true">'
+        f'{ART[accent]}</a>\n'
+        f'        <div class="lcard-body">\n'
+        f'          <h2 class="lcard-title"><a href="{href}">{E(title)}</a></h2>\n'
+        f'          <p class="lcard-desc">{E(desc)}</p>\n'
+        + (f'          <ul class="lcard-links">\n{items}          </ul>\n' if items else '')
+        + f'          <div class="lcard-stat">{E(stat)}</div>\n'
+        f'        </div>\n'
+        f'      </article>')
 
 
 # Claude's install link: opens its "Add custom connector" box with the name and address filled in.
@@ -109,28 +122,40 @@ def main():
         'generated': str(cat['generated']),
     }
 
+    P = 'places.html?lv=district&'
     explorers = '\n'.join([
-        door('places.html', 'places', 'Places', 'Map any indicator by district or tehsil, compare places and go back through the censuses.',
-             f'{n(f["placesInd"])} indicators'),
-        door('finance.html', 'economy', 'Economy', 'Chart output, trade, prices, money and the external balance, by product, partner or year.',
-             '16 topics'),
-        door('state.html', 'state', 'State', 'Chart the budget, tax, courts, crime, power, gas and water, by province, company or court.',
-             f'{f["stateInd"]} charts'),
+        card('places.html', 'places', 'Places',
+             'Every district and tehsil: people, schooling, work, housing, '
+             'health, poverty, crops, climate and the land.',
+             f'156 districts · 649 tehsils · {n(f["placesInd"])} indicators',
+             # Cards open the explorers and nothing else; the reports have their
+             # own page, linked from the header and the line under the cards.
+             [('places.html', 'The map'),
+              (P + 'g=demographics&i=pop_total', 'Population'),
+              (P + 'g=literacy&i=literacy_ratio_all', 'Literacy'),
+              (P + 'g=employment&i=lfpr', 'Work'),
+              (P + 'g=mpi&i=H', 'Poverty'),
+              (P + 'g=crops&i=crop%7C4%7Cproduction_000t', 'Crops')]),
+        card('finance.html', 'economy', 'Economy',
+             'Output and growth since 1951, industry, trade by product and '
+             'partner, prices, the rupee, the external balance, mining, crop '
+             'prices and emissions.',
+             '16 topics · PBS, SBP and other series',
+             [('finance.html#t=structure', 'GDP & growth'),
+              ('finance.html#t=industry', 'Industry'),
+              ('finance.html#t=basket', 'Trade'),
+              ('finance.html#t=prices', 'Prices'),
+              ('finance.html#t=rupee', 'The rupee')]),
+        card('state.html', 'state', 'State',
+             'What the state reports about itself: the budget and tax, courts '
+             'and judges, crime, power and gas, floods and reservoirs.',
+             f'{f["stateInd"]} charts · {f["stateDs"]} datasets',
+             [('state.html?t=tax', 'Budget & tax'),
+              ('state.html?t=courts', 'Courts'),
+              ('state.html?t=crime', 'Crime'),
+              ('state.html?t=discos', 'Power & gas'),
+              ('state.html?t=floods', 'Floods')]),
     ])
-
-    # The reports, listed by the one figure each leads with.
-    from build_topics import GROUPS, TOPICS, load
-    import topic_data
-    data = load()
-    reports = ''
-    for label, sec in GROUPS:
-        rows = ''
-        for slug, name, _, _, x in TOPICS:
-            if x == sec:
-                fig, what = topic_data.head(slug, data[slug])
-                rows += (f'          <li><a href="reports/{slug}/"><span>{E(name)}<small>{E(what)}</small></span>'
-                         f'<strong>{E(fig)}</strong></a></li>\n')
-        reports += f'      <div>\n        <h3>{E(label)}</h3>\n        <ul>\n{rows}        </ul>\n      </div>\n'
 
     body = f'''<main class="lmain">
   <div class="lwrap">
@@ -138,37 +163,25 @@ def main():
       <h1>Pakistan data, by place, by sector and by institution</h1>
       <p class="llede">Official census, survey, trade and macroeconomic statistics from PBS
         and the State Bank, as maps and charts. Every chart downloads as CSV.</p>
-    </div>
-
-    <section class="lsec" aria-labelledby="lreports">
-      <div class="lsec-head"><h2 id="lreports">Reports</h2>
-        <p>The latest figures on one subject or one district, ready to read.</p></div>
-      <div class="lreports">
-{reports}      </div>
-      <div class="ldistrict"><h3>By district</h3>
       <form class="lfind" action="districts/" role="search" autocomplete="off">
         <label class="lfind-box"><span class="visually-hidden">Find a district</span>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
           <input type="search" id="lfind" name="q" placeholder="Find a district: Lahore, Skardu…" aria-label="Find a district" aria-autocomplete="list" aria-controls="lfindList" aria-expanded="false" role="combobox"/>
         </label>
         <ul class="lfind-list" id="lfindList" role="listbox" hidden></ul>
-        
+        <p class="lfind-hint">One profile for each of {len(profiles['districts'])} districts, or <a href="districts/">browse them all</a>.</p>
       </form>
-        <a href="reports/#districts">All {len(profiles['districts'])} districts</a></div>
-    </section>
-
-    <section class="lsec" aria-labelledby="lexplore">
-      <div class="lsec-head"><h2 id="lexplore">Explore the data</h2>
-        <p>Every indicator, to map, chart, filter and download yourself.</p></div>
-      <div class="ldoors">
-{explorers}
-      </div>
-    </section>
-
-    <div class="lmore">
-      <p><b>For analysts</b> <a href="datasets/">Data catalogue</a> <a href="query.html">Query with SQL</a> <a href="methods.html">Methods</a></p>
-      <p><b>In your AI assistant</b> <a href="{ADD_TO_CLAUDE}" target="_blank" rel="noopener">Claude</a> <a href="connect.html#chatgpt">ChatGPT</a> <a href="connect.html#codex">Codex</a></p>
     </div>
+
+    <div class="lcards">
+{explorers}
+    </div>
+
+    <dl class="lmore">
+      <div><dt>Reports</dt><dd><a href="reports/population/">Population</a> <a href="reports/literacy/">Literacy</a> <a href="reports/gdp/">GDP</a> <a href="reports/">All reports</a></dd></div>
+      <div><dt>For analysts</dt><dd><a href="datasets/">Data catalogue</a> <a href="query.html">Query with SQL</a> <a href="methods.html">Methods</a></dd></div>
+      <div><dt>In your AI assistant</dt><dd><a href="{ADD_TO_CLAUDE}" target="_blank" rel="noopener">Claude</a> <a href="connect.html#chatgpt">ChatGPT</a> <a href="connect.html#codex">Codex</a></dd></div>
+    </dl>
 
   </div>
 </main>

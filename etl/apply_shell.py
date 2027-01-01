@@ -24,12 +24,12 @@ APP = pathlib.Path(__file__).resolve().parent.parent / 'app'
 # does not exist yet: it is shown, because the structure is the point, and it is
 # not a link, because a link to nothing is worse than a label.
 NAV = [
-    # Reports are for reading: one page per subject (/reports/) and one per
-    # district (/districts/). The three after it are the interactive explorers.
-    {'href': 'reports/',      'label': 'Reports',   'match': ('reports/', 'districts/')},
     {'href': 'places.html',   'label': 'Places',    'match': ('places.html',)},
     {'href': 'finance.html',  'label': 'Economy',   'match': ('finance.html', 'money.html', 'trade.html', 'economy.html')},
     {'href': 'state.html',    'label': 'State',     'match': ('state.html',)},
+    # Reports are for reading: one page per subject (/reports/) and one per
+    # district (/districts/). The three above are the interactive explorers.
+    {'href': 'reports/',      'label': 'Reports',   'match': ('reports/', 'districts/')},
 ]
 SHELF = [
     # Compare was retired on 29 September 2026: explore.html redirects to

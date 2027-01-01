@@ -22,10 +22,16 @@ def slugs():
     return [t[0] for t in TOPICS]
 
 
-def test_every_homepage_button_has_a_page():
+def test_the_index_lists_every_report():
+    index = (APP / 'reports/index.html').read_text()
+    assert set(re.findall(r'href="/reports/([a-z]+)/"', index)) == set(slugs())
+
+
+def test_homepage_cards_open_explorers_only():
     home = (APP / 'index.html').read_text()
-    linked = set(re.findall(r'href="reports/([a-z]+)/"', home))
-    assert linked == set(slugs())
+    cards = home[home.index('class="lcards"'):home.index('class="lmore"')]
+    hrefs = re.findall(r'href="([^"]+)"', cards)
+    assert hrefs and all(re.match(r'(places|finance|state)\.html', h) for h in hrefs), hrefs
 
 
 @pytest.mark.parametrize('slug', slugs())
