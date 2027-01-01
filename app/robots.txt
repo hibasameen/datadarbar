@@ -21,6 +21,8 @@ User-agent: Bytespider
 User-agent: Amazonbot
 User-agent: meta-externalagent
 User-agent: meta-externalfetcher
+User-agent: meta-webindexer
+User-agent: meta-externalads
 User-agent: FacebookBot
 User-agent: cohere-ai
 User-agent: cohere-training-data-crawler
