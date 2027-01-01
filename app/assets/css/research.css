@@ -77,7 +77,7 @@ aside p{margin:0}
 /* Topic pages (/topics/): a chart drawn at build time over its own table */
 .tp-fig{background:#fff;border:1px solid var(--slate-200);border-radius:12px;padding:14px 16px;margin-top:18px}
 .tp-fig figcaption{font-size:13px;font-weight:700;color:var(--green-900);margin-bottom:6px}
-.tp-fig svg{display:block;width:100%;height:auto}
+.tp-fig>svg{display:block;width:100%;height:auto}
 .tp-fig text{font-size:12px;fill:var(--slate-500)}
 .tp-fig .grid{stroke:var(--slate-200)}.tp-fig .zero{stroke:var(--slate-500)}
 .tp-fig rect.s0,.tp-fig circle.s0{fill:var(--green-600)}.tp-fig circle.s1{fill:var(--gold-500)}
@@ -85,8 +85,14 @@ aside p{margin:0}
 .tp-key{display:flex;gap:16px;font-size:12.5px;color:var(--slate-700)}
 .tp-key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .tp-key i.s0{background:var(--green-600)}.tp-key i.s1{background:var(--gold-500)}
+.tp-map>svg{max-width:640px;margin:8px auto 0}
+.tp-map path{stroke:#fff;stroke-width:.5;stroke-linejoin:round}
+.tp-map a:hover path,.tp-map a:focus path{stroke:var(--green-900);stroke-width:1.2}.tp-map a:focus{outline:none}
+.tp-map path.none{fill:var(--slate-200)}.tp-map path.b0{fill:#d5e8da}.tp-map path.b1{fill:#a3cbae}.tp-map path.b2{fill:#66a67a}.tp-map path.b3{fill:#2f7d4c}.tp-map path.b4{fill:#0c3a1e}
+.tp-key i.none{background:var(--slate-200)}.tp-key i.b0{background:#d5e8da}.tp-key i.b1{background:#a3cbae}.tp-key i.b2{background:#66a67a}.tp-key i.b3{background:#2f7d4c}.tp-key i.b4{background:#0c3a1e}
+.tp-map .tp-key{flex-wrap:wrap;gap:4px 16px}.tp-map .frame{fill:#fff;stroke:var(--slate-300);stroke-width:.6}.tp-map text{font-size:7px;font-weight:700}
 .tp-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tp-table tbody th{font-size:12.5px;text-transform:none;letter-spacing:0;color:var(--ink);font-weight:600;border-bottom:1px solid var(--slate-100)}
 .tp-links{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:14px;font-weight:600}
 main p.tp-note{font-size:13.5px;color:var(--slate-600);line-height:1.6;max-width:90ch}
-@media(max-width:620px){.tp-fig{overflow-x:auto}.tp-fig svg{min-width:560px}}
+@media(max-width:620px){.tp-fig{overflow-x:auto}.tp-fig:not(.tp-map) svg{min-width:560px}}

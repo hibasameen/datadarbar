@@ -142,12 +142,12 @@ def main():
              # The general subjects open their topic page (build_topics.py), which
              # links on to the map or chart. These are the homepage's only links
              # to those pages, and how search engines reach them from here.
-             [('topics/population/', 'Population'),
+             [('places.html', 'The map'),
+              ('topics/population/', 'Population'),
               ('topics/literacy/', 'Literacy'),
               (P + 'g=employment&i=lfpr', 'Work'),
               (P + 'g=mpi&i=H', 'Poverty'),
-              (P + 'g=crops&i=crop%7C4%7Cproduction_000t', 'Crops'),
-              ('districts/', 'District profiles')]),
+              (P + 'g=crops&i=crop%7C4%7Cproduction_000t', 'Crops')]),
         card('finance.html', 'economy', 'Economy',
              'Output and growth since 1951, industry, trade by product and '
              'partner, prices, the rupee, the external balance, mining, crop '

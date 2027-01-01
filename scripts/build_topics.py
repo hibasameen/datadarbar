@@ -10,6 +10,7 @@ Every figure is read from the warehouse at build time; none is typed in.
 Called by build_seo.py, which supplies the page chrome.
 """
 import html
+import json
 import math
 from pathlib import Path
 
@@ -104,6 +105,62 @@ def chart(caption, labels, series, unit="", kind="bar", every=None):
     return f'<figure class="tp-fig"><figcaption>{E(caption)}</figcaption>{key}{"".join(out)}</figure>'
 
 
+def census_districts(**cells):
+    """The 156 profile districts with Census 2023 cells read from the panel,
+    each given as key=(table, indicator, sex). The profiles themselves are not
+    used for values: where a district was split after 2017 they show the whole
+    old district's figure on each part, so they cannot be listed or added."""
+    ds = json.loads((ROOT / "app/data/district_profiles.json").read_text())["districts"]
+    for d in ds:
+        d["values"] = {}
+    by = {d["census_name"]: d for d in ds}
+    by["MALAKAND DISTRICT"] = by["MALAKAND PROTECTED AREA"]  # the one name the tables and the boundaries spell differently
+    for key, (tab, ind, sex) in cells.items():
+        rows = q(f"select district, value from {t('census_panel_2023')} where table_id='{tab}' and unit_type='district' "
+                 f"and locality='all' and sex='{sex}' and indicator='{ind}'")
+        assert len(rows) == 136 and not [n for n, _ in rows if n not in by], f"{key}: districts do not match the profiles"
+        for n, v in rows:
+            by[n]["values"][key] = v
+    return ds
+
+
+_LOC = None
+
+
+def district_map(caption, districts, key, breaks, fmt, unit):
+    """Districts shaded in five steps of one hue, grey where the census has no
+    figure. Each is a link to its profile; its value shows on hover, and the
+    district table on the page carries the same figures."""
+    global _LOC
+    from build_districts import KARACHI, Locator
+    _LOC = _LOC or Locator()
+    by = {d["code"]: d for d in districts}
+
+    def shape(code, path):
+        d = by.get(code)
+        if not d:
+            return ""
+        got = d["values"].get(key)
+        cls = "none" if got is None else f"b{sum(got >= x for x in breaks)}"
+        say = f"{d['name']}: " + ("no census figure" if got is None else fmt(got) + unit)
+        return (f'<a href="/districts/{d["slug"]}/" aria-label="{E(say, quote=True)}"><path class="{cls}" d="{path}">'
+                f"<title>{E(say)}</title></path></a>")
+    kp, kw, kh = _LOC._zoom_paths(_LOC.window(KARACHI[0]), KARACHI, 62)
+    svg = (f'<svg viewBox="0 0 {_LOC.w:.0f} {_LOC.h:.0f}" role="group" aria-label="{E(caption, quote=True)}">'
+           + "".join(shape(c, p) for c, p in _LOC.paths.items())
+           + f'<g transform="translate(4 4)"><rect class="frame" x="-3" y="-3" width="{kw + 6:.0f}" height="{kh + 16:.0f}" rx="4"/>'
+           + f'<svg x="-2.5" y="-2.5" width="{kw + 5:.0f}" height="{kh + 2.5:.0f}" viewBox="-2.5 -2.5 {kw + 5:.0f} {kh + 2.5:.0f}">'
+           + "".join(shape(c, p) for c, p in kp.items()) + "</svg>"
+           + f'<text x="{kw / 2:.0f}" y="{kh + 10:.0f}" text-anchor="middle">Karachi</text></g></svg>')
+    names = [f"Under {breaks[0]:,}"] + [f"{a:,} to {b:,}" for a, b in zip(breaks, breaks[1:])] + [f"{breaks[-1]:,} and over"]
+    key_ = "".join(f'<span><i class="b{i}"></i>{n}</span>' for i, n in enumerate(names)) + '<span><i class="none"></i>No census figure</span>'
+    return f'<figure class="tp-fig tp-map"><figcaption>{E(caption)}</figcaption><p class="tp-key">{key_}</p>{svg}</figure>'
+
+
+def profile_link(d):
+    return f'<a href="/districts/{d["slug"]}/">{E(d["name"])}</a>'
+
+
 def more(slug, links):
     others = "".join(f'<li><a href="/topics/{s}/">{E(n)}</a></li>' for s, n, _ in TOPICS if s != slug)
     return ('<h2>Charts, maps and downloads</h2><ul class="tp-links">'
@@ -131,16 +188,23 @@ def population():
     rows = [[str(y), f"{v:,.0f}", "–" if i == 0 else f"{(v / nat[i - 1][1] - 1) * 100:.1f}%"] for i, (y, v) in enumerate(nat)]
     prows = [[p] + [f"{prov[(p, y)]:,.0f}" for y in (1998, 2017, 2023)] + [f"{prov[(p, 2023)] / last[1] * 100:.1f}%"] for p in ORDER]
     desc = (f"Pakistan’s population was {last[1]:,.0f} in the {last[0]} census, up from {prev[1]:,.0f} in {prev[0]}. "
-            f"Every census since {nat[0][0]}, with provinces.")
+            f"Every census since {nat[0][0]}, with provinces and districts.")
+    ds = census_districts(pop=("1", "POPULATION-2023 / ALL SEXES", "all"),
+                          density=("1", "POPULATION-2023 / POPULATION DENSITY PER SQ.K.M", "all"))
+    have = sorted((d for d in ds if "pop" in d["values"]), key=lambda d: -d["values"]["pop"])
+    assert sum(d["values"]["pop"] for d in have) == last[1], "districts do not add to the national total"
     body = (chart("Population at each census, millions", [y for y, _ in nat], [("Population", [v / 1e6 for _, v in nat])], " million", every=1)
             + table("Population of Pakistan by census", ["Census", "Population", "Change since last census"], list(reversed(rows)))
             + table("Population by province", ["Province", "1998", "2017", "2023", "Share, 2023"], prows)
+            + district_map("People per square kilometre by district, Census 2023", ds, "density", [50, 200, 500, 1000], lambda v: f"{v:,.0f}", " people per sq km")
+            + table("Population by district, Census 2023", ["District", "Population", "People per sq km"],
+                    [[profile_link(d), f"{d['values']['pop']:,.0f}", f"{d['values']['density']:,.0f}"] for d in have])
             + more("population", [("/places.html?lv=district&g=demographics&i=pop_total", "Map every district and tehsil"),
                                   ("/districts/", "Population of each district"),
                                   ("/datasets/census-population-history/", "Download: population by census, 1951 to 2023"),
                                   ("/datasets/census-panel-2023/", "Download: Census 2023 tables")])
             + source("Pakistan Bureau of Statistics, population censuses. The censuses exclude Azad Jammu and Kashmir and "
-                     "Gilgit-Baltistan. Khyber Pakhtunkhwa includes the former Federally Administered Tribal Areas in every year."))
+                     "Gilgit-Baltistan. Khyber Pakhtunkhwa includes the former Federally Administered Tribal Areas in every year. Districts created by a split after 2017 have their own figure here; their profile pages show the old district’s combined figure."))
     return "Pakistan population data: every census, 1951 to 2023", desc, body, ["census_population_history", "census_panel_2023"], "Pakistan population data"
 
 
@@ -225,27 +289,22 @@ def literacy():
         for k in (PROVINCE[p], "Pakistan"):
             got[(k, s, i)] = got.get((k, s, i), 0) + v
     rate = lambda k, s: got[(k, s, "Literate >=10")] / got[(k, s, "Population >=10")] * 100
-    ds = {}
-    for d, p, i, v in q(f"select district, province, indicator, value from {t('district_indicators')} where group_key='literacy' and year='2023' "
-                        "and kind='indicator' and indicator like 'literacy_ratio_%' and value is not null"):
-        ds.setdefault((d, p), {})[i.rsplit("_", 1)[1]] = v
-    order = sorted(ds.items(), key=lambda r: -r[1]["all"])
-    import json
-    slug = {d["name"]: d["slug"] for d in json.loads((ROOT / "app/data/district_profiles.json").read_text())["districts"]}
-    link = lambda n: f'<a href="/districts/{slug[n]}/">{E(n)}</a>' if n in slug else E(n)
+    ds = census_districts(lit=("12", "Literate %", "all"), lit_m=("12", "Literate %", "male"), lit_f=("12", "Literate %", "female"))
+    order = sorted((d for d in ds if "lit" in d["values"]), key=lambda d: -d["values"]["lit"])
     hi, lo = order[0], order[-1]
     desc = (f"Pakistan’s literacy rate was {rate('Pakistan', 'all'):.2f}% in the 2023 census, for people aged 10 and over: {rate('Pakistan', 'male'):.2f}% of males and "
-            f"{rate('Pakistan', 'female'):.2f}% of females. By district it runs from {lo[1]['all']:.0f}% in {lo[0][0]} to {hi[1]['all']:.0f}% in {hi[0][0]}.")
+            f"{rate('Pakistan', 'female'):.2f}% of females. By district it runs from {lo['values']['lit']:.0f}% in {lo['name']} to {hi['values']['lit']:.0f}% in {hi['name']}.")
     body = (table("Literacy rate by province, ages 10 and over, %", ["Province", "All", "Male", "Female"],
                   [[k] + [pct(rate(k, s), 2) for s in ("all", "male", "female")] for k in ["Pakistan"] + ORDER])
+            + district_map("Literacy rate by district, ages 10 and over, %, Census 2023", ds, "lit", [30, 45, 60, 75], lambda v: pct(v, 2), "%")
             + table("Literacy rate by district, ages 10 and over, %", ["District", "All", "Male", "Female"],
-                    [[link(d)] + [pct(v.get(s), 2) for s in ("all", "male", "female")] for (d, _), v in order])
+                    [[profile_link(d)] + [pct(d["values"][k], 2) for k in ("lit", "lit_m", "lit_f")] for d in order])
             + more("literacy", [("/places.html?lv=district&g=literacy&i=literacy_ratio_all", "Map: literacy by district and tehsil"),
                                 ("/datasets/census-panel-2023/", "Download: Census 2023 tables"),
                                 ("/datasets/district-indicators/", "Download: every district indicator")])
             + source(f"Pakistan Bureau of Statistics, Census 2023, table 12. {len(order)} districts have a figure. The census excludes Azad Jammu and "
                      "Kashmir and Gilgit-Baltistan. Household surveys give different national rates, because they ask a sample rather than everyone "
-                     "and were run in other years. Khyber Pakhtunkhwa includes the former tribal areas."))
+                     "and were run in other years. Khyber Pakhtunkhwa includes the former tribal areas. Districts created by a split after 2017 have their own figure here; their profile pages show the old district’s combined figure."))
     return "Pakistan literacy rate: by province and district, Census 2023", desc, body, ["census_panel_2023", "district_indicators"], "Pakistan literacy rate data"
 
 

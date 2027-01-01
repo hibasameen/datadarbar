@@ -19,12 +19,12 @@ class Page(HTMLParser):
         super().__init__()
         self.title, self.description, self.canonical, self.robots = [], [], [], []
         self.links, self.graphs, self.h1 = [], [], 0
-        self.in_title, self.in_ld, self.in_svg, self.buffer = False, False, False, ''
+        self.in_title, self.in_ld, self.in_svg, self.buffer = False, False, 0, ''
         self.feed(text)
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         # An <svg>'s <title> is a mark's tooltip, not the page's title.
-        if tag == 'svg': self.in_svg = True
+        if tag == 'svg': self.in_svg += 1
         if tag == 'title' and not self.in_svg: self.in_title = True
         if tag == 'h1': self.h1 += 1
         if tag == 'meta':
@@ -35,7 +35,7 @@ class Page(HTMLParser):
         if tag in ('img', 'script') and a.get('src'): self.links.append(a['src'])
         if tag == 'script' and a.get('type') == 'application/ld+json': self.in_ld, self.buffer = True, ''
     def handle_endtag(self, tag):
-        if tag == 'svg': self.in_svg = False
+        if tag == 'svg': self.in_svg -= 1
         if tag == 'title': self.in_title = False
         if tag == 'script' and self.in_ld:
             self.graphs.append(json.loads(self.buffer))
