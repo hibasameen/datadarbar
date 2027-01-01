@@ -86,6 +86,8 @@ dl.tp-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr)
 .tp-facts small{display:block;margin-top:2px;font-size:12px;font-weight:500;letter-spacing:0;color:var(--slate-600)}
 .tp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px;align-items:start}
 .tp-grid>div{display:grid;gap:16px;min-width:0}
+.tp-jump{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px;font-size:14px;font-weight:600}.tp-jump a{display:inline-flex;align-items:center;min-height:32px}
+main h2.tp-sec{scroll-margin-top:72px;margin-top:34px}main p.tp-say{margin-top:4px;font-size:15px;line-height:1.55;color:var(--slate-700);max-width:75ch}
 .tp-fig{min-width:0;background:#fff;border:1px solid var(--slate-200);border-radius:12px;padding:14px 16px}
 .tp-fig figcaption{font-size:14px;font-weight:700;color:var(--green-900);line-height:1.35}
 .tp-who{display:block;font-size:12.5px;font-weight:500;color:var(--slate-600)}

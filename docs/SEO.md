@@ -23,13 +23,14 @@ Two kinds of page. A **report** is for reading: one subject (`/reports/<slug>/`)
 
 ## Subject reports
 
-`scripts/build_topics.py` (run by `build_seo.py`) writes one page under `/reports/` for each of the 15 buttons on the homepage cards. Economy's topics share one URL and differ only by `#`, which search engines ignore, so general searches had no page to land on.
+`scripts/build_topics.py` (run by `build_seo.py`) writes one page under `/reports/` for each of 16 subjects. Education holds what was the literacy report; `/reports/literacy/` sends readers on to it (`MOVED`). A long report can be split into headed `sections`. Economy's topics share one URL and differ only by `#`, which search engines ignore, so general searches had no page to land on.
 
 - `scripts/topic_data.py` holds one function per topic, which reads the warehouse and returns the sentence, headline figures, charts, map, tables and notes. Nothing is typed in.
 - `app/assets/js/topics.js` draws the charts and handles the district picker and the map. `?d=<district>` opens a page on a district. Every series is also a table in the HTML.
 - `districts.json` beside each page holds its district figures and is fetched on the first pick.
 - No district view: GDP, trade, inflation, the rupee, and tax are only published nationally. Crime has one for Khyber Pakhtunkhwa alone. Power shows the supplying company's figure, and says so.
-- Left out on purpose: change in work between the 2017 and 2023 censuses (different questions), and Labour Force Survey 2020-21 figures (wrong columns until `fix/labour-figures` is merged).
+- Health: district figures are each province's latest MICS round, so they span 2016-17 to 2020-21, and Islamabad comes from the 2017-18 DHS. The country and province averages weight districts by children under five in the 2023 census; they land within a point of the published Punjab and Sindh figures.
+- Left out on purpose: distance to school in Punjab (school positions too approximate), child vaccination by district (samples too small), change in work between the 2017 and 2023 censuses (different questions), and Labour Force Survey 2020-21 figures (wrong columns until `fix/labour-figures` is merged).
 
 To add one: write the function, add it to `TOPICS`, give it a headline figure in `topic_data.head`, then run `build_landing.py`, `etl/apply_shell.py` and `build_seo.py`. `tests/test_topics.py` checks the pages.
 

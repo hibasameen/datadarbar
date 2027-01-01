@@ -55,7 +55,7 @@ def test_charts_and_districts_line_up(slug):
 
 
 def test_literacy_reproduces_the_published_rates():
-    f = {x['id']: x for x in spec('literacy')['figs']}['time']
+    f = {x['id']: x for x in spec('education')['figs']}['time']
     assert f['v'] == [[54.8, 67.8, 68.0], [32.0, 49.7, 52.8]]
 
 
@@ -67,3 +67,21 @@ def test_divided_districts_show_their_own_census_figures():
     assert total('pop') == 241_499_431
     assert total('literate') == 104_148_094
     assert total('oos') == 25_373_381
+
+
+def test_education_and_health_reproduce_published_figures():
+    f = {x['id']: x for x in spec('education')['figs']}
+    assert f['why']['v'] == [[24.8, 7.7], [31.7, 7.3]]                      # Census 2023, table 12
+    h = {x['id']: x for x in spec('health')['figs']}
+    punjab, sindh = h['nutprov']['v'][0][:2]
+    assert abs(punjab - 31.5) < 1 and abs(sindh - 50) < 1                     # MICS 2017-18 and 2018-19
+    assert abs(h['matprov']['v'][0][1] - 71) < 1
+
+
+def test_moved_reports_send_readers_on():
+    from build_topics import MOVED
+    for old, new in MOVED.items():
+        page = (APP / 'reports' / old / 'index.html').read_text()
+        assert f'url={new}' in page and not (APP / 'reports' / old / 'districts.json').exists()
+        target, _, frag = new.partition('#')
+        assert f'id="{frag}"' in (APP / target.strip('/') / 'index.html').read_text()
