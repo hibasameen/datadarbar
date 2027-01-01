@@ -1,60 +1,60 @@
 district,district_code,province,section,indicator,label,year,value,value_2017,rank,districts_with_value,median_province,median_pakistan,small_sample,shared_with
-Kalat,086,Balochistan,People,pop,Population,2023,550598.0,412058.0,103,130,313271.0,1460080.5,,Kalat; Surab
+Kalat,086,Balochistan,People,pop,Population,2023,271560.0,203565.0,120,136,290830.5,1370099.0,,
 Kalat,086,Balochistan,People,pop_2017,"Population, Census 2017",2017,203565.0,,120,136,235481.5,1216293.0,,
-Kalat,086,Balochistan,People,pop_m,Male population,2023,280259.0,211806.0,103,130,166679.0,740172.0,,Kalat; Surab
-Kalat,086,Balochistan,People,pop_f,Female population,2023,270314.0,200251.0,103,130,146589.0,715230.0,,Kalat; Surab
+Kalat,086,Balochistan,People,pop_m,Male population,2023,138611.0,,122,136,151759.0,702182.5,,
+Kalat,086,Balochistan,People,pop_f,Female population,2023,132942.0,,119,136,138528.5,665160.0,,
 Kalat,086,Balochistan,People,trans,Transgender population,2023,7.0,,116,134,13.0,47.5,,
-Kalat,086,Balochistan,People,growth,Annual growth rate since the previous census (%),2023,4.95,2.93,9,130,2.92,2.46,,Kalat; Surab
-Kalat,086,Balochistan,People,area,Area (km²),2023,8416.0,8416.0,25,130,6831.0,3660.5,,Kalat; Surab
-Kalat,086,Balochistan,People,density,Population density (people per km²),2023,65.42,48.96,107,130,47.07,404.87,,Kalat; Surab
-Kalat,086,Balochistan,People,urban,Urban population (%),2023,14.69,17.57,95,129,19.99,22.99,,Kalat; Surab
-Kalat,086,Balochistan,People,urban_pop,Urban population,2023,80908.0,72393.0,93,120,68234.5,357104.0,,Kalat; Surab
-Kalat,086,Balochistan,People,rural_pop,Rural population,2023,469690.0,339665.0,92,124,261516.0,1001488.0,,Kalat; Surab
-Kalat,086,Balochistan,People,hh_size,Average household size,2023,6.78,7.38,40,130,6.54,6.3,,Kalat; Surab
-Kalat,086,Balochistan,People,sex_ratio,Sex ratio (males per 100 females),2023,103.68,105.77,86,130,109.91,104.985,,Kalat; Surab
+Kalat,086,Balochistan,People,growth,Annual growth rate since the previous census (%),2023,4.93,,13,136,2.89,2.46,,
+Kalat,086,Balochistan,People,area,Area (km²),2023,7654.0,,28,136,5762.5,3601.0,,
+Kalat,086,Balochistan,People,density,Population density (people per km²),2023,35.48,,123,136,47.755,375.78,,
+Kalat,086,Balochistan,People,urban,Urban population (%),2023,16.36,,95,133,20.145,22.82,,
+Kalat,086,Balochistan,People,urban_pop,Urban population,2023,44440.0,,111,124,49402.0,347456.5,,
+Kalat,086,Balochistan,People,rural_pop,Rural population,2023,227120.0,,114,130,244698.5,959027.0,,
+Kalat,086,Balochistan,People,hh_size,Average household size,2023,8.2,,10,136,6.55,6.3,,
+Kalat,086,Balochistan,People,sex_ratio,Sex ratio (males per 100 females),2023,104.26,,82,136,109.74,104.985,,
 Kalat,086,Balochistan,People,under_15,Under 15 (% of population),2023,52.08,,21,136,51.935,43.96,,
 Kalat,086,Balochistan,People,age_15_64,Aged 15–64 (% of population),2023,45.82,,116,136,45.98,53.175,,
 Kalat,086,Balochistan,People,age_60_plus,Aged 60 and over (% of population),2023,3.49,,109,136,3.36,4.67,,
-Kalat,086,Balochistan,Education,lit,"Literacy rate, ages 10 and over (%)",2023,38.59,41.59,97,130,38.38,49.05,,Kalat; Surab
-Kalat,086,Balochistan,Education,lit_f,"Female literacy rate, ages 10 and over (%)",2023,29.49,32.2,87,130,27.95,39.21,,Kalat; Surab
-Kalat,086,Balochistan,Education,lit_m,"Male literacy rate, ages 10 and over (%)",2023,47.41,50.4,102,130,45.86,60.62,,Kalat; Surab
-Kalat,086,Balochistan,Education,literate,"Literate people, ages 10 and over",2023,129416.0,102673.0,104,130,74678.0,522970.5,,Kalat; Surab
-Kalat,086,Balochistan,Education,in_school_g,Girls aged 5–16 in school (%),,29.78,,104,130,29.88,48.74,,Kalat; Surab
-Kalat,086,Balochistan,Education,in_school_b,Boys aged 5–16 in school (%),,45.02,,107,130,41.75,61.225,,Kalat; Surab
-Kalat,086,Balochistan,Education,oos,"Out-of-school children, ages 5–16",,121680.0,,87,130,73649.0,154795.0,,Kalat; Surab
-Kalat,086,Balochistan,Education,oos_g,"Out-of-school girls, ages 5–16",,67583.0,,86,130,36651.0,89443.5,,Kalat; Surab
-Kalat,086,Balochistan,Education,oos_b,"Out-of-school boys, ages 5–16",,54090.0,,84,130,36572.0,73010.5,,Kalat; Surab
-Kalat,086,Balochistan,Education,never_school,"Never attended school, ages 5 and over (%)",2023,63.52,58.63,34,130,65.09,52.11,,Kalat; Surab
-Kalat,086,Balochistan,Education,matric_plus,"Matric or above, ages 5 and over (%)",2023,7.52,7.61,113,130,9.01,14.37,,Kalat; Surab
-Kalat,086,Balochistan,Education,graduate,"Graduates, ages 5 and over (%)",2023,1.16,1.07,113,130,1.56,2.2,,Kalat; Surab
+Kalat,086,Balochistan,Education,lit,"Literacy rate, ages 10 and over (%)",2023,39.7,,97,136,38.015,48.06,,
+Kalat,086,Balochistan,Education,lit_f,"Female literacy rate, ages 10 and over (%)",2023,29.41,,91,136,28.89,38.365,,
+Kalat,086,Balochistan,Education,lit_m,"Male literacy rate, ages 10 and over (%)",2023,49.54,,96,136,46.57,58.935,,
+Kalat,086,Balochistan,Education,literate,"Literate people, ages 10 and over",2023,67857.0,,117,136,70240.5,440008.0,,
+Kalat,086,Balochistan,Education,in_school_g,Girls aged 5–16 in school (%),,36.26,,88,136,30.865,47.765,,
+Kalat,086,Balochistan,Education,in_school_b,Boys aged 5–16 in school (%),,56.03,,84,136,41.665,61.01,,
+Kalat,086,Balochistan,Education,oos,"Out-of-school children, ages 5–16",,52253.0,,118,136,68809.0,145529.5,,
+Kalat,086,Balochistan,Education,oos_g,"Out-of-school girls, ages 5–16",,31092.0,,114,136,33585.0,81440.0,,
+Kalat,086,Balochistan,Education,oos_b,"Out-of-school boys, ages 5–16",,21157.0,,122,136,33444.5,67936.5,,
+Kalat,086,Balochistan,Education,never_school,"Never attended school, ages 5 and over (%)",2023,58.84,,53,136,66.945,52.7,,
+Kalat,086,Balochistan,Education,matric_plus,"Matric or above, ages 5 and over (%)",2023,9.73,,96,136,8.995,14.12,,
+Kalat,086,Balochistan,Education,graduate,"Graduates, ages 5 and over (%)",2023,1.63,,96,136,1.545,2.18,,
 Kalat,086,Balochistan,Education,ner,"Net enrolment rate, ages 5–16 (%)",,47.17,,97,124,48.12,62.025,,Kalat; Surab
 Kalat,086,Balochistan,Education,ner_g,"Net enrolment rate, girls (%)",,31.76,,102,124,37.135,53.06,,Kalat; Surab
 Kalat,086,Balochistan,Education,ner_b,"Net enrolment rate, boys (%)",,60.83,,89,124,57.775,72.41,,Kalat; Surab
 Kalat,086,Balochistan,Education,pslm_lit,"Literacy rate, survey measure (%)",,32.92,,112,124,43.13,50.8,,Kalat; Surab
 Kalat,086,Balochistan,Education,numeracy,Numeracy rate (%),,79.79,,62,124,82.82,79.585,,Kalat; Surab
 Kalat,086,Balochistan,Education,private_school,Pupils in private schools (%),,2.04,,120,124,7.38,20.775,,Kalat; Surab
-Kalat,086,Balochistan,Work,lfpr,"Labour force participation, ages 10 and over (%)",2023,60.2,26.3,23,130,61.28,52.065,,Kalat; Surab
-Kalat,086,Balochistan,Work,lfpr_f,Female labour force participation (%),2023,45.86,7.71,19,130,45.86,30.405,,Kalat; Surab
-Kalat,086,Balochistan,Work,lfpr_m,Male labour force participation (%),2023,74.11,43.77,38,130,74.18,72.5,,Kalat; Surab
-Kalat,086,Balochistan,Work,unemp,Unemployment rate (%),2023,37.09,38.63,28,130,37.09,26.805,,Kalat; Surab
-Kalat,086,Balochistan,Work,unemp_f,Female unemployment rate (%),2023,45.34,29.52,53,130,47.62,42.51,,Kalat; Surab
-Kalat,086,Balochistan,Work,unemp_m,Male unemployment rate (%),2023,32.14,40.14,24,130,31.52,20.975,,Kalat; Surab
-Kalat,086,Balochistan,Work,employed,People in work,2023,127015.0,39849.0,102,130,70853.0,393310.5,,Kalat; Surab
-Kalat,086,Balochistan,Work,paid_emp,Workers who are paid employees (%),2023,10.78,,120,130,12.48,24.19,,Kalat; Surab
-Kalat,086,Balochistan,Work,self_emp,Workers who are self-employed (%),2023,40.37,,77,130,42.98,42.45,,Kalat; Surab
-Kalat,086,Balochistan,Work,unpaid_fam,Unpaid family workers (%),2023,48.85,,15,130,43.46,32.075,,Kalat; Surab
+Kalat,086,Balochistan,Work,lfpr,"Labour force participation, ages 10 and over (%)",2023,55.0,,51,136,61.35,52.22,,
+Kalat,086,Balochistan,Work,lfpr_f,Female labour force participation (%),2023,40.02,,34,136,47.315,31.26,,
+Kalat,086,Balochistan,Work,lfpr_m,Male labour force participation (%),2023,69.3,,97,136,74.18,72.43,,
+Kalat,086,Balochistan,Work,unemp,Unemployment rate (%),2023,38.65,,25,136,37.785,27.23,,
+Kalat,086,Balochistan,Work,unemp_f,Female unemployment rate (%),2023,49.81,,32,136,47.835,42.58,,
+Kalat,086,Balochistan,Work,unemp_m,Male unemployment rate (%),2023,32.48,,28,136,31.575,21.465,,
+Kalat,086,Balochistan,Work,employed,People in work,2023,57671.0,,123,136,69704.0,347289.0,,
+Kalat,086,Balochistan,Work,paid_emp,Workers who are paid employees (%),2023,13.84,,104,136,12.405,23.915,,
+Kalat,086,Balochistan,Work,self_emp,Workers who are self-employed (%),2023,34.22,,105,136,43.08,42.265,,
+Kalat,086,Balochistan,Work,unpaid_fam,Unpaid family workers (%),2023,51.94,,13,136,43.795,32.13,,
 Kalat,086,Balochistan,Work,lfs_lfpr,Labour force participation (%),,35.83,,118,127,38.69,44.55,,Kalat; Surab
 Kalat,086,Balochistan,Work,lfs_unemp,Unemployment rate (%),,18.56,,3,127,4.03,7.56,,Kalat; Surab
 Kalat,086,Balochistan,Work,lfs_agri,Employed in agriculture (%),,30.43,,71,127,33.62,33.52,,Kalat; Surab
 Kalat,086,Balochistan,Work,lfs_manu,Employed in manufacturing (%),,5.76,,102,127,4.46,10.32,,Kalat; Surab
 Kalat,086,Balochistan,Work,lfs_trade,Employed in trade (%),,13.11,,78,127,13.11,14.52,,Kalat; Surab
 Kalat,086,Balochistan,Work,lfs_youth,Youth aged 15–24 in work (%),,28.0,,107,127,30.96,36.33,,Kalat; Surab
-Kalat,086,Balochistan,Work,estab,Business establishments,,9037.0,,104,129,6216.0,39303.0,,Kalat; Surab
-Kalat,086,Balochistan,Work,workforce,People working in establishments,,29394.0,,111,129,26336.0,133410.0,,Kalat; Surab
-Kalat,086,Balochistan,Work,workers_per_est,Workers per establishment,,3.25,,74,129,4.53,3.41,,Kalat; Surab
-Kalat,086,Balochistan,Work,est_manu,Establishments in manufacturing (%),,5.22,,112,129,5.59,8.43,,Kalat; Surab
-Kalat,086,Balochistan,Work,est_trade,Establishments in wholesale and retail trade (%),,38.13,,102,129,48.46,45.43,,Kalat; Surab
-Kalat,086,Balochistan,Work,est_services,Establishments in services (%),,40.41,,17,129,36.59,32.63,,Kalat; Surab
+Kalat,086,Balochistan,Work,estab,Business establishments,,5044,,118,135,5203.5,33551.0,,
+Kalat,086,Balochistan,Work,workforce,People working in establishments,,20709,,120,135,25173.5,126022.0,,
+Kalat,086,Balochistan,Work,workers_per_est,Workers per establishment,,4.11,,47,135,4.385,3.41,,
+Kalat,086,Balochistan,Work,est_manu,Establishments in manufacturing (%),,5.77,,104,135,5.69,8.32,,
+Kalat,086,Balochistan,Work,est_trade,Establishments in wholesale and retail trade (%),,42.21,,84,135,48.51,45.25,,
+Kalat,086,Balochistan,Work,est_services,Establishments in services (%),,44.17,,12,135,36.435,32.63,,
 Kalat,086,Balochistan,Health and children,stunting,Children under 5 stunted (%),,64.3,,11,145,54.2,38.3,,Kalat; Surab
 Kalat,086,Balochistan,Health and children,underweight,Children under 5 underweight (%),,48.3,,18,145,33.5,24.4,,Kalat; Surab
 Kalat,086,Balochistan,Health and children,wasting,Children under 5 wasted (%),,16.5,,22,145,11.3,8.8,,Kalat; Surab

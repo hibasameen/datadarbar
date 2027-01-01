@@ -269,6 +269,9 @@ LOW_N = {
     'lfs25': ('lfs25', 'lfs25_low_n'), 'lfs': ('lfs21', 'lfs21_low_n'),
 }
 
+# Footprints of the districts divided between the 2017 and 2023 censuses.
+DIVIDED = {'008 168 169', '015 170', '086 164', '100 167', '111 165'}
+
 # Court districts are keyed by LJCP's spelling of the name. Matched to PBS's
 # 2023 names after the obvious normalisation; what does not match is left out
 # rather than guessed, and the build prints what it left out.
@@ -400,6 +403,10 @@ def main():
             if note:
                 meta[(g, code)] = note
 
+    # Census 2023 publishes the districts divided since 2017 one by one
+    from split_districts import replace_shared
+    replace_shared(cell, footprint, meta, q, tbl)
+
     low_n = {}       # (group, code) -> True
     for g, (fg, fi) in LOW_N.items():
         for code, v in cell.get((fg, fi, None), {}).items():
@@ -452,10 +459,13 @@ def main():
             if iid in values.get(c, {}):
                 values[c][iid]['caution'] = True
         if y == Y_CENSUS and (g, ind, '2017') in cell:
-            # the earlier census beside the latest, for the same shape
+            # the earlier census beside the latest, for the same shape as
+            # the two censuses drew. A district divided since has its own 2023
+            # figure and only the undivided one for 2017, so it shows no pair.
             prev = cell[(g, ind, '2017')]
+            now_fp, old_fp = footprint.get((g, ind, y), {}), footprint.get((g, ind, '2017'), {})
             for c in values:
-                if iid in values[c] and c in prev:
+                if iid in values[c] and c in prev and (c in now_fp or c not in old_fp or old_fp[c] not in DIVIDED):
                     values[c][iid]['prev'] = prev[c]
 
     # census table 1 and 5: transgender count, 2017 population, age structure
@@ -469,6 +479,9 @@ def main():
             pop17[c] = v
     put('trans', 'Transgender population', 'int', trans, None, '2023')
     put('pop_2017', 'Population, Census 2017', 'int', pop17, None, '2017')
+    for c in values:   # PBS restates 2017 population for the divided districts
+        if 'pop' in values[c] and 'prev' not in values[c]['pop'] and pop17.get(c):
+            values[c]['pop']['prev'] = pop17[c]
     t5 = q(f"""SELECT map_key, indicator, value FROM {tbl('census_panel_2023')}
         WHERE table_id='5' AND unit_type='district' AND locality='all' AND sex='all'""")
     ages = {}
