@@ -29,7 +29,7 @@ def test_the_index_lists_every_report():
 
 def test_homepage_cards_open_explorers_only():
     home = (APP / 'index.html').read_text()
-    cards = home[home.index('class="lcards"'):home.index('class="lmore"')]
+    cards = home[home.index('class="lcards"'):home.index('class="lshelf"')]
     hrefs = re.findall(r'href="([^"]+)"', cards)
     assert hrefs and all(re.match(r'(places|finance|state)\.html', h) for h in hrefs), hrefs
 

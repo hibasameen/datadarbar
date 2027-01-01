@@ -19,7 +19,7 @@ Until this change (27 December 2026) every load was sent, with the extra buckets
 
 ## Reports and explorers
 
-Two kinds of page. A **report** is for reading: one subject (`/reports/<slug>/`) or one district (`/districts/<slug>/`), a fixed set of figures with sources. An **explorer** is for working: Places, Economy and State, where the reader chooses the indicator, years and filters. The homepage cards open explorers only. Reports have their own index at `/reports/`, reached from the header and one line under the cards. Each report links to its explorer. A chart that needs more than a place to choose belongs in an explorer.
+Two kinds of page. A **report** is for reading: one subject (`/reports/<slug>/`) or one district (`/districts/<slug>/`), a fixed set of figures with sources. An **explorer** is for working: Places, Economy and State, where the reader chooses the indicator, years and filters. The homepage cards open explorers only. Reports have their own index at `/reports/`, reached from the header and one bar under the cards. Each report links to its explorer. A chart that needs more than a place to choose belongs in an explorer.
 
 ## Subject reports
 

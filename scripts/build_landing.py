@@ -89,6 +89,17 @@ def card(href, accent, title, desc, stat, links=()):
 ADD_TO_CLAUDE = 'https://claude.ai/directory/pakistan-data-atlas'  # the listing in Claude's directory
 
 
+def shelf(href, title, desc, logo=None):
+    mark = (f'<img src="assets/img/{logo}" alt="" width="18" height="18" '
+            f'style="vertical-align:-4px;margin-right:6px"/>') if logo else ''
+    away = ' target="_blank" rel="noopener"' if href.startswith('https:') else ''
+    return (
+        f'      <a class="lshelf-item" href="{E(href)}"{away}>\n'
+        f'        <span class="lshelf-title">{mark}{E(title)} &rarr;</span>\n'
+        f'        <span class="lshelf-desc">{E(desc)}</span>\n'
+        f'      </a>')
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--app', default='app')
@@ -157,6 +168,27 @@ def main():
               ('state.html?t=floods', 'Floods')]),
     ])
 
+    reports = '\n'.join([
+        shelf('reports/', 'By subject', '15 subjects, each with the latest figures and sources'),
+        shelf('districts/', 'By district', f'{len(profiles["districts"])} districts, one page each'),
+        shelf('reports/literacy/', 'Literacy', 'Men and women, over time and by year of birth'),
+    ])
+    # The connector: the same warehouse as tools for an assistant. One entry per
+    # client, because the install is different in each.
+    assistants = '\n'.join([
+        shelf(ADD_TO_CLAUDE, 'Add to Claude', "Opens the Atlas in Claude's directory",
+              'claude-logo.svg'),
+        shelf('connect.html#chatgpt', 'Add to ChatGPT', 'Copy one address; needs a plan that allows it', 'chatgpt-logo.svg'),
+        shelf('connect.html#codex', 'Add to Codex', 'Copy one command', 'codex-logo.svg'),
+    ])
+    links = '\n'.join([
+        shelf('datasets/', 'Data catalogue',
+              f'{f["tables"]} documented tables, source notes, CSV and Parquet'),
+        shelf('query.html', 'Query with SQL', 'DuckDB in your browser, no signup'),
+        shelf('methods.html', 'Methods',
+              'Where each figure comes from, and what each source will support'),
+    ])
+
     body = f'''<main class="lmain">
   <div class="lwrap">
     <div class="lhero">
@@ -177,11 +209,29 @@ def main():
 {explorers}
     </div>
 
-    <dl class="lmore">
-      <div><dt>Reports</dt><dd><a href="reports/population/">Population</a> <a href="reports/literacy/">Literacy</a> <a href="reports/gdp/">GDP</a> <a href="reports/">All reports</a></dd></div>
-      <div><dt>For analysts</dt><dd><a href="datasets/">Data catalogue</a> <a href="query.html">Query with SQL</a> <a href="methods.html">Methods</a></dd></div>
-      <div><dt>In your AI assistant</dt><dd><a href="{ADD_TO_CLAUDE}" target="_blank" rel="noopener">Claude</a> <a href="connect.html#chatgpt">ChatGPT</a> <a href="connect.html#codex">Codex</a></dd></div>
-    </dl>
+    <div class="lshelf">
+      <div class="lshelf-head">
+        <span class="lshelf-eyebrow">Reports</span>
+        <span class="lshelf-sub">The latest figures, ready to read</span>
+      </div>
+{reports}
+    </div>
+
+    <div class="lshelf">
+      <div class="lshelf-head">
+        <span class="lshelf-eyebrow">For analysts</span>
+        <span class="lshelf-sub">{n(f['rows'])} rows in {f['tables']} tables · release {E(f['generated'])}</span>
+      </div>
+{links}
+    </div>
+
+    <div class="lshelf">
+      <div class="lshelf-head">
+        <span class="lshelf-eyebrow">In your AI assistant</span>
+        <span class="lshelf-sub">Ask the same tables in plain language, with sources</span>
+      </div>
+{assistants}
+    </div>
 
   </div>
 </main>
