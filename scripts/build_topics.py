@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 W = ROOT / "app/data/warehouse"
 E = html.escape
 
-# path, link text, one line for the homepage
+# path, link text, what the page holds
 TOPICS = [
     ("population", "Population", "Every census since 1951, by province and district"),
     ("gdp", "GDP", "Growth by sector since 1951-52"),

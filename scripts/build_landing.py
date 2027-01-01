@@ -139,8 +139,11 @@ def main():
              'Every district and tehsil: people, schooling, work, housing, '
              'health, poverty, crops, climate and the land.',
              f'156 districts · 649 tehsils · {n(f["placesInd"])} indicators',
-             [('places.html', 'The map'),
-              (P + 'g=literacy&i=literacy_ratio_all', 'Literacy'),
+             # The general subjects open their topic page (build_topics.py), which
+             # links on to the map or chart. These are the homepage's only links
+             # to those pages, and how search engines reach them from here.
+             [('topics/population/', 'Population'),
+              ('topics/literacy/', 'Literacy'),
               (P + 'g=employment&i=lfpr', 'Work'),
               (P + 'g=mpi&i=H', 'Poverty'),
               (P + 'g=crops&i=crop%7C4%7Cproduction_000t', 'Crops'),
@@ -150,10 +153,10 @@ def main():
              'partner, prices, the rupee, the external balance, mining, crop '
              'prices and emissions.',
              '16 topics · PBS, SBP and other series',
-             [('finance.html#t=structure', 'GDP & growth'),
+             [('topics/gdp/', 'GDP & growth'),
               ('finance.html#t=industry', 'Industry'),
-              ('finance.html#t=basket', 'Trade'),
-              ('finance.html#t=prices', 'Prices'),
+              ('topics/trade/', 'Trade'),
+              ('topics/inflation/', 'Inflation'),
               ('finance.html#t=rupee', 'The rupee')]),
         card('state.html', 'state', 'State',
              'What the state reports about itself: the budget and tax, courts '
@@ -182,10 +185,6 @@ def main():
               'Where each figure comes from, and what each source will support'),
     ])
 
-    # One address per general subject: see build_topics.py for why.
-    from build_topics import TOPICS
-    topics = '\n'.join(shelf(f'topics/{s}/', t, d) for s, t, d in TOPICS)
-
     body = f'''<main class="lmain">
   <div class="lwrap">
     <div class="lhero">
@@ -204,14 +203,6 @@ def main():
 
     <div class="lcards">
 {explorers}
-    </div>
-
-    <div class="lshelf lshelf-topics">
-      <div class="lshelf-head">
-        <span class="lshelf-eyebrow">Key figures</span>
-        <span class="lshelf-sub">The latest number and the full series</span>
-      </div>
-{topics}
     </div>
 
     <div class="lshelf">

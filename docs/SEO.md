@@ -19,6 +19,6 @@ Until this change (27 December 2026) every load was sent, with the extra buckets
 
 ## Topic pages
 
-`scripts/build_topics.py` (run by `build_seo.py`) writes `/topics/population/`, `gdp`, `inflation`, `trade` and `literacy`. Economy's topics share one URL and differ only by `#`, which search engines ignore, so general searches had no page to land on. Figures, charts and tables are read from the warehouse at build time. To add one, write a function that returns title, description, body, tables and heading, and add it to `TOPICS`; the homepage row follows from that list. Run `build_landing.py`, `etl/apply_shell.py`, then `build_seo.py`.
+`scripts/build_topics.py` (run by `build_seo.py`) writes `/topics/population/`, `gdp`, `inflation`, `trade` and `literacy`. Economy's topics share one URL and differ only by `#`, which search engines ignore, so general searches had no page to land on. Figures, charts and tables are read from the warehouse at build time. To add one, write a function that returns title, description, body, tables and heading, and add it to `TOPICS`, then link it from a card in `build_landing.py`. Run `build_landing.py`, `etl/apply_shell.py`, then `build_seo.py`.
 
 Baseline, Search Console, 1 October to 30 December 2026, adaad.org property, queries pairing Pakistan with data, statistics, portal, dashboard or atlas: 266 impressions, 0 clicks, average position 60.4. "open data pakistan" 11.5, "pakistan database" 29.7, "data pakistan" 41.8, "pakistan gdp historical data" 64.7.
