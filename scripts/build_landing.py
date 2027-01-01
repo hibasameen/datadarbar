@@ -89,15 +89,15 @@ def card(href, accent, title, desc, stat, links=()):
 ADD_TO_CLAUDE = 'https://claude.ai/directory/pakistan-data-atlas'  # the listing in Claude's directory
 
 
-def shelf(href, title, desc, logo=None):
-    mark = (f'<img src="assets/img/{logo}" alt="" width="18" height="18" '
-            f'style="vertical-align:-4px;margin-right:6px"/>') if logo else ''
-    away = ' target="_blank" rel="noopener"' if href.startswith('https:') else ''
-    return (
-        f'      <a class="lshelf-item" href="{E(href)}"{away}>\n'
-        f'        <span class="lshelf-title">{mark}{E(title)} &rarr;</span>\n'
-        f'        <span class="lshelf-desc">{E(desc)}</span>\n'
-        f'      </a>')
+def group(title, sub, links):
+    """One column of the bar under the cards: a heading, a line, its links."""
+    items = ''
+    for href, text, logo in links:
+        mark = f'<img src="assets/img/{logo}" alt="" width="16" height="16"/>' if logo else ''
+        away = ' target="_blank" rel="noopener"' if href.startswith('https:') else ''
+        items += f'          <li><a href="{E(href)}"{away}>{mark}{E(text)}</a></li>\n'
+    return (f'      <div>\n        <h2 class="lshelf-eyebrow">{E(title)}</h2>\n'
+            f'        <p class="lshelf-sub">{E(sub)}</p>\n        <ul>\n{items}        </ul>\n      </div>')
 
 
 def main():
@@ -168,25 +168,15 @@ def main():
               ('state.html?t=floods', 'Floods')]),
     ])
 
-    reports = '\n'.join([
-        shelf('reports/', 'By subject', '15 subjects, each with the latest figures and sources'),
-        shelf('districts/', 'By district', f'{len(profiles["districts"])} districts, one page each'),
-        shelf('reports/literacy/', 'Literacy', 'Men and women, over time and by year of birth'),
-    ])
-    # The connector: the same warehouse as tools for an assistant. One entry per
-    # client, because the install is different in each.
-    assistants = '\n'.join([
-        shelf(ADD_TO_CLAUDE, 'Add to Claude', "Opens the Atlas in Claude's directory",
-              'claude-logo.svg'),
-        shelf('connect.html#chatgpt', 'Add to ChatGPT', 'Copy one address; needs a plan that allows it', 'chatgpt-logo.svg'),
-        shelf('connect.html#codex', 'Add to Codex', 'Copy one command', 'codex-logo.svg'),
-    ])
-    links = '\n'.join([
-        shelf('datasets/', 'Data catalogue',
-              f'{f["tables"]} documented tables, source notes, CSV and Parquet'),
-        shelf('query.html', 'Query with SQL', 'DuckDB in your browser, no signup'),
-        shelf('methods.html', 'Methods',
-              'Where each figure comes from, and what each source will support'),
+    bar = '\n'.join([
+        group('Reports', 'The latest figures, ready to read',
+              [('reports/', 'By subject', ''), ('districts/', 'By district', ''), ('reports/literacy/', 'Literacy', '')]),
+        group('For analysts', f'{n(f["rows"])} rows in {f["tables"]} tables',
+              [('datasets/', 'Data catalogue', ''), ('query.html', 'Query with SQL', ''), ('methods.html', 'Methods', '')]),
+        # the connector: the same warehouse as tools for an assistant
+        group('In your AI assistant', 'Ask in plain language, with sources',
+              [(ADD_TO_CLAUDE, 'Claude', 'claude-logo.svg'), ('connect.html#chatgpt', 'ChatGPT', 'chatgpt-logo.svg'),
+               ('connect.html#codex', 'Codex', 'codex-logo.svg')]),
     ])
 
     body = f'''<main class="lmain">
@@ -210,27 +200,7 @@ def main():
     </div>
 
     <div class="lshelf">
-      <div class="lshelf-head">
-        <span class="lshelf-eyebrow">Reports</span>
-        <span class="lshelf-sub">The latest figures, ready to read</span>
-      </div>
-{reports}
-    </div>
-
-    <div class="lshelf">
-      <div class="lshelf-head">
-        <span class="lshelf-eyebrow">For analysts</span>
-        <span class="lshelf-sub">{n(f['rows'])} rows in {f['tables']} tables · release {E(f['generated'])}</span>
-      </div>
-{links}
-    </div>
-
-    <div class="lshelf">
-      <div class="lshelf-head">
-        <span class="lshelf-eyebrow">In your AI assistant</span>
-        <span class="lshelf-sub">Ask the same tables in plain language, with sources</span>
-      </div>
-{assistants}
+{bar}
     </div>
 
   </div>
