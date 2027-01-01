@@ -171,7 +171,7 @@ def main():
 
     bar = '\n'.join([
         group('Subject reports', 'The latest figures, ready to read',
-              [('reports/', 'All 15 subjects', ''), ('districts/', 'By district', ''), ('reports/literacy/', 'Literacy', '')]),
+              [('reports/population/', 'Population', ''), ('reports/literacy/', 'Literacy', ''), ('reports/', 'All 15 subjects', '')]),
         group('For analysts', f'{n(f["rows"])} rows in {f["tables"]} tables',
               [('datasets/', 'Data catalogue', ''), ('query.html', 'Query with SQL', ''), ('methods.html', 'Methods', '')]),
         # the connector: the same warehouse as tools for an assistant
