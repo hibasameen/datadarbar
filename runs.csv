@@ -124,3 +124,14 @@ date,started,metric,count
 2027-01-01,2026-12-28T11:47:31Z,connections:sheet-add-in,1
 2027-01-01,2026-12-28T11:47:31Z,requests:other,209
 2027-01-01,2026-12-28T11:47:31Z,requests:tools-list,53
+2027-01-01,2027-01-01T08:48:18Z,calls:compare_districts,1
+2027-01-01,2027-01-01T08:48:18Z,calls:query_sql,4
+2027-01-01,2027-01-01T08:48:18Z,connections:anthropic,2
+2027-01-01,2027-01-01T08:48:18Z,connections:anthropic-claudeai,1
+2027-01-01,2027-01-01T08:48:18Z,connections:codex-mcp-client,53
+2027-01-01,2027-01-01T08:48:18Z,connections:engagemiibot,1
+2027-01-01,2027-01-01T08:48:18Z,connections:mcp,1
+2027-01-01,2027-01-01T08:48:18Z,connections:pluginfast-mcp-directory,1
+2027-01-01,2027-01-01T08:48:18Z,refused:rate,35
+2027-01-01,2027-01-01T08:48:18Z,requests:other,534
+2027-01-01,2027-01-01T08:48:18Z,requests:tools-list,245
