@@ -29,7 +29,7 @@ def cards(index):
                          index, re.S):
         body = m.group(2)
         svg = re.search(r'(<svg.*?</svg>)', body, re.S).group(1)
-        title = re.search(r'<h2 class="lcard-title"><a[^>]*>(.*?)</a>', body).group(1)
+        title = re.search(r'<h3 class="lcard-title"><a[^>]*>(.*?)</a>', body).group(1)
         desc = re.search(r'<p class="lcard-desc">(.*?)</p>', body, re.S).group(1)
         stat = re.search(r'<div class="lcard-stat">(.*?)</div>', body).group(1)
         out.append((m.group(1), svg, title, desc, stat))

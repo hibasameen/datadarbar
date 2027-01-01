@@ -46,6 +46,8 @@
 .lfind-hint a{color:var(--green-800)}
 @media(min-width:861px) and (max-height:780px){.lfind{margin-top:.6rem}.lfind-box{height:40px}.lfind-hint{display:none}}
 
+.lhead{font-size:1.12rem;font-weight:800;color:var(--green-900);letter-spacing:-.01em;margin:0 0 .6rem}
+.lcards+.lhead{margin-top:1.5rem}.lhead+.lshelf{margin-top:0}
 .lcards{display:grid;gap:1.1rem;
   grid-template-columns:repeat(auto-fit,minmax(272px,1fr))}
 .lcard{display:flex;flex-direction:column;background:var(--surface);

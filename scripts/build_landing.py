@@ -76,7 +76,7 @@ def card(href, accent, title, desc, stat, links=()):
         f'        <a class="lcard-art" href="{href}" tabindex="-1" aria-hidden="true">'
         f'{ART[accent]}</a>\n'
         f'        <div class="lcard-body">\n'
-        f'          <h2 class="lcard-title"><a href="{href}">{E(title)}</a></h2>\n'
+        f'          <h3 class="lcard-title"><a href="{href}">{E(title)}</a></h3>\n'
         f'          <p class="lcard-desc">{E(desc)}</p>\n'
         + (f'          <ul class="lcard-links">\n{items}          </ul>\n' if items else '')
         + f'          <div class="lcard-stat">{E(stat)}</div>\n'
@@ -96,7 +96,7 @@ def group(title, sub, links):
         mark = f'<img src="assets/img/{logo}" alt="" width="16" height="16"/>' if logo else ''
         away = ' target="_blank" rel="noopener"' if href.startswith('https:') else ''
         items += f'          <li><a href="{E(href)}"{away}>{mark}{E(text)}</a></li>\n'
-    return (f'      <div>\n        <h2 class="lshelf-eyebrow">{E(title)}</h2>\n'
+    return (f'      <div>\n        <h3 class="lshelf-eyebrow">{E(title)}</h3>\n'
             f'        <p class="lshelf-sub">{E(sub)}</p>\n        <ul>\n{items}        </ul>\n      </div>')
 
 
@@ -169,12 +169,12 @@ def main():
     ])
 
     bar = '\n'.join([
-        group('Reports', 'The latest figures, ready to read',
-              [('reports/', 'By subject', ''), ('districts/', 'By district', ''), ('reports/literacy/', 'Literacy', '')]),
+        group('Subject reports', 'The latest figures, ready to read',
+              [('reports/', 'All 15 subjects', ''), ('districts/', 'By district', ''), ('reports/literacy/', 'Literacy', '')]),
         group('For analysts', f'{n(f["rows"])} rows in {f["tables"]} tables',
               [('datasets/', 'Data catalogue', ''), ('query.html', 'Query with SQL', ''), ('methods.html', 'Methods', '')]),
         # the connector: the same warehouse as tools for an assistant
-        group('In your AI assistant', 'Ask in plain language, with sources',
+        group('AI assistance', 'Ask in plain language, with sources',
               [(ADD_TO_CLAUDE, 'Claude', 'claude-logo.svg'), ('connect.html#chatgpt', 'ChatGPT', 'chatgpt-logo.svg'),
                ('connect.html#codex', 'Codex', 'codex-logo.svg')]),
     ])
@@ -195,10 +195,12 @@ def main():
       </form>
     </div>
 
+    <h2 class="lhead">Interact with the data</h2>
     <div class="lcards">
 {explorers}
     </div>
 
+    <h2 class="lhead">Read a report, get the tables or ask an AI assistant</h2>
     <div class="lshelf">
 {bar}
     </div>
