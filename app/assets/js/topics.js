@@ -38,7 +38,7 @@
 
   function plot(box, f, v, names, ref) {
     var W = Math.max(280, box.clientWidth), all = [].concat.apply([], v.concat(ref || [])).filter(function (z) { return z != null; });
-    box.textContent = '';
+    box.textContent = ''; box.style.minHeight = f.kind === 'hbar' ? '0' : '';
     if (!all.length) { box.appendChild(h('p', 'tp-none', 'No figure for this district.')); return; }
     var svg = el('svg', { width: W, role: 'img', 'aria-label': f.cap }), n = f.l.length, S = v.length, t = ticks(Math.min(0, Math.min.apply(0, all)), Math.max.apply(0, all)), lo = t[0], hi = t[t.length - 1];
     function hit(x, y, w, hh, i) {

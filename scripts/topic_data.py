@@ -6,6 +6,7 @@ One function per topic returns a dict:
   figs      the charts: see fig()
   places    {slug: {"k": facts, "f": {fig id: {"v": values, "note": ...}}}}
   map       the shaded district map, or None
+  sections  [(anchor, heading, sentence, [fig id, 'map', or a second map])]; without it the charts run on
   tables    [(caption, headers, rows)] that belong under the charts
   links, source
 
@@ -167,6 +168,7 @@ def population():
 
 
 def literacy():
+    """The literacy half of the education report."""
     rate = {}   # (code or 'PK' or province, year, sex) -> %
     for sx in ("all", "male", "female"):
         lit, pop = census23("12", "Literate >=10", sx), census23("12", "Population >=10", sx)
@@ -266,6 +268,267 @@ def literacy():
                ("/datasets/census-panel-2023/", "Download: Census 2023"), ("/datasets/census-panel-2017/", "Download: Census 2017"), ("/datasets/census-panel-1998/", "Download: Census 1998")],
         source="Pakistan Bureau of Statistics: Census 2023 tables 12 and 13, Census 2017 table 12, and the 1998 District at a Glance tables. The 1998 national rate leaves out the former tribal areas, as PBS’s does. "
                "The censuses exclude Azad Jammu and Kashmir and Gilgit-Baltistan. Household surveys give different national rates because they ask a sample, in other years.")
+
+
+SHARED = "One survey figure for the district before it was divided, shown for each part."
+
+
+def province(c):
+    p = BY[c]["province"]
+    return "Islamabad" if p == "Islamabad Capital Territory" else p
+
+
+def panel(tab, inds, where="locality='all'", sexes=("male", "female")):
+    """{(code or 'PK' or province, column, indicator, sex, locality): value}, country and provinces summed from districts."""
+    out = {}
+    for c, col, ind, sx, loc, v in q(f"""select map_key, coalesce(col_label,''), indicator, sex, locality, value from {t('census_panel_2023')} where table_id='{tab}' and unit_type='district'
+            and {where} and sex in {tuple(sexes) + ('',)} and indicator in {tuple(inds) + ('',)}"""):
+        k = (col.replace("AGE BRACKETS / ", "").replace("EDUCATIONAL ATTAINMENT / ", ""), ind, sx, loc)
+        for who in (c, "PK", province(c)):
+            out[(who,) + k] = out.get((who,) + k, 0) + (v or 0)
+    return out
+
+
+def measures(group, inds):
+    """{indicator: {code: (value, shared?)}} and the same by footprint, for averages that count each survey figure once."""
+    rows = q(f"select map_key, indicator, value from {t('place_indicators')} where level='district' and group_key='{group}' and value is not null")
+    return {i: spread([(mk, v) for mk, k, v in rows if k == i]) for i in inds}, {i: [(mk.split(), v) for mk, k, v in rows if k == i] for i in inds}
+
+
+def weighted(foot, w, keep=lambda c: True):
+    """Average of survey figures, each footprint once, weighted by w[code]."""
+    num = den = 0
+    for cs, v in foot:
+        k = sum(w.get(c) or 0 for c in cs if c in BY and keep(c))
+        num, den = num + v * k, den + k
+    return num / den if den else None
+
+
+def education():
+    L = literacy()
+    SX = ("male", "female")
+    levels = ["Enrolment Primary", "Enrolment Middle", "Enrolment Matric", "Enrolment Intermidiate", "Enrolment Graduation above"]
+    B = panel("13b", levels + ["Population"], "locality in ('all','rural','urban')")
+    enrolled = lambda c, a, s, loc="all": div(sum(B.get((c, a, l, s, loc), 0) for l in levels), B.get((c, a, "Population", s, loc)))
+    both = lambda c, a="5-16": div(sum(B.get((c, a, l, s, "all"), 0) for l in levels for s in SX), sum(B.get((c, a, "Population", s, "all"), 0) for s in SX))
+    ages = ["6-10", "11-13", "14-15"]
+    by_age = lambda c: [[enrolled(c, a, s) for a in ages] for s in SX]
+    places = [("Towns and cities", "urban"), ("Rural areas", "rural")]
+    by_place = lambda c: [[enrolled(c, "5-16", s, loc) for _, loc in places] for s in SX]
+    O = panel("12", ["Never to School (5-16)", "Drop Out (5 - 16)", "Out of School Children (5-16)"] + levels)
+    why = ["Never to School (5-16)", "Drop Out (5 - 16)"]
+    by_why = lambda c: [[div(O.get((c, "", k, s, "all")), B.get((c, "5-16", "Population", s, "all"))) for k in why] for s in SX]
+    pupils = lambda c: [[O.get((c, "", k, s, "all")) for k in levels] for s in SX]
+    oos = lambda c: sum(O.get((c, "", "Out of School Children (5-16)", s, "all"), 0) for s in SX)
+    for s in SX:      # PBS's own split: never went + dropped out = out of school
+        assert abs(sum(O[("PK", "", k, s, "all")] for k in why) - O[("PK", "", "Out of School Children (5-16)", s, "all")]) < 1
+    # highest level reached, adults 25 and over; and matric or more by age
+    adult = ["25 -- 29", "30 -- 34", "35 -- 39", "40 & ABOVE"]
+    bands = ["20 -- 24"] + adult
+    A = panel("13", bands)
+    steps = [("Never went to school", ["NEVER ATTENDED"]), ("Left before finishing primary", ["BELOW PRIMARY"]), ("Primary", ["PRIMARY"]), ("Middle", ["MIDDLE"]), ("Matric", ["MATRIC"]),
+             ("Intermediate", ["INTERMEDIATE"]), ("Degree or higher", ["GRADUATE (2 YEARS)", "GRADUATE (4 YEARS)", "MASTERS", "M.Phil / Ph.D"]), ("Diploma or other", ["DIPLOMA / CERTIFICATE", "OTHERS"])]
+    matric = ["MATRIC", "INTERMEDIATE", "GRADUATE (2 YEARS)", "GRADUATE (4 YEARS)", "MASTERS", "M.Phil / Ph.D"]
+    got = lambda c, cols, bs, s: div(sum(A.get((c, k, b, s, "all"), 0) for k in cols for b in bs), sum(A.get((c, "TOTAL", b, s, "all"), 0) for b in bs))
+    by_level = lambda c: [[got(c, ks, adult, s) for _, ks in steps] for s in SX]
+    by_gen = lambda c: [[got(c, matric, [b], s) for b in reversed(bands)] for s in SX]
+    for s in SX:
+        assert abs(sum(by_level("PK")[SX.index(s)]) - 100) < 0.1, "levels do not add to everyone"
+    kids = {c: sum(B[(c, "5-16", "Population", s, "all")] for s in SX) for c in BY if (c, "5-16", "Population", "male", "all") in B}
+    S, SF = measures("pslmEducation", ["pct_govt_school", "pct_private_school"])
+    kinds = [("Government school", "pct_govt_school"), ("Private school", "pct_private_school")]
+    # Punjab is left out: the layer grades its school positions as approximate, good for the gap between boys and girls and not for a distance
+    dist = {(r, s): v for r, s, v in q(f"select region, sex, median_km from {t('school_distance_stats')} where geography_type='region' and level='middle'")}
+    near = [("Khyber Pakhtunkhwa, settled districts", "KP (settled)"), ("Sindh", "Sindh"), ("Balochistan", "Balochistan"), ("Gilgit-Baltistan", "Gilgit-Baltistan")]
+    codes = [c for c in kids if SLUG[c] in L["places"]]
+    G, Y = {c: enrolled(c, "5-16", "female") for c in codes}, {c: enrolled(c, "5-16", "male") for c in codes}
+    T = {c: both(c) for c in codes}
+    rg, ry = ranks(G), ranks(Y)
+    P = L["places"]
+    for c in codes:
+        p = P[SLUG[c]]
+        r = lambda vs, d=1: [[rnd(x, d) for x in v] for v in vs]
+        p["k"] = [p["k"][0], ["Girls in school, ages 5 to 16", pc(G[c]), rg[c]], ["Boys in school, ages 5 to 16", pc(Y[c]), ry[c]], ["Children out of school", n(oos(c)), "ages 5 to 16"]]
+        rural = B.get((c, "5-16", "Population", "male", "rural")), B.get((c, "5-16", "Population", "male", "urban"))
+        p["f"].update(enrol={"v": r(by_age(c))}, place={"v": r(by_place(c))}, why={"v": r(by_why(c))}, pupils={"v": r(pupils(c), 0)}, level={"v": r(by_level(c))}, gen={"v": r(by_gen(c))})
+        if not all(rural):
+            p["f"]["place"]["note"] = "The census counts this whole district as " + ("urban." if not rural[0] else "rural.")
+        if c in S["pct_govt_school"]:
+            p["f"]["school"] = {"v": [[rnd(S[k][c][0], 1) for _, k in kinds]], **({"note": SHARED} if S["pct_govt_school"][c][1] else {})}
+    figs = {f["id"]: f for f in L["figs"]}
+    lit = figs["time"]["v"]
+    N = {f: v for f, v, _ in L["facts"]}
+    never = [x[0] for x in by_why("PK")]
+    young, old = by_gen("PK")[1][-1], by_gen("PK")[1][0]
+    fem = {p: [L["tables"][0][2][i][j] for j in (1, 2, 3)] for i, p in enumerate(ORDER)}
+    more = [fig("enrol", "Children enrolled in school, by age, 2023", ["6–10", "11–13", "14–15"], SEXES, by_age("PK"), "%", 1, "bar", compare=True),
+            fig("place", "Children enrolled, ages 5 to 16, town and country, 2023", [a for a, _ in places], SEXES, by_place("PK"), "%", 1, "bar", compare=True),
+            fig("why", "Children out of school, share of all aged 5 to 16, 2023", ["Never went", "Dropped out"], SEXES, by_why("PK"), "%", 1, "bar", compare=True),
+            fig("pupils", "Pupils and students at each level, 2023", ["Primary", "Middle", "Matric", "Inter", "Degree"], SEXES, pupils("PK"), "", 0, "bar", note="People of any age who were enrolled when the census was taken."),
+            fig("level", "Highest level reached, adults 25 and over, 2023", [a for a, _ in steps], SEXES, by_level("PK"), "%", 1, "hbar", compare=True),
+            fig("gen", "Adults with matric or more, by age, 2023", [b.replace(" -- ", "–").replace("40 & ABOVE", "40+") for b in reversed(bands)], SEXES, by_gen("PK"), "%", 1, "bar", compare=True),
+            fig("school", "Where pupils go to school, 2019-20", [a for a, _ in kinds], ["Share of pupils"], [[weighted(SF[k], kids) for _, k in kinds]], "%", 1, "hbar", compare=True,
+                note="Pakistan is the average of districts in the four provinces and Islamabad, weighted by children. The rest go to other kinds of school."),
+            fig("dist", "Typical distance to the nearest government middle school", [a for a, _ in near], ["Boys’ school", "Girls’ school"], [[dist[(r, s)] for _, r in near] for s in ("boys", "girls")], " km", 1, "hbar",
+                who="Half of people live nearer than this", note="Straight line, so the walk is longer. Punjab is left out because its school positions are approximate; there, boys’ and girls’ schools are about equally near.")]
+    figs.update({f["id"]: f for f in more})
+    prov = [[p, fem[p][0], fem[p][1], fem[p][2], pc(enrolled(p, "5-16", "male")), pc(enrolled(p, "5-16", "female")), n(oos(p))] for p in ORDER]
+    total = oos("PK")
+    lmap = dict(L["map"])
+    lo, hi = min(codes, key=lambda c: G[c]), max(codes, key=lambda c: G[c])
+    return dict(
+        desc=f"Pakistan’s literacy rate was {N['Literacy, 2023']} in the 2023 census: {N['Male']} of males and {N['Female']} of females. {n(total / 1e6, 1)} million children aged 5 to 16 were out of school. "
+             f"Enrolment, literacy and how far people got, by district.",
+        facts=[["Literacy, ages 10 and over", N["Literacy, 2023"], f"{N['Male']} male, {N['Female']} female"], ["Girls in school, ages 5 to 16", pc(enrolled("PK", "5-16", "female")), ""],
+               ["Boys in school, ages 5 to 16", pc(enrolled("PK", "5-16", "male")), ""], ["Children out of school", n(total / 1e6, 1) + " million", "ages 5 to 16"]],
+        figs=list(figs.values()), places=P,
+        map=dict(cap="Children enrolled in school, ages 5 to 16, 2023", v=T, breaks=[35, 50, 65, 80], dp=1, unit="%"),
+        sections=[
+            ("school", "Children in school", f"Of every 100 girls aged 5 to 16, {never[1]:.0f} had never been to school in 2023, against {never[0]:.0f} of every 100 boys. Girls’ enrolment runs from {G[lo]:.0f}% in {NAME[lo]} to {G[hi]:.0f}% in {NAME[hi]}.",
+             ["enrol", "map", "place", "why", "pupils"]),
+            ("literacy", "Literacy", f"The gap between men and women has narrowed from {lit[0][0] - lit[1][0]:.0f} points in 1998 to {lit[0][-1] - lit[1][-1]:.0f} in 2023, and it is smallest among the young.", ["time", lmap, "cohort", "age"]),
+            ("attainment", "How far people got", f"{young:.0f}% of women aged 20 to 24 have matric or more, against {old:.0f}% of women of 40 and over.", ["level", "gen"]),
+            ("schools", "Schools", "Most pupils go to government schools. In all four areas measured here, the nearest government middle school for girls is further away than the one for boys.", ["school", "dist"])],
+        tables=[("Education by province, 2023", ["Province", "Literacy", "Male", "Female", "Boys in school", "Girls in school", "Children out of school"], prov)],
+        dtable=("Education by district, 2023", ["Literacy", "Male", "Female", "Boys in school", "Girls in school", "Children out of school"],
+                {c: v + [pc(Y[c]), pc(G[c]), n(oos(c))] for c, v in L["dtable"][2].items() if c in Y}),
+        links=[("/places.html?lv=district&g=literacy&i=literacy_ratio_all", "Map: literacy by district and tehsil"), ("/places.html?lv=district&g=censusSchooling&i=in_school_5_16_female", "Map: girls in school"),
+               ("/datasets/census-panel-2023/", "Download: Census 2023"), ("/datasets/census-panel-2017/", "Download: Census 2017"), ("/datasets/census-panel-1998/", "Download: Census 1998"),
+               ("/datasets/census-enrolment-5-16-by-sex/", "Download: enrolment by district"), ("/datasets/schools-pk/", "Download: government schools"), ("/datasets/school-distance-stats/", "Download: distance to school")],
+        source="Pakistan Bureau of Statistics: Census 2023 tables 12 and 13, Census 2017 table 12, the 1998 District at a Glance tables, and the 2019-20 living standards survey for the kind of school. "
+               "Distances: Pakistan Data Atlas, from provincial school lists and WorldPop 2020. The 1998 national literacy rate leaves out the former tribal areas, as PBS’s does. "
+               "Enrolled is the count at each level over all children of that age; about 1 child in 100 is counted neither as enrolled nor as out of school. Census figures exclude Azad Jammu and Kashmir and Gilgit-Baltistan. "
+               "Household surveys give different national rates because they ask a sample, in other years.")
+
+
+MICS_ROUND = {"Punjab": "2017-18", "Sindh": "2018-19", "Khyber Pakhtunkhwa": "2019", "Balochistan": "2019-20", "Azad Jammu & Kashmir": "2020-21", "Gilgit-Baltistan": "2016-17", "Islamabad": "2017-18"}
+
+
+def health():
+    kids = dict(q(f"select map_key, value from {t('census_panel_2023')} where table_id='4' and unit_type='district' and locality='all' and sex='all' and indicator='00 -- 04'"))
+    M, F = {}, {}
+    # Islamabad never had a MICS; it is a reporting area of its own in the 2017-18 Demographic and Health Survey
+    for g, ours, theirs, dhs in [("micsNutrition", ["stunting", "underweight", "wasting"], "dhsNutrition", ["stunting", "underweight", "wasting"]),
+                                 ("micsMaternal", ["anc4", "skilled_attendance", "inst_delivery"], "dhsMaternal", ["anc4", "sba", "facility"]),
+                                 ("micsWomen", ["cpr_any", "mcpr"], "dhsFamilyPlanning", ["cpr_any", "cpr_modern"])]:
+        m, f = measures(g, ours)
+        d, _ = measures(theirs, dhs)
+        for a, b in zip(ours, dhs):
+            assert "128" not in m[a]
+            M[a], F[a] = dict(m[a]), list(f[a])
+            M[a]["128"] = d[b]["128"]
+            F[a].append((["128"], d[b]["128"][0]))
+    nat = {k: weighted(F[k], kids) for k in F}
+    by_prov = lambda k, p: weighted(F[k], kids, lambda c: province(c) == p)
+    nut = [("Stunted: short for their age", "stunting"), ("Underweight", "underweight"), ("Wasted: thin for their height", "wasting")]
+    mat = [("Four or more check-ups in pregnancy", "anc4"), ("Skilled attendant at the birth", "skilled_attendance"), ("Birth in a health facility", "inst_delivery")]
+    plan = [("Any method", "cpr_any"), ("Modern method", "mcpr")]
+    W = {k: dict(q(f"select year, value from {t('wdi_comparators')} where country_code='PAK' and indicator='{i}' and value is not null order by 1"))
+         for k, i in (("mort", "SH.DYN.MORT"), ("life", "SP.DYN.LE00.IN"), ("births", "SP.DYN.TFRT.IN"))}
+    line = lambda id, cap, name, k, dp, note: fig(id, cap, list(W[k]), [name], [list(W[k].values())], "", dp, "line", list(W[k]), note=note)
+    # travel time: one row per footprint, weighted by the people in it
+    cols = [f"{a}_pct_pop_gt{m}" for a in ("wal", "mot") for m in (30, 60, 120)]
+    got = q(f"select p.map_key, h.pop_2020, {', '.join('h.' + c for c in cols)} from (select distinct map_key, source_key from {t('place_indicators')} where level='district' "
+            f"and group_key='healthAccessDistrict') p join {t('health_access_district')} h on h.district_key=p.source_key")
+    assert len(got) == q(f"select count(*) from {t('health_access_district')}")[0][0], "a district's travel time is not on the map"
+    TT = {k: spread([(r[0], r[2 + i]) for r in got]) for i, k in enumerate(cols)}
+    far = lambda k: sum(r[2 + cols.index(k)] * r[1] for r in got) / sum(r[1] for r in got)
+    mins = [30, 60, 120]
+    H, HF = measures("pslmHealth", ["pct_govt_facility", "pct_private_facility", "pct_sought_treatment", "morbidity_rate"])
+    pop = census23("1", "POPULATION-2023 / ALL SEXES")
+    groups = ["Hospital", "Primary care", "Clinic", "Mother and child", "Laboratory and diagnostics", "Traditional medicine"]
+    names = ["Hospitals", "Basic health units, dispensaries and health centres", "Clinics and doctors", "Mother and child centres", "Laboratories", "Traditional medicine"]
+    C = {}
+    for c, g, k in q(f"select district_code, care_group, count(*) from {t('health_facilities_pk')} where in_care_layer group by 1,2"):
+        for who in (c, "PK"):
+            C[(who, g)] = C.get((who, g), 0) + k
+    counts = lambda c: [[C.get((c, g), 0) for g in groups]]
+    kinds = [("Seeing", "Seeing"), ("Hearing", "Hearing"), ("Walking or climbing", "Walking/ Climbing"), ("Remembering or focusing", "Memorization/ Focus"), ("Washing or dressing", "Self care etc"), ("Communicating", "Communication")]
+    D = panel("16", [k for _, k in kinds] + ["Functional limitation", "Population"])
+    limits = lambda c: [[div(D.get((c, "", k, s, "all")), D.get((c, "", "Population", s, "all"))) for _, k in kinds] for s in ("male", "female")]
+    any_ = lambda c: div(sum(D[(c, "", "Functional limitation", s, "all")] for s in ("male", "female")), sum(D[(c, "", "Population", s, "all")] for s in ("male", "female")))
+    ages = ["0-4", "5-9", "10-12", "13-14", "15-24", "25-40", "41-60", ">60"]
+    DA = panel("17", ["Functional limitation", "Population"], sexes=("all",))
+    lim_age = lambda c: [[div(DA.get((c, a, "Functional limitation", "all", "all")), DA.get((c, a, "Population", "all", "all"))) for a in ages]]
+    codes = [c for c in BY if c in M["stunting"] or c in TT["wal_pct_pop_gt60"]]
+    P = places_from(codes)
+    rw = ranks({c: TT["wal_pct_pop_gt60"][c][0] for c in codes if c in TT["wal_pct_pop_gt60"]})
+    for c in codes:
+        p = P[SLUG[c]]
+        when = MICS_ROUND[province(c)]
+        get = lambda k: M[k].get(c, (None, False))
+        if get("stunting")[0] is not None:
+            p["k"] += [["Children under 5 who are stunted", pc(get("stunting")[0]), f"survey of {when}"], ["Births in a health facility", pc(get("inst_delivery")[0]), f"survey of {when}"]]
+        if c in TT["wal_pct_pop_gt60"]:
+            p["k"].append(["Over an hour’s walk from care", pc(TT["wal_pct_pop_gt60"][c][0]), rw[c]])
+        if (c, "", "Population", "male", "all") in D:
+            p["k"].append(["Living with a functional limitation", pc(any_(c)), "2023 census"])
+        for id, items in (("nut", nut), ("mat", mat), ("plan", plan)):
+            v = [rnd(get(k)[0], 1) for _, k in items]
+            if any(x is not None for x in v):
+                src = "Demographic and Health Survey" if c == "128" else "MICS"
+                note = f"{src} {when}." + (" " + SHARED if get(items[0][1])[1] else "")
+                if id == "nut" and v[2] is not None and v[2] > 30:
+                    note += " The wasting figure is far above any other district’s, so treat it with caution."
+                if id == "nut" and province(c) == "Balochistan" and v[0] < 15:
+                    note += " The stunting figure is far below every neighbouring district’s, so treat it with caution."
+                p["f"][id] = {"v": [v], "note": note}
+        if c in TT["wal_pct_pop_gt60"]:
+            p["f"]["far"] = {"v": [[TT[f"{a}_pct_pop_gt{m}"][c][0] for m in mins] for a in ("wal", "mot")]}
+            if TT["wal_pct_pop_gt60"][c][1]:
+                p["f"]["far"]["note"] = "One figure for the district before it was divided, shown for each part."
+        p["f"]["fac"] = {"v": counts(c)}
+        if c in H["pct_govt_facility"]:
+            p["f"]["where"] = {"v": [[rnd(H[k][c][0], 1) for k in ("pct_govt_facility", "pct_private_facility")]], **({"note": SHARED} if H["pct_govt_facility"][c][1] else {})}
+        if (c, "", "Population", "male", "all") in D:
+            p["f"]["limit"] = {"v": [[rnd(x, 1) for x in s] for s in limits(c)]}
+            p["f"]["limage"] = {"v": [[rnd(x, 1) for x in s] for s in lim_age(c)]}
+    six = ["Punjab", "Sindh", "Khyber Pakhtunkhwa", "Balochistan", "Islamabad"]
+    lab = [f"{p}, {MICS_ROUND[p]}" for p in six]
+    y = {k: max(W[k]) for k in W}
+    st = {c: v[0] for c, v in M["stunting"].items()}
+    avg = "Pakistan is the average of the districts surveyed in the four provinces and Islamabad between 2017 and 2020, weighted by children under five."
+    walk = {c: v[0] for c, v in TT["wal_pct_pop_gt60"].items()}
+    dist_rows = [c for c in codes if c in st]
+    return dict(
+        desc=f"{n(W['mort'][y['mort']], 0)} of every 1,000 children born in Pakistan die before they are five ({y['mort']}), and about {nat['stunting']:.0f}% of under-fives are stunted. Nutrition, births, access to care and disability, by district.",
+        facts=[["Deaths before age five", n(W["mort"][y["mort"]], 0), f"per 1,000 births, {y['mort']}"], ["Life expectancy", n(W["life"][y["life"]], 1) + " years", str(y["life"])],
+               ["Children under 5 who are stunted", pc(nat["stunting"], 0), "surveys of 2017 to 2020"], ["Births in a health facility", pc(nat["inst_delivery"], 0), "surveys of 2017 to 2020"]],
+        figs=[line("mort", "Deaths before age five, per 1,000 births", "Deaths per 1,000 births", "mort", 0, "United Nations estimate. National only."),
+              line("life", "Life expectancy at birth, years", "Years", "life", 1, "United Nations estimate. National only. The dips are the 1971 war, the 2005 earthquake and Covid-19."),
+              fig("nut", "Children under five who are malnourished", [a for a, _ in nut], ["Share of children"], [[nat[k] for _, k in nut]], "%", 1, "hbar", compare=True, note=avg),
+              fig("nutprov", "Children under five who are stunted, by province", lab, ["Share of children"], [[by_prov("stunting", p) for p in six]], "%", 1, "hbar", who="Year of each survey beside the name"),
+              fig("mat", "Care in pregnancy and at birth, share of births", [a for a, _ in mat], ["Share of births"], [[nat[k] for _, k in mat]], "%", 1, "hbar", compare=True, note=avg),
+              fig("matprov", "Births in a health facility, by province", lab, ["Share of births"], [[by_prov("inst_delivery", p) for p in six]], "%", 1, "hbar", who="Year of each survey beside the name"),
+              fig("plan", "Married women using contraception", [a for a, _ in plan], ["Share of women"], [[nat[k] for _, k in plan]], "%", 1, "hbar", compare=True, note=avg),
+              line("births", "Births per woman", "Births per woman", "births", 1, "United Nations estimate. National only."),
+              fig("far", "People living far from a hospital or clinic", ["Over 30 minutes", "Over 1 hour", "Over 2 hours"], ["On foot", "By car or motorbike"], [[far(f"{a}_pct_pop_gt{m}") for m in mins] for a in ("wal", "mot")], "%", 1, "bar", compare=True,
+                  note="Modelled from roads, land and the facilities on OpenStreetMap and Google Maps. It shows how near a building is, not whether it is staffed."),
+              fig("where", "Where people went when ill, 2019-20", ["Government", "Private"], ["Share of those treated"], [[weighted(HF[k], pop) for k in ("pct_govt_facility", "pct_private_facility")]], "%", 1, "hbar", compare=True,
+                  note="Pakistan is the average of districts in the four provinces and Islamabad, weighted by population. The rest went elsewhere."),
+              fig("fac", "Mapped health facilities, 2017", names, ["Facilities"], counts("PK"), "", 0, "hbar",
+                  note="A 2017 list by ALHASAN Systems, public and private. It is not complete: official counts of basic health units and dispensaries are higher."),
+              fig("limit", "People with a functional limitation, by kind, 2023", [a for a, _ in kinds], SEXES, limits("PK"), "%", 1, "hbar", compare=True, note="A person can have more than one."),
+              fig("limage", "People with any functional limitation, by age, 2023", [a.replace("-", "–").replace(">60", "60+") for a in ages], ["Share of people"], lim_age("PK"), "%", 1, "bar", compare=True)],
+        places=P, map=dict(cap="Children under five who are stunted, latest survey", v=st, breaks=[25, 35, 45, 55], dp=1, unit="%"),
+        sections=[
+            ("survival", "Survival", f"Deaths before age five have fallen from {n(W['mort'][1990], 0)} per 1,000 births in 1990 to {n(W['mort'][y['mort']], 0)} in {y['mort']}. Life expectancy has risen from {n(W['life'][1990], 0)} to {n(W['life'][y['life']], 0)} years.", ["mort", "life"]),
+            ("nutrition", "Children’s nutrition", f"Stunting means a child has been short of food, or often ill, for a long time. It affects about {by_prov('stunting', 'Punjab'):.0f}% of under-fives in Punjab and {by_prov('stunting', 'Balochistan'):.0f}% in Balochistan, and {sum(v > 50 for v in st.values())} of the {len(st)} districts have more than half.", ["nut", "map", "nutprov"]),
+            ("births", "Mothers and births", f"About {nat['inst_delivery']:.0f}% of births are in a health facility, from {by_prov('inst_delivery', 'Balochistan'):.0f}% in Balochistan to {by_prov('inst_delivery', 'Islamabad'):.0f}% in Islamabad.", ["mat", "matprov", "plan", "births"]),
+            ("care", "Reaching care", f"{far('wal_pct_pop_gt60'):.0f}% of people live more than an hour’s walk from a mapped hospital or clinic. With a car or motorbike it is {far('mot_pct_pop_gt60'):.0f}%.",
+             ["far", dict(cap="People more than an hour’s walk from care", v=walk, breaks=[20, 40, 60, 80], dp=0, unit="%"), "where", "fac"]),
+            ("disability", "Disability", f"{any_('PK'):.1f}% of people told the 2023 census they had difficulty with at least one everyday function.", ["limit", "limage"])],
+        tables=[("Mothers and children by province", ["Province", "Survey", "Stunted", "Wasted", "Births in a facility", "Skilled attendant", "Contraception"],
+                 [[p, MICS_ROUND[p]] + [pc(by_prov(k, p)) for k in ("stunting", "wasting", "inst_delivery", "skilled_attendance", "cpr_any")] for p in six])],
+        dtable=("Health by district", ["Survey", "Stunted", "Births in a facility", "Over an hour’s walk from care"],
+                {c: [MICS_ROUND[province(c)], pc(st[c]), pc(M["inst_delivery"].get(c, (None,))[0]), pc(walk.get(c))] for c in sorted(dist_rows, key=lambda c: -st[c])}),
+        links=[("/places.html?lv=district&g=micsNutrition&i=stunting", "Map: stunting and other health measures"), ("/places.html?lv=district&g=healthAccessDistrict&i=wal_popw_median", "Map: travel time to care"),
+               ("/datasets/place-indicators/", "Download: survey figures by district"), ("/datasets/health-access-district/", "Download: travel time by district"), ("/datasets/health-facilities-pk/", "Download: health facilities"),
+               ("/datasets/census-panel-2023/", "Download: Census 2023, disability")],
+        source="District survey figures: Multiple Indicator Cluster Surveys by the provincial statistics bureaus and UNICEF, each province’s latest round with district results (Gilgit-Baltistan 2016-17 to Azad Jammu and Kashmir 2020-21); "
+               "Islamabad from the 2017-18 Demographic and Health Survey. The rounds are up to four years apart, so compare districts within a province before comparing across. They are survey estimates: read small differences as ties. "
+               "Treatment when ill: Pakistan Bureau of Statistics, living standards survey 2019-20. Travel time: Malaria Atlas Project and WorldPop 2020. Disability: Census 2023, tables 16 and 17. National lines: World Bank, World Development Indicators. "
+               "Child vaccination is left out because the surveys held here are too small to give it by district.")
 
 
 def work():
@@ -746,7 +1009,7 @@ def head(slug, t):
         return f[k[0]][0].replace(" trillion", "tn"), "federal tax, " + k[0].split(", ")[1]
     if slug == "trade":
         return f[k[0]][0].replace(" billion", "bn"), "exports, " + k[0].split(", ")[1]
-    label = {"literacy": "can read, ages 10 and over, 2023", "work": "in work, ages 10 and over, 2023", "poverty": "poor in several ways, 2019-20",
+    label = {"education": "can read, ages 10 and over, 2023", "health": "deaths before age five per 1,000 births", "work": "in work, ages 10 and over, 2023", "poverty": "poor in several ways, 2019-20",
              "gdp": "growth, " + k[0][-7:], "industry": "factory output, year to " + k[0][-8:], "inflation": "year to " + k[0][-8:],
              "rupee": "to the US dollar, " + k[0][-8:], "power": "hours cut a day at worst, " + k[0][-7:]}[slug]
     v = f[k[0]][0]

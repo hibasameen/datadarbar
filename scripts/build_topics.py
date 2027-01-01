@@ -25,7 +25,8 @@ E = html.escape
 # slug (= function in topic_data), link text, page title, heading, explorer that lights up
 TOPICS = [
     ("population", "Population", "Pakistan population data: every census since 1951, by district", "Pakistan population data", "places"),
-    ("literacy", "Literacy", "Pakistan literacy rate by district, sex and year of birth", "Pakistan literacy rate data", "places"),
+    ("education", "Education", "Pakistan education data: literacy rate and school enrolment by district", "Pakistan education and literacy data", "places"),
+    ("health", "Health", "Pakistan health data: stunting, births and access to care by district", "Pakistan health data", "places"),
     ("work", "Work", "Pakistan employment data: men and women in work, by district", "Pakistan employment data", "places"),
     ("poverty", "Poverty", "Pakistan poverty data: multidimensional poverty by district", "Pakistan poverty data", "places"),
     ("crops", "Crops", "Pakistan crop data: wheat, rice, cotton, sugarcane and maize by district", "Pakistan crop production data", "places"),
@@ -40,6 +41,8 @@ TOPICS = [
     ("power", "Power & gas", "Pakistan electricity data: load shedding, generation and gas", "Pakistan electricity and gas data", "state"),
     ("floods", "Floods", "Pakistan flood data: the 2022 floods by district", "Pakistan flood data", "state"),
 ]
+# Reports that became part of another: old slug -> new address. The old page sends the reader on.
+MOVED = {"literacy": "/reports/education/#literacy"}
 # How the reports are grouped on the homepage and the index
 GROUPS = [("People and places", "places"), ("Economy", "economy"), ("Government and services", "state")]
 EXPLORER = {"places": "Places", "economy": "Economy", "state": "State"}
@@ -107,6 +110,16 @@ def picker(places, note):
             f'<a id="tpProfile" href="/districts/" hidden>Full district profile</a>' + (f'<p>{E(note)}</p>' if note else "") + "</div>")
 
 
+def grid(figs):
+    """Two columns that fill independently, since the map is twice a chart's
+    height; on a phone the columns dissolve and --i restores the order."""
+    hs = [f.replace("<figure ", f'<figure style="--i:{i}" ', 1) for i, (f, _) in enumerate(figs)]
+    left, right = hs[0::2], hs[1::2]
+    if len(figs) > 1 and figs[1][1]:
+        left, right = [hs[0]] + hs[2:3] + hs[4::2], [hs[1]] + hs[3::2]
+    return f'<div class="tp-grid"><div>{"".join(left)}</div><div>{"".join(right)}</div></div>'
+
+
 def topic_page(slug, name, title, heading, section, seo, t):
     places = t["places"]
     body = []
@@ -116,16 +129,21 @@ def topic_page(slug, name, title, heading, section, seo, t):
     if places:
         body.append(picker(places, t.get("picknote", "")))
     body.append(f'<dl class="tp-facts" id="tpFacts" aria-live="polite">{facts(t["facts"])}</dl>')
-    figs = [figure(f) for f in t["figs"]]
+    drawn = {f["id"]: figure(f) for f in t["figs"]}
     if t["map"]:
-        figs.insert(1, district_map(t["map"]))
-    # two columns that fill independently, since the map is twice a chart's
-    # height; on a phone the columns dissolve and --i restores the order
-    figs = [f.replace("<figure ", f'<figure style="--i:{i}" ', 1) for i, f in enumerate(figs)]
-    left, right = figs[0::2], figs[1::2]
-    if t["map"]:
-        left, right = [figs[0]] + figs[2:3] + figs[4::2], [figs[1]] + figs[3::2]
-    body.append(f'<div class="tp-grid"><div>{"".join(left)}</div><div>{"".join(right)}</div></div>')
+        drawn["map"] = district_map(t["map"])
+    if t.get("sections"):
+        body.append('<p class="tp-jump">' + "".join(f'<a href="#{a}">{E(h)}</a>' for a, h, _, _ in t["sections"]) + "</p>")
+        for anchor, h, say, items in t["sections"]:
+            body.append(f'<h2 id="{anchor}" class="tp-sec">{E(h)}</h2><p class="tp-say">{E(say)}</p>'
+                        + grid([(district_map(x), True) if isinstance(x, dict) else (drawn[x], x == "map") for x in items]))
+        used = [x for *_, items in t["sections"] for x in items if isinstance(x, str)]
+        assert sorted(used) == sorted(drawn), f"{slug}: a chart is missing from the sections, or is in two"
+    else:
+        ids = [f["id"] for f in t["figs"]]
+        if t["map"]:
+            ids.insert(1, "map")
+        body.append(grid([(drawn[i], i == "map") for i in ids]))
     body += [table(*x) for x in t["tables"]]
     if places and t.get("dtable"):
         cap, heads, rows = t["dtable"]
@@ -182,4 +200,14 @@ def build_topics(seo):
     for row in TOPICS:
         topic_page(*row, seo, data[row[0]])
     index_page(data, seo)
+    for old, new in MOVED.items():
+        d = ROOT / "app/reports" / old
+        d.mkdir(exist_ok=True)
+        (d / "districts.json").unlink(missing_ok=True)
+        path, _, frag = new.partition("#")
+        (d / "index.html").write_text(
+            f'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/>\n<title>{old.title()} — {seo.SITE_NAME}</title>\n'
+            f'<link rel="canonical" href="{seo.ORIGIN}{path}"/>\n<meta http-equiv="refresh" content="0; url={new}"/>\n'
+            f'<script>location.replace("{path}"+location.search+"#{frag}");</script>\n</head><body style="font-family:system-ui;padding:40px;background:#faf7ef;color:#17301f">\n'
+            f'This report is now part of <a href="{new}">{E(next(x[1] for x in TOPICS if x[0] in path))}</a>.\n</body></html>\n')
     return len(TOPICS)
