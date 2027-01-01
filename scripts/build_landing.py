@@ -63,7 +63,7 @@ ART = {
 E = html.escape
 
 
-def card(href, accent, title, desc, stat, links=()):
+def card(href, accent, kind, title, desc, stat, links=()):
     """A card is a doorway with named rooms. A reader looking for exports
     should see "Trade" on the homepage, not have to guess it sits inside
     Economy - so each card lists the destinations people come for, and the
@@ -76,7 +76,8 @@ def card(href, accent, title, desc, stat, links=()):
         f'        <a class="lcard-art" href="{href}" tabindex="-1" aria-hidden="true">'
         f'{ART[accent]}</a>\n'
         f'        <div class="lcard-body">\n'
-        f'          <h3 class="lcard-title"><a href="{href}">{E(title)}</a></h3>\n'
+        f'          <p class="eyebrow">{E(kind)}</p>\n'
+        f'          <h2 class="lcard-title"><a href="{href}">{E(title)}</a></h2>\n'
         f'          <p class="lcard-desc">{E(desc)}</p>\n'
         + (f'          <ul class="lcard-links">\n{items}          </ul>\n' if items else '')
         + f'          <div class="lcard-stat">{E(stat)}</div>\n'
@@ -96,7 +97,7 @@ def group(title, sub, links):
         mark = f'<img src="assets/img/{logo}" alt="" width="16" height="16"/>' if logo else ''
         away = ' target="_blank" rel="noopener"' if href.startswith('https:') else ''
         items += f'          <li><a href="{E(href)}"{away}>{mark}{E(text)}</a></li>\n'
-    return (f'      <div>\n        <h3 class="lshelf-eyebrow">{E(title)}</h3>\n'
+    return (f'      <div>\n        <h2 class="eyebrow">{E(title)}</h2>\n'
             f'        <p class="lshelf-sub">{E(sub)}</p>\n        <ul>\n{items}        </ul>\n      </div>')
 
 
@@ -135,7 +136,7 @@ def main():
 
     P = 'places.html?lv=district&'
     explorers = '\n'.join([
-        card('places.html', 'places', 'Places',
+        card('places.html', 'places', 'Interactive map', 'Places',
              'Every district and tehsil: people, schooling, work, housing, '
              'health, poverty, crops, climate and the land.',
              f'156 districts · 649 tehsils · {n(f["placesInd"])} indicators',
@@ -147,7 +148,7 @@ def main():
               (P + 'g=employment&i=lfpr', 'Work'),
               (P + 'g=mpi&i=H', 'Poverty'),
               (P + 'g=crops&i=crop%7C4%7Cproduction_000t', 'Crops')]),
-        card('finance.html', 'economy', 'Economy',
+        card('finance.html', 'economy', 'Interactive charts', 'Economy',
              'Output and growth since 1951, industry, trade by product and '
              'partner, prices, the rupee, the external balance, mining, crop '
              'prices and emissions.',
@@ -157,7 +158,7 @@ def main():
               ('finance.html#t=basket', 'Trade'),
               ('finance.html#t=prices', 'Prices'),
               ('finance.html#t=rupee', 'The rupee')]),
-        card('state.html', 'state', 'State',
+        card('state.html', 'state', 'Interactive charts', 'State',
              'What the state reports about itself: the budget and tax, courts '
              'and judges, crime, power and gas, floods and reservoirs.',
              f'{f["stateInd"]} charts · {f["stateDs"]} datasets',
@@ -195,12 +196,10 @@ def main():
       </form>
     </div>
 
-    <h2 class="lhead">Interact with the data</h2>
     <div class="lcards">
 {explorers}
     </div>
 
-    <h2 class="lhead">Read a report, get the tables or ask an AI assistant</h2>
     <div class="lshelf">
 {bar}
     </div>
