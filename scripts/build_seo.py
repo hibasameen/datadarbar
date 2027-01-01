@@ -120,6 +120,8 @@ DATASET_NAMES = {
     "ljcp_court_districts": "Pakistan court backlog by district",
     "ljcp_judges_province": "Pakistan judges in post by province",
     "police_crime_annual": "Pakistan reported offences by police force and year",
+    "conflict_events": "Pakistan conflict events, 1989 to 2025 (UCDP)",
+    "conflict_district_year": "Pakistan conflict events and deaths by district and year, 1989 to 2025",
     "police_crime_district": "Pakistan reported offences by district",
     "sindh_crime_annual": "Sindh reported crime by category and year",
     "sindh_fir_daily": "Sindh first information reports, daily running totals",
@@ -133,7 +135,7 @@ DATASET_NAMES = {
 from issue4.tables import TABLES as _ISSUE4
 DATASET_NAMES.update({t["name"]: t["title"] for t in _ISSUE4})
 BASE_PAGES = {
-    "index.html": ("Pakistan Data Atlas — Pakistan Open Data Portal: Census, Trade & Economy", "Pakistan Data Atlas by Adaad is an open data portal for Pakistan's official census, trade, budget and economic statistics, with maps, a downloadable database and source notes."),
+    "index.html": ("Pakistan Data Atlas: Open Pakistan Data on Census, Economy & Trade", "Free Pakistan data from official sources: population and census, GDP, inflation, trade, budget and district statistics, as maps, charts and downloads. Published by Adaad."),
     "state.html": ("Pakistan Federal Tax Collection & Public Money \u2014 Pakistan Data Atlas", "Pakistan's federal tax collection by head since 1991-92, and what the courts, police and energy regulators publish: load shedding, rooftop solar, gas, oil and gas royalties, the 2022 floods and reservoirs."),
     "places.html": ("Pakistan District Dashboard: Census Panel 1951\u20132023 \u2014 Pakistan Data Atlas", "Dashboard of {places_n} indicators for Pakistan's 156 districts and 649 tehsils: census panel 1951\u20132023, surveys, poverty, agriculture, facilities, climate and satellite data on one map."),
     # trade.html and money.html were their own pages and are redirects now:
@@ -207,6 +209,10 @@ def metadata(title, description, path, extra=None, tags=""):
 <!-- SEO:END -->'''
 
 
+ICONS = ('<link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg"/><link rel="icon" type="image/png" sizes="32x32" '
+         'href="/assets/img/favicon-32.png"/><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"/>')
+
+
 def patch_metadata(file, title, description, path):
     text = file.read_text()
     text = re.sub(r"<!-- SEO:START -->.*?<!-- SEO:END -->\n?", "", text, flags=re.S)
@@ -219,6 +225,10 @@ def patch_metadata(file, title, description, path):
     # gave the old github.io address. Strip whatever a page had and set the
     # same tags the generated pages use.
     text = re.sub(r'<meta\b[^>]*(?:name|property)=["\'](?:og:image(?::width|:height)?|og:type|og:site_name|twitter:card|twitter:image)["\'][^>]*>\s*', "", text, flags=re.I)
+    # Five pages (the AI connector, About, Methods, Privacy, Terms) had no
+    # favicon of their own. Every base page carries the same three tags.
+    text = re.sub(r'<link\b[^>]*rel=["\'](?:icon|apple-touch-icon)["\'][^>]*>\s*', "", text, flags=re.I)
+    text = re.sub(r'(<meta name="viewport"[^>]*>)\s*', lambda m: m[1] + "\n" + ICONS + "\n", text, count=1)
     text = text.replace("</head>", metadata(title, description, path, tags=SHARE_TAGS) + "\n</head>", 1)
     # One copyright line across the three sites; the data is CC BY, so nothing is "all rights reserved".
     text = text.replace("&copy; 2026 Hiba Sameen. All rights reserved.", "&copy; 2026 Hiba Sameen")
@@ -238,7 +248,7 @@ def patch_metadata(file, title, description, path):
 # entry is baked in by that module rather than resolved at runtime.
 
 
-def page(path, title, description, body, extra=None, heading=None):
+def page(path, title, description, body, extra=None, heading=None, here=None, kicker=""):
     target = APP / path.strip("/") / "index.html" if path.endswith("/") else APP / path.strip("/")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(f'''<!DOCTYPE html><html lang="en"><head>
@@ -251,9 +261,9 @@ def page(path, title, description, body, extra=None, heading=None):
 {metadata(f"{title} — {SITE_NAME}", description, path, extra, SHARE_TAGS)}
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-{_shell.header(path, root="/")}
+{_shell.header(here or path, root="/")}
 <main id="main" class="wrap">
-<div class="hero"><h1>{ESC(heading or title)}</h1><p>{ESC(description)}</p></div>
+<div class="hero">{kicker}<h1>{ESC(heading or title)}</h1><p>{ESC(description)}</p></div>
 {body}
 </main>
 {_shell.footer(root="/")}
@@ -286,6 +296,9 @@ def build():
     # module; it reads the same catalog.json and uses this file's chrome.
     from build_catalogue import build_catalogue
     n_tables = build_catalogue(sys.modules[__name__])
+    # The general subjects people search for, one address each.
+    from build_topics import build_topics
+    n_topics = build_topics(sys.modules[__name__])
     # The dictionary folded into the catalogue's field search. Its old
     # anchors named tables, so they still land on the table's own page.
     (APP / "dictionary.html").write_text(
@@ -332,7 +345,7 @@ def build():
         SubElement(SubElement(sitemap, "url"), "loc").text = ORIGIN + path
     (APP / "sitemap.xml").write_bytes(tostring(sitemap, encoding="utf-8", xml_declaration=True))
     (APP / "robots.txt").write_text(robots_txt())
-    print(f"Built {n_profiles} district profiles, {n_tables} dataset pages and {len(set(paths))} sitemap entries.")
+    print(f"Built {n_profiles} district profiles, {n_tables} dataset pages, {n_topics} topic pages and {len(set(paths))} sitemap entries.")
 
 
 # Crawlers that collect pages for AI training or bulk datasets, kept off the

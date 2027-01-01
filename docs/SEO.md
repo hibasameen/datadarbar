@@ -16,3 +16,21 @@ After publication, submit https://atlas.adaad.org/sitemap.xml in Search Console.
 - `net-wait-3-8s | over-8s`: navigation start to the first byte of the page.
 
 Until this change (27 December 2026) every load was sent, with the extra buckets `net-dns-cached | fast | ok` and `net-wait-under-1s | 1-3s`. Those stay in the history but no longer grow. The slow buckets keep the same limits, so their counts are comparable across the change. Loads measured are no longer counted, so page views are only a rough base for a share. Reloads and back/forward restores are left out. Two limits: a load whose lookup times out never runs the script, so outright failures are not counted, and time spent before a redirect from another host (the old darbar.adaad.org address) is hidden by the browser.
+
+## Reports and explorers
+
+Two kinds of page. A **report** is for reading: one subject (`/reports/<slug>/`) or one district (`/districts/<slug>/`), a fixed set of figures with sources. An **explorer** is for working: Places, Economy and State, where the reader chooses the indicator, years and filters. The homepage cards open explorers only. Reports have their own index at `/reports/`, reached from the header and one bar under the cards. Each report links to its explorer. A chart that needs more than a place to choose belongs in an explorer.
+
+## Subject reports
+
+`scripts/build_topics.py` (run by `build_seo.py`) writes one page under `/reports/` for each of the 15 buttons on the homepage cards. Economy's topics share one URL and differ only by `#`, which search engines ignore, so general searches had no page to land on.
+
+- `scripts/topic_data.py` holds one function per topic, which reads the warehouse and returns the sentence, headline figures, charts, map, tables and notes. Nothing is typed in.
+- `app/assets/js/topics.js` draws the charts and handles the district picker and the map. `?d=<district>` opens a page on a district. Every series is also a table in the HTML.
+- `districts.json` beside each page holds its district figures and is fetched on the first pick.
+- No district view: GDP, trade, inflation, the rupee, and tax are only published nationally. Crime has one for Khyber Pakhtunkhwa alone. Power shows the supplying company's figure, and says so.
+- Left out on purpose: change in work between the 2017 and 2023 censuses (different questions), and Labour Force Survey 2020-21 figures (wrong columns until `fix/labour-figures` is merged).
+
+To add one: write the function, add it to `TOPICS`, give it a headline figure in `topic_data.head`, then run `build_landing.py`, `etl/apply_shell.py` and `build_seo.py`. `tests/test_topics.py` checks the pages.
+
+Baseline, Search Console, 1 October to 30 December 2026, adaad.org property, queries pairing Pakistan with data, statistics, portal, dashboard or atlas: 266 impressions, 0 clicks, average position 60.4. "open data pakistan" 11.5, "pakistan database" 29.7, "data pakistan" 41.8, "pakistan gdp historical data" 64.7.

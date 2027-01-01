@@ -1,7 +1,7 @@
 {
  "name": "Pakistan Data Atlas",
  "version": 1,
- "generated": "2026-12-27",
+ "generated": "2026-12-30",
  "license": "Pakistan Data Atlas’s derived data CC BY 4.0 unless a table states other terms (each table’s licence field) · code MIT",
  "kinds": [
   {
@@ -3692,6 +3692,338 @@
     "to": "2026-06-26"
    },
    "keys": []
+  },
+  {
+   "name": "conflict_district_year",
+   "file": "conflict_district_year.parquet",
+   "bytes": 21289,
+   "rows": 5217,
+   "description": "Events of organised violence and the deaths in them, by district and year, 1989 to 2025.",
+   "notes": "An event is an incident of armed force by an organised actor that killed at least one person at a particular place and time, as UCDP reads it from news and other reports. A conflict enters once it passes 25 deaths in a year. Ordinary crime, and killings no organised group can be tied to, are outside it. Deaths are of everyone killed, fighters and soldiers included, not civilians alone; deaths_civilians is the civilian part where the reports say, and deaths_unknown the part nobody identified, so civilian deaths are a minimum. They are estimates: quote deaths_best with the range from deaths_low to deaths_high. Reporting is thinner before 2007 and from the former tribal districts throughout, so a rise can be partly better coverage. One row for each of 141 units in each of 37 years. A unit is a 2023 district, except where UCDP’s district covers several: Karachi (seven), Kohistan (three), Skardu with Shigar and Kharmang, Chitral (two), Hunza with Nagar, Kalat with Surab, Loralai with Duki, and Killa Abdullah with Chaman. Those rows list every code in district_code; use the figure once, do not repeat it for each. Zero means UCDP recorded no event, not that nothing happened. These rows do not add up to the country: 418 of 9,077 events and 4,221 of 50,685 deaths cannot be tied to a district. The gap is widest in 2009 (1,527 of 7,520 deaths) and 2010 (1,032 of 7,251), so district figures for those years are too low; for national totals use conflict_events. Single years turn on a few attacks: compare districts over several years. No rates are given; divide by census_population_history for the nearest census.",
+   "unit": "events; deaths",
+   "source": "Uppsala Conflict Data Program, UCDP Georeferenced Event Dataset (GED) Global version 26.1 (Davies, Pettersson and Öberg 2026; Sundberg and Melander 2013); district totals by Pakistan Data Atlas",
+   "columns": [
+    {
+     "name": "district_code",
+     "type": "VARCHAR",
+     "description": "PBS 2023 district code; several, separated by spaces, for a group of districts"
+    },
+    {
+     "name": "district",
+     "type": "VARCHAR",
+     "description": "district, or the group of districts"
+    },
+    {
+     "name": "district_key",
+     "type": "VARCHAR",
+     "description": "the district on the 147-district frame; blank for Karachi, which that frame splits"
+    },
+    {
+     "name": "province",
+     "type": "VARCHAR",
+     "description": "province or area, on the 2023 frame"
+    },
+    {
+     "name": "year",
+     "type": "INTEGER",
+     "description": "calendar year"
+    },
+    {
+     "name": "events",
+     "type": "INTEGER",
+     "description": "events located to the district"
+    },
+    {
+     "name": "events_state_based",
+     "type": "INTEGER",
+     "description": "with a government as one side"
+    },
+    {
+     "name": "events_non_state",
+     "type": "INTEGER",
+     "description": "between organised groups"
+    },
+    {
+     "name": "events_one_sided",
+     "type": "INTEGER",
+     "description": "against civilians"
+    },
+    {
+     "name": "deaths_best",
+     "type": "INTEGER",
+     "description": "deaths on all sides, best estimate"
+    },
+    {
+     "name": "deaths_low",
+     "type": "INTEGER",
+     "description": "low estimate"
+    },
+    {
+     "name": "deaths_high",
+     "type": "INTEGER",
+     "description": "high estimate"
+    },
+    {
+     "name": "deaths_state_based",
+     "type": "INTEGER",
+     "description": "deaths_best in state-based events"
+    },
+    {
+     "name": "deaths_non_state",
+     "type": "INTEGER",
+     "description": "deaths_best in non-state events"
+    },
+    {
+     "name": "deaths_one_sided",
+     "type": "INTEGER",
+     "description": "deaths_best in one-sided events"
+    },
+    {
+     "name": "deaths_civilians",
+     "type": "INTEGER",
+     "description": "civilians among deaths_best, where identified"
+    },
+    {
+     "name": "deaths_unknown",
+     "type": "INTEGER",
+     "description": "among deaths_best, people whose side is not known"
+    }
+   ],
+   "kind": "state",
+   "licence": {
+    "reuse": "open",
+    "label": "Open",
+    "note": "Uppsala Conflict Data Program; the district totals are Pakistan Data Atlas’s work.",
+    "terms": [
+     {
+      "key": "cc-by-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "summary": "Any use, commercial included, with attribution."
+     }
+    ]
+   },
+   "provenance": {
+    "type": "derived",
+    "label": "Derived",
+    "note": "UCDP events counted, and their deaths summed, by district and year. UCDP publishes events, not district totals.",
+    "derived_columns": []
+   },
+   "span": {
+    "column": "year",
+    "from": "1989",
+    "to": "2025"
+   },
+   "keys": [
+    "district_code",
+    "district_key",
+    "district",
+    "province"
+   ]
+  },
+  {
+   "name": "conflict_events",
+   "file": "conflict_events.parquet",
+   "bytes": 203077,
+   "rows": 9077,
+   "description": "Every event of organised violence UCDP records in Pakistan, 1989 to 2025: date, place, the two sides, and deaths with a low and a high estimate.",
+   "notes": "An event is an incident of armed force by an organised actor that killed at least one person at a particular place and time, as UCDP reads it from news and other reports. A conflict enters once it passes 25 deaths in a year. Ordinary crime, and killings no organised group can be tied to, are outside it. Deaths are of everyone killed, fighters and soldiers included, not civilians alone; deaths_civilians is the civilian part where the reports say, and deaths_unknown the part nobody identified, so civilian deaths are a minimum. They are estimates: quote deaths_best with the range from deaths_low to deaths_high. Reporting is thinner before 2007 and from the former tribal districts throughout, so a rise can be partly better coverage. 9,077 events and 50,685 deaths (best estimate). 8,659 events have a district; the other 418, with 4,221 deaths, are known only to a province, a border or other loose area, or the country (where_prec 4 to 6), or lie between two districts, and their district is blank. The district comes from the name UCDP gives (ucdp_adm_2), not from its coordinates. Do not place events by latitude and longitude: a few towns are in the wrong spot in UCDP’s file, among them Sui, which is in Dera Bugti but plotted in Gwadar some 750 km away, and Mach, in Kachhi but plotted in Khuzdar. coord_gap_km measures this; it is over 25 for 105 events. Where where_prec is 3 or more the point is the centre of an area, not the place of the event. UCDP files Azad Jammu & Kashmir and Gilgit-Baltistan under Pakistan, and events on the other side of the Line of Control under India, which are not here. Rows with active_year false belong to a year in which that pair of actors stayed under 25 deaths.",
+   "unit": "events; deaths",
+   "source": "Uppsala Conflict Data Program, UCDP Georeferenced Event Dataset (GED) Global version 26.1 (Davies, Pettersson and Öberg 2026; Sundberg and Melander 2013)",
+   "columns": [
+    {
+     "name": "event_id",
+     "type": "BIGINT",
+     "description": "UCDP’s event id"
+    },
+    {
+     "name": "year",
+     "type": "INTEGER",
+     "description": "calendar year"
+    },
+    {
+     "name": "date_start",
+     "type": "DATE",
+     "description": "earliest date the event can have happened"
+    },
+    {
+     "name": "date_end",
+     "type": "DATE",
+     "description": "latest date"
+    },
+    {
+     "name": "date_prec",
+     "type": "INTEGER",
+     "description": "1 exact day, 2 within 2–6 days, 3 the week, 4 the month, 5 over a month"
+    },
+    {
+     "name": "violence_type",
+     "type": "VARCHAR",
+     "description": "state-based (a government is one side), non-state (between organised groups), or one-sided (a government or group against civilians)"
+    },
+    {
+     "name": "conflict",
+     "type": "VARCHAR",
+     "description": "UCDP’s name for the conflict"
+    },
+    {
+     "name": "dyad",
+     "type": "VARCHAR",
+     "description": "the pair of actors"
+    },
+    {
+     "name": "side_a",
+     "type": "VARCHAR",
+     "description": "first actor"
+    },
+    {
+     "name": "side_b",
+     "type": "VARCHAR",
+     "description": "second actor; Civilians in one-sided violence"
+    },
+    {
+     "name": "district_code",
+     "type": "VARCHAR",
+     "description": "PBS 2023 district code; several, separated by spaces, where UCDP’s district covers more than one; blank where the event is not located to a district",
+     "derived": true
+    },
+    {
+     "name": "district",
+     "type": "VARCHAR",
+     "description": "district, or the group of districts",
+     "derived": true
+    },
+    {
+     "name": "district_key",
+     "type": "VARCHAR",
+     "description": "the district on the 147-district frame; blank for Karachi, which that frame splits",
+     "derived": true
+    },
+    {
+     "name": "province",
+     "type": "VARCHAR",
+     "description": "province or area of the district, on the 2023 frame",
+     "derived": true
+    },
+    {
+     "name": "ucdp_adm_1",
+     "type": "VARCHAR",
+     "description": "first-order unit as UCDP names it, FATA included"
+    },
+    {
+     "name": "ucdp_adm_2",
+     "type": "VARCHAR",
+     "description": "district or agency as UCDP names it"
+    },
+    {
+     "name": "place",
+     "type": "VARCHAR",
+     "description": "UCDP’s name for the place"
+    },
+    {
+     "name": "where_prec",
+     "type": "INTEGER",
+     "description": "1 exact place, 2 within about 25 km, 3 the district, 4 the province, 5 a border, road or other loose area, 6 the country"
+    },
+    {
+     "name": "latitude",
+     "type": "DOUBLE",
+     "description": "UCDP’s latitude"
+    },
+    {
+     "name": "longitude",
+     "type": "DOUBLE",
+     "description": "UCDP’s longitude"
+    },
+    {
+     "name": "coord_gap_km",
+     "type": "DOUBLE",
+     "description": "distance from UCDP’s point to the named district, about; 0 when inside it",
+     "derived": true
+    },
+    {
+     "name": "deaths_best",
+     "type": "INTEGER",
+     "description": "best estimate of deaths, all sides"
+    },
+    {
+     "name": "deaths_low",
+     "type": "INTEGER",
+     "description": "low estimate"
+    },
+    {
+     "name": "deaths_high",
+     "type": "INTEGER",
+     "description": "high estimate"
+    },
+    {
+     "name": "deaths_side_a",
+     "type": "INTEGER",
+     "description": "deaths on side A, best estimate"
+    },
+    {
+     "name": "deaths_side_b",
+     "type": "INTEGER",
+     "description": "deaths on side B, best estimate"
+    },
+    {
+     "name": "deaths_civilians",
+     "type": "INTEGER",
+     "description": "civilian deaths, best estimate"
+    },
+    {
+     "name": "deaths_unknown",
+     "type": "INTEGER",
+     "description": "deaths of people whose side is not known"
+    },
+    {
+     "name": "event_clarity",
+     "type": "INTEGER",
+     "description": "1 a separate event in the reports, 2 part of a total covering several events"
+    },
+    {
+     "name": "active_year",
+     "type": "BOOLEAN",
+     "description": "whether the pair of actors passed 25 deaths that year"
+    }
+   ],
+   "kind": "state",
+   "licence": {
+    "reuse": "open",
+    "label": "Open",
+    "note": "Uppsala Conflict Data Program; the district is assigned by Pakistan Data Atlas.",
+    "terms": [
+     {
+      "key": "cc-by-4.0",
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "summary": "Any use, commercial included, with attribution."
+     }
+    ]
+   },
+   "provenance": {
+    "type": "mixed",
+    "label": "Includes derived",
+    "note": "Events, deaths and coordinates are UCDP’s; the 2023 district is assigned from its district name, and the gap to its coordinates is measured, by Pakistan Data Atlas.",
+    "derived_columns": [
+     "district_code",
+     "district",
+     "district_key",
+     "province",
+     "coord_gap_km"
+    ]
+   },
+   "span": {
+    "column": "year",
+    "from": "1989",
+    "to": "2025"
+   },
+   "keys": [
+    "district_code",
+    "district_key",
+    "district",
+    "province"
+   ]
   },
   {
    "name": "crop_prices_policy",

@@ -63,7 +63,7 @@ ART = {
 E = html.escape
 
 
-def card(href, accent, title, desc, stat, links=()):
+def card(href, accent, kind, title, desc, stat, links=()):
     """A card is a doorway with named rooms. A reader looking for exports
     should see "Trade" on the homepage, not have to guess it sits inside
     Economy - so each card lists the destinations people come for, and the
@@ -76,6 +76,7 @@ def card(href, accent, title, desc, stat, links=()):
         f'        <a class="lcard-art" href="{href}" tabindex="-1" aria-hidden="true">'
         f'{ART[accent]}</a>\n'
         f'        <div class="lcard-body">\n'
+        f'          <p class="eyebrow">{E(kind)}</p>\n'
         f'          <h2 class="lcard-title"><a href="{href}">{E(title)}</a></h2>\n'
         f'          <p class="lcard-desc">{E(desc)}</p>\n'
         + (f'          <ul class="lcard-links">\n{items}          </ul>\n' if items else '')
@@ -89,15 +90,15 @@ def card(href, accent, title, desc, stat, links=()):
 ADD_TO_CLAUDE = 'https://claude.ai/directory/pakistan-data-atlas'  # the listing in Claude's directory
 
 
-def shelf(href, title, desc, logo=None):
-    mark = (f'<img src="assets/img/{logo}" alt="" width="18" height="18" '
-            f'style="vertical-align:-4px;margin-right:6px"/>') if logo else ''
-    away = ' target="_blank" rel="noopener"' if href.startswith('https:') else ''
-    return (
-        f'      <a class="lshelf-item" href="{E(href)}"{away}>\n'
-        f'        <span class="lshelf-title">{mark}{E(title)} &rarr;</span>\n'
-        f'        <span class="lshelf-desc">{E(desc)}</span>\n'
-        f'      </a>')
+def group(title, sub, links):
+    """One column of the bar under the cards: a heading, a line, its links."""
+    items = ''
+    for href, text, logo in links:
+        mark = f'<img src="assets/img/{logo}" alt="" width="16" height="16"/>' if logo else ''
+        away = ' target="_blank" rel="noopener"' if href.startswith('https:') else ''
+        items += f'          <li><a href="{E(href)}"{away}>{mark}{E(text)}</a></li>\n'
+    return (f'      <div>\n        <h2 class="eyebrow">{E(title)}</h2>\n'
+            f'        <p class="lshelf-sub">{E(sub)}</p>\n        <ul>\n{items}        </ul>\n      </div>')
 
 
 def main():
@@ -135,17 +136,19 @@ def main():
 
     P = 'places.html?lv=district&'
     explorers = '\n'.join([
-        card('places.html', 'places', 'Places',
+        card('places.html', 'places', 'Interactive map', 'Places',
              'Every district and tehsil: people, schooling, work, housing, '
              'health, poverty, crops, climate and the land.',
              f'156 districts · 649 tehsils · {n(f["placesInd"])} indicators',
+             # Cards open the explorers and nothing else; the reports have their
+             # own page, linked from the header and the line under the cards.
              [('places.html', 'The map'),
+              (P + 'g=demographics&i=pop_total', 'Population'),
               (P + 'g=literacy&i=literacy_ratio_all', 'Literacy'),
               (P + 'g=employment&i=lfpr', 'Work'),
               (P + 'g=mpi&i=H', 'Poverty'),
-              (P + 'g=crops&i=crop%7C4%7Cproduction_000t', 'Crops'),
-              ('districts/', 'District profiles')]),
-        card('finance.html', 'economy', 'Economy',
+              (P + 'g=crops&i=crop%7C4%7Cproduction_000t', 'Crops')]),
+        card('finance.html', 'economy', 'Interactive charts', 'Economy',
              'Output and growth since 1951, industry, trade by product and '
              'partner, prices, the rupee, the external balance, mining, crop '
              'prices and emissions.',
@@ -155,7 +158,7 @@ def main():
               ('finance.html#t=basket', 'Trade'),
               ('finance.html#t=prices', 'Prices'),
               ('finance.html#t=rupee', 'The rupee')]),
-        card('state.html', 'state', 'State',
+        card('state.html', 'state', 'Interactive charts', 'State',
              'What the state reports about itself: the budget and tax, courts '
              'and judges, crime, power and gas, floods and reservoirs.',
              f'{f["stateInd"]} charts · {f["stateDs"]} datasets',
@@ -166,28 +169,23 @@ def main():
               ('state.html?t=floods', 'Floods')]),
     ])
 
-    # The connector: the same warehouse as tools for an assistant. One entry per
-    # client, because the install is different in each.
-    assistants = '\n'.join([
-        shelf(ADD_TO_CLAUDE, 'Add to Claude', "Opens the Atlas in Claude's directory",
-              'claude-logo.svg'),
-        shelf('connect.html#chatgpt', 'Add to ChatGPT', 'Copy one address; needs a plan that allows it', 'chatgpt-logo.svg'),
-        shelf('connect.html#codex', 'Add to Codex', 'Copy one command', 'codex-logo.svg'),
-    ])
-    links = '\n'.join([
-        shelf('datasets/', 'Data catalogue',
-              f'{f["tables"]} documented tables, source notes, CSV and Parquet'),
-        shelf('query.html', 'Query with SQL', 'DuckDB in your browser, no signup'),
-        shelf('methods.html', 'Methods',
-              'Where each figure comes from, and what each source will support'),
+    bar = '\n'.join([
+        group('Subject reports', 'The latest figures, ready to read',
+              [('reports/population/', 'Population', ''), ('reports/literacy/', 'Literacy', ''), ('reports/', 'All 15 subjects', '')]),
+        group('For analysts', f'{n(f["rows"])} rows in {f["tables"]} tables',
+              [('datasets/', 'Data catalogue', ''), ('query.html', 'Query with SQL', ''), ('methods.html', 'Methods', '')]),
+        # the connector: the same warehouse as tools for an assistant
+        group('AI assistance', 'Ask in plain language, with sources',
+              [(ADD_TO_CLAUDE, 'Claude', 'claude-logo.svg'), ('connect.html#chatgpt', 'ChatGPT', 'chatgpt-logo.svg'),
+               ('connect.html#codex', 'Codex', 'codex-logo.svg')]),
     ])
 
     body = f'''<main class="lmain">
   <div class="lwrap">
     <div class="lhero">
-      <h1>Pakistan&rsquo;s official statistics, by place, by sector and by institution</h1>
-      <p class="llede">Census, survey, trade and macroeconomic data from PBS and
-        the State Bank, as maps and charts. Every chart downloads as CSV.</p>
+      <h1>Pakistan data, by place, by sector and by institution</h1>
+      <p class="llede">Official census, survey, trade and macroeconomic statistics from PBS
+        and the State Bank, as maps and charts. Every chart downloads as CSV.</p>
       <form class="lfind" action="districts/" role="search" autocomplete="off">
         <label class="lfind-box"><span class="visually-hidden">Find a district</span>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>
@@ -203,19 +201,7 @@ def main():
     </div>
 
     <div class="lshelf">
-      <div class="lshelf-head">
-        <span class="lshelf-eyebrow">For analysts</span>
-        <span class="lshelf-sub">{n(f['rows'])} rows in {f['tables']} tables · release {E(f['generated'])}</span>
-      </div>
-{links}
-    </div>
-
-    <div class="lshelf">
-      <div class="lshelf-head">
-        <span class="lshelf-eyebrow">In your AI assistant</span>
-        <span class="lshelf-sub">Ask the same tables in plain language, with sources</span>
-      </div>
-{assistants}
+{bar}
     </div>
 
   </div>

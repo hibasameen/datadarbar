@@ -123,6 +123,8 @@ KIND = {
     'nepra_plants': 'state',
     'nepra_plant_years': 'state',
     'nepra_disco_annual': 'state',
+    'conflict_events': 'state',
+    'conflict_district_year': 'state',
     'climate_events': 'state',
     'climate_impacts': 'state',
 
@@ -331,6 +333,8 @@ LICENCE = {
                          'Each row keeps its source’s terms: rows in group rwi are '
                          'Meta’s Relative Wealth Index, non-commercial; DHS and MICS rows '
                          'follow the survey programmes.'),
+    'conflict_events': (['cc-by-4.0'], 'Uppsala Conflict Data Program; the district is assigned by Pakistan Data Atlas.'),
+    'conflict_district_year': (['cc-by-4.0'], 'Uppsala Conflict Data Program; the district totals are Pakistan Data Atlas\u2019s work.'),
     'police_crime_annual': (['gov-unlicensed'], 'Provincial police returns.'),
     'police_crime_district': (['gov-unlicensed'], 'Provincial police returns.'),
     'agri_credit_district': (['sbp'], 'SBP\u2019s figures read from its Excel and PDF releases; the totals and the 2023 district codes are Pakistan Data Atlas\u2019s.'),
@@ -527,6 +531,11 @@ PROVENANCE = {
                     'functional', 'district_key_boundary', 'coord_method', 'coord_precision',
                     'coord_tier', 'coord_resid_m', 'pin_vs_solved_m', 'in_analysis',
                     'analysis_sex', 'analysis_note', 'analysis_district_key_boundary']),
+    'conflict_events': ('mixed', 'Events, deaths and coordinates are UCDP\u2019s; the 2023 district is assigned from '
+                        'its district name, and the gap to its coordinates is measured, by Pakistan Data Atlas.',
+                        ['district_code', 'district', 'district_key', 'province', 'coord_gap_km']),
+    'conflict_district_year': ('derived', 'UCDP events counted, and their deaths summed, by district and year. '
+                               'UCDP publishes events, not district totals.', []),
     'district_boundaries': ('mixed', 'The geometry is PBS’s, as the site’s map draws it; the light outlines, '
                             'label points and the older district keys are added by Pakistan Data Atlas.',
                             ['svg_path', 'label_x', 'label_y', 'district_key', 'key_relation']),
