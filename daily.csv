@@ -117,3 +117,10 @@ date,metric,count
 2027-01-01,refused:rate,35
 2027-01-01,requests:other,852
 2027-01-01,requests:tools-list,342
+2027-01-02,calls:query_sql,1
+2027-01-02,calls:search_indicators,1
+2027-01-02,connections:catalog-health,2
+2027-01-02,connections:codex-mcp-client,18
+2027-01-02,connections:openapps-schema-probe,1
+2027-01-02,requests:other,98
+2027-01-02,requests:tools-list,38

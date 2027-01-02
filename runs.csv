@@ -136,3 +136,10 @@ date,started,metric,count
 2027-01-01,2027-01-01T08:48:18Z,refused:rate,35
 2027-01-01,2027-01-01T08:48:18Z,requests:other,643
 2027-01-01,2027-01-01T08:48:18Z,requests:tools-list,289
+2027-01-02,2027-01-01T08:48:18Z,calls:query_sql,1
+2027-01-02,2027-01-01T08:48:18Z,calls:search_indicators,1
+2027-01-02,2027-01-01T08:48:18Z,connections:catalog-health,2
+2027-01-02,2027-01-01T08:48:18Z,connections:codex-mcp-client,18
+2027-01-02,2027-01-01T08:48:18Z,connections:openapps-schema-probe,1
+2027-01-02,2027-01-01T08:48:18Z,requests:other,98
+2027-01-02,2027-01-01T08:48:18Z,requests:tools-list,38
